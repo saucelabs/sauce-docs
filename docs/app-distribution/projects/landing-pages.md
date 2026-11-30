@@ -25,8 +25,8 @@ A landing page provides a single page where testers can view your app informatio
 
 | **Ref.** | **Setting** | **Description** |
 |---:|---|---|
-| **1** | **URL Alias** | Enter a custom alias for the landing page URL (e.g., `/install/my-app` instead of a random token). Leave it empty to use the default install token. 6–63 characters; letters, numbers, dots, hyphens and underscores only; must be unique across apps. |
-| **2** | **App Version** | Select the app version that you want to display on the landing page. The default option is **Latest version**. |
+| **1** | **URL Alias** | Enter a custom alias for the landing page URL (e.g., `/install/my-app` instead of a random token). Leave it empty to use the default install token. Changing or clearing the alias breaks links already shared with the old alias, including build links (`/install/{alias}?build={id}`); token links keep working. 6–63 characters; letters, numbers, dots, hyphens and underscores only; must be unique across apps. |
+| **2** | **App Version** | Select the app version that you want to display on the landing page. The default option is **Latest version**. A link with `?build={id}` always opens that build, whatever is selected here. |
 | **3** | **Visibility** | Select **Open Beta** to allow anyone with the install link to access the page, or **Closed Beta** to require authentication. iOS ad-hoc and development builds are closed beta unless the organization turns on **Allow ad-hoc apps to be open beta**; an open ad-hoc app still installs only on devices in its provisioning profile, and the page shows how many devices that is. The organization's **Require login before download** setting forces closed beta for all apps. |
 | **4** | **App Description** | Enter a description of your app. The description is displayed on the landing page. |
 | **5** | **Include release notes on landing page** | Select this option to display the release notes for the selected build on the landing page. On by default. |
