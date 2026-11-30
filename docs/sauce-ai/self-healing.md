@@ -1,14 +1,16 @@
 ---
 id: self-healing
 title: Self-Healing (Beta)
-sidebar_label: Self-Healing (Beta)
+sidebar_label: Self-Healing
 description: "Use self-healing to keep Sauce AI test runs going when an element's selector changes, and review which commands were healed in Test Details, Test Results, and Build Details."
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-:::note Beta
-Self-healing is in Beta and is available only to organizations that have it enabled. Features and labels may change before general availability.
+<p><span className="sauceYellow">Beta release</span></p>
+
+:::note
+Self-healing is available only to organizations that have it enabled. Features and labels may change before general availability.
 :::
 
 Tests find elements on a page with selectors, such as `data-test="checkout"`. When your application changes and a selector no longer matches, the test fails even if the application works. Self-healing reduces these failures. When a selector finds nothing during a test run, Sauce AI looks for the element in other ways and, if it is confident it found the right one, uses it so the test can continue.
