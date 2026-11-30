@@ -1662,6 +1662,7 @@ module.exports = {
                         'sauce-ai/test-authoring/run-your-test-cases',
                         'sauce-ai/test-authoring/create-and-manage-test-suites',
                         'sauce-ai/test-authoring/run-your-test-suite',
+                        'sauce-ai/self-healing',
                         'sauce-ai/test-authoring/schedule-your-test-runs',
                         'sauce-ai/test-authoring/view-your-test-results',
                     ],
