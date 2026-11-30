@@ -93,30 +93,30 @@ lane_context[SharedValues::SAUCELABS_APPDIST_UPLOAD_RESPONSE]
 
 The response is a hash containing all fields from the [upload API](/app-distribution/developer/legacy-api-v1#upload), including:
 
-| Key                                | Description                                       |
-|------------------------------------|---------------------------------------------------|
-| `status`                           | Upload status (`ok` on success)                   |
-| `build_id`                         | ID of the uploaded build                          |
-| `project_id`                       | ID of the project                                 |
-| `app_name`                         | Name of the uploaded app                          |
-| `app_version`                      | Version of the uploaded app                       |
-| `file_size`                        | Size of the uploaded file in bytes                |
-| `build_url`                        | URL of the project page in the dashboard          |
-| `download_page_url`                | URL of the download page                          |
-| `app_url`                          | Direct download URL for the build                 |
-| `invite_testers_url`               | URL to invite testers to this build               |
-| `icon_url`                         | URL of the app icon                               |
-| `options`                          | Always `''`; present for compatibility only       |
-| `platform`                         | Platform (iOS/Android)                            |
-| `tags`                             | Tags associated with the build                    |
-| `metadata`                         | Metadata associated with the build                |
-| `has_testfairy_sdk`                | Always `false`; present for compatibility only    |
-| `symbols_download_url`             | URL to download symbols file (if uploaded)        |
-| `landing_page_url`                 | URL of the build's landing page                   |
+| Key                                | Description                                                                 |
+|------------------------------------|-----------------------------------------------------------------------------|
+| `status`                           | Upload status (`ok` on success)                                             |
+| `build_id`                         | ID of the uploaded build                                                    |
+| `project_id`                       | ID of the project                                                           |
+| `app_name`                         | Name of the uploaded app                                                    |
+| `app_version`                      | Version of the uploaded app                                                 |
+| `file_size`                        | Size of the uploaded file in bytes                                          |
+| `build_url`                        | URL of the project page in the dashboard                                    |
+| `download_page_url`                | URL of the download page                                                    |
+| `app_url`                          | Direct download URL for the build                                           |
+| `invite_testers_url`               | URL to invite testers to this build                                         |
+| `icon_url`                         | URL of the app icon                                                         |
+| `options`                          | Always `''`; present for compatibility only                                 |
+| `platform`                         | Platform (iOS/Android)                                                      |
+| `tags`                             | Tags associated with the build                                              |
+| `metadata`                         | Metadata associated with the build                                          |
+| `has_testfairy_sdk`                | Always `false`; present for compatibility only                              |
+| `symbols_download_url`             | URL to download symbols file (if uploaded)                                  |
+| `landing_page_url`                 | URL of the build's landing page                                             |
 | `build_specific_landing_page_url`  | Landing page URL for this build (`?build=` form if the app has a URL alias) |
-| `attachments`                      | Always `null`; present for compatibility only     |
-| `landing_page_mode`                | Landing page visibility (`open` or `closed`)      |
-| `app_description`                  | Description text displayed on the landing page    |
+| `attachments`                      | Always `null`; present for compatibility only                               |
+| `landing_page_mode`                | Landing page visibility (`open` or `closed`)                                |
+| `app_description`                  | Description text displayed on the landing page                              |
 
 Example:
 
