@@ -1,7 +1,7 @@
 ---
 id: python-sdk
 title: Playwright for Python SDK
-sidebar_label: Python SDK
+sidebar_label: Playwright SDK
 description: Run your pytest-playwright tests on Sauce Labs browsers with the Playwright for Python SDK, with per-test status, retries, and video in Sauce Labs.
 keywords:
 - playwright
