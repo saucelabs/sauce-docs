@@ -1464,6 +1464,8 @@ module.exports = {
                             items: [
                                 'web-apps/automated-testing/playwright',
                                 'web-apps/automated-testing/playwright/quickstart',
+                                'web-apps/automated-testing/playwright/native',
+                                'web-apps/automated-testing/playwright/python-sdk',
                                 'web-apps/automated-testing/playwright/selenium-grid',
                                 'web-apps/automated-testing/playwright/yaml',
                                 'web-apps/automated-testing/playwright/advanced',
