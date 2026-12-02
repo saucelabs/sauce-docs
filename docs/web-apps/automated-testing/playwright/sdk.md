@@ -12,14 +12,16 @@ keywords:
 - sdk
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 <p><span className="sauceGreen">Beta</span></p>
 
 The Sauce Labs Playwright SDK runs your existing Playwright tests on Sauce Labs browsers. You install one package and
 set your credentials, and your tests run on Chromium, Firefox, or WebKit on Sauce Labs with no change to your test
 code. Every test then appears in Sauce Labs with its name, status, retry attempts, and its own video.
 
-During the Beta, the SDK is available for Python, with pytest and pytest-playwright. Support for more languages is
-planned.
+During the Beta, the SDK is available for Python, with pytest and pytest-playwright. SDKs for JavaScript,
+TypeScript, Java, and .NET are coming soon.
 
 :::note Beta
 The SDK and [Native Playwright](/web-apps/automated-testing/playwright/native) are in Beta. Settings and how
@@ -164,8 +166,7 @@ The SDK reports each test through its browser context. Tests that use pytest-pla
 fixtures need no changes.
 
 If a test creates its own browser context, create it in a fixture that closes it after the test. A test that
-closes its own context in the test body shows as **Errored** in Sauce Labs, even when it passed, and a context left
-open until the end of the run may have no playable video.
+closes its own context in the test body shows as **Errored** in Sauce Labs, even when it passed.
 
 ```python title="conftest.py"
 import pytest
@@ -209,6 +210,8 @@ each test you see:
 - **Attempt N of M** when the test was rerun, with a picker to switch between attempts
 - the attempt's own video, test steps, and logs
 
+<img src={useBaseUrl('img/playwright/native-test-details.png')} alt="Test Details page for a flaky test, with the attempt picker open showing a failed first attempt and a passed second attempt, the test's steps (page load, fills, click, assertion), and the video paused at the selected click step"/>
+
 **Errored** means Sauce Labs received no result for the test. See [Write Tests That Report Well](#write-tests-that-report-well).
 
 ### All Tests
@@ -216,15 +219,24 @@ each test you see:
 Select **All tests** to list every test in the run, across all its jobs and browsers, grouped by file. Search or
 filter by status, then select a test to open it.
 
+<img src={useBaseUrl('img/playwright/native-all-tests.png')} alt="All Tests list grouped by file, showing passed, failed, and flaky tests with their browser and duration"/>
+
 ## What the SDK Sends to Sauce Labs
 
-Your browsers run on Sauce Labs, so the pages your tests open go through Sauce Labs. The SDK also sends:
+Your browsers run on Sauce Labs, so the pages your tests open, and the Playwright commands your tests send, go
+through Sauce Labs. Sauce Labs records those commands as each test's steps, with the selector and any text typed with
+`fill`. The SDK also sends:
 
 - each test's file path, name, line number, and result
 - the build name, a run ID, the number of pytest-xdist workers, and your Python, pytest, and Playwright versions
 - the browser, the platform, and the launch options that apply on Sauce Labs, including `proxy` with its
   username and password
 - the traces pytest-playwright keeps, if you turn tracing on
+
+:::caution
+Test steps show the text your tests type with `fill`, including passwords, and traces contain request headers,
+cookies, and your test source code. Use test-only credentials in tests you run on Sauce Labs.
+:::
 
 ## Troubleshooting
 
@@ -236,7 +248,6 @@ Your browsers run on Sauce Labs, so the pages your tests open go through Sauce L
 | Tests error with `Unsupported Playwright version` | Your installed Playwright version isn't supported | Install Playwright 1.59 to 1.65. The message lists the supported versions. |
 | Tests wait a long time before starting | No free concurrency slot | Lower the number of workers or browsers. |
 | A test shows **Errored** but passed locally | The test closed a browser context it created itself | [Create extra contexts in a fixture](#write-tests-that-report-well). |
-| A test's video doesn't load | Its browser context was still open when the run ended | Close extra contexts in a fixture. |
 | pytest prints a **Sauce Labs** warning at the end of the run | The SDK couldn't send a job's status or a trace in time | Your test results are unaffected. Check the network path to Sauce Labs. |
 | Your local runs now go to Sauce Labs | The SDK is on for every pytest-playwright run in its environment | Set `SAUCE_PW_SDK_DISABLED=1`, or use a separate virtual environment. |
 
@@ -247,7 +258,7 @@ These apply during the Beta, in addition to the [Native Playwright limitations](
 | Area | Limitation | Workaround |
 | :--- | :--- | :--- |
 | Traces | Traces are uploaded to the job, but the test page doesn't open them yet. | Download them with the [Jobs API](/dev/api/jobs#list-job-assets). |
-| Test steps | Steps show page loads and failed assertions, not clicks, fills, or passing assertions. | Use the video or the trace. |
+| Test steps | Steps are listed by Playwright's command names, such as `Frame.click` (shown as **FRAME.CLICK**), not by your test's step titles. | Expand a step to see its selector and value. |
 | Skipped tests | Skipped tests aren't listed in Sauce Labs. | Your local pytest report lists them. |
 | Expected failures | A test marked `xfail` that fails as expected shows as **Passed**. | — |
 | Job status with reruns | A job whose only failure is a Flaky test's first attempt is **Failed**. | Check the test's **Flaky** status in Test Details. |

@@ -2,12 +2,12 @@
 id: native
 title: Native Playwright on Sauce Labs
 sidebar_label: Native Playwright
-description: Run Playwright tests from your own machine or CI against Chromium, Firefox, and WebKit on Sauce Labs, with Playwright's own connect() and no project upload.
+description: Run your existing Playwright tests on Sauce Labs browsers from your own machine or CI, with no changes to your test code.
 keywords:
 - playwright
 - native-playwright
+- playwright-sdk
 - browsertype-connect
-- websocket
 - playwright-python
 - web-testing
 ---
@@ -16,10 +16,10 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <p><span className="sauceGreen">Beta</span></p>
 
-Native Playwright runs your Playwright tests from your own machine or CI pipeline against browsers on Sauce Labs.
-Your test runner stays where it is and connects to a Sauce Labs browser over Playwright's own WebSocket protocol,
-so you keep the full Playwright API on Chromium, Firefox, and WebKit. There is no project to upload and no change
-to your test code.
+Native Playwright runs your existing Playwright tests on Sauce Labs browsers, from your own machine or CI pipeline,
+with no changes to your test code. You keep the test runner, reporters, and traces you already use, and get
+Chromium, Firefox, and WebKit on Linux and Windows 11, with a video of every browser in Sauce Labs. With the
+Playwright SDK, each test also appears in Sauce Labs with its own status, retry attempts, and video.
 
 :::note Beta
 Native Playwright is in Beta. Features, supported versions, and how results appear in Sauce Labs may change
@@ -33,25 +33,20 @@ what doesn't for your suite.
   [free trial license](https://saucelabs.com/sign-up)).
 - Your Sauce Labs [username and access key](https://app.saucelabs.com/user-settings), set as the
   `SAUCE_USERNAME` and `SAUCE_ACCESS_KEY` environment variables.
-- A Playwright client at a version Sauce Labs supports (see [Supported Platforms](#supported-platforms)).
+- Playwright 1.59 to 1.65 in your project (see [Supported Platforms](#supported-platforms)).
 - Virtual device concurrency in the US West or EU Central data center.
 
-## How Native Playwright Compares
+## How to Get Started
 
-Sauce Labs offers three ways to run Playwright. Native Playwright is the one that works the way Playwright is
-designed to use a remote browser.
+The Playwright SDK for your language is the recommended way to run on Native Playwright. It connects your tests to
+Sauce Labs for you, with no code changes, and reports each test's results.
 
-| | Native Playwright (Beta) | `saucectl` | Playwright over Selenium Grid |
-| :--- | :--- | :--- | :--- |
-| Where your test runner runs | Your machine or CI | A Sauce Labs VM | Your machine or CI |
-| How it connects | Playwright's `connect()` over WebSocket | Uploads your project and runs it remotely | `connectOverCDP()` through Selenium |
-| Browsers | Chromium, Firefox, WebKit | Chromium, Chrome, Firefox, WebKit | Chrome, Edge |
-| Languages | Any Playwright language | JavaScript, TypeScript | Any Playwright language |
-| Operating systems | Linux, Windows 11 | Windows, macOS | Windows, macOS, Linux (Chrome only), ChromiumOS |
-| Per-test results in Sauce Labs | Python, with the [Playwright SDK](/web-apps/automated-testing/playwright/sdk) | No | No |
-
-Choose Native Playwright when you want to run your suite from your own CI with the runner, reporters, and
-traces you already use, or when you write Playwright tests in Python.
+| Your tests are written in | How to start |
+| :--- | :--- |
+| Python, with pytest and pytest-playwright | Install the [Playwright SDK](/web-apps/automated-testing/playwright/sdk). Your tests run on Sauce Labs with no code changes, and each test is listed in Sauce Labs with its status, retries, and video. |
+| JavaScript or TypeScript, with Playwright Test | SDK coming soon. Until then, [connect directly](#connect-directly). See the [JavaScript example project](https://github.com/saucelabs-training/demo-js/tree/main/playwright). |
+| Java | SDK coming soon. Until then, [connect directly](#connect-directly). See the [Java example project](https://github.com/saucelabs-training/demo-java/tree/main/playwright-examples). |
+| .NET | SDK coming soon. Until then, [connect directly](#connect-directly). See the [.NET example project](https://github.com/saucelabs-training/demo-csharp/tree/main/PlaywrightExamples). |
 
 ## Supported Platforms
 
@@ -67,24 +62,16 @@ The browser versions follow the Playwright release you run, as listed in the
 version on your side as you request from Sauce Labs. If you request a version Sauce Labs doesn't support, the
 response lists the versions that are available.
 
-## How to Get Started
-
-Pick the setup that matches your test framework:
-
-| You use | Do this |
-| :--- | :--- |
-| Python with pytest and pytest-playwright | Install the [Playwright SDK](/web-apps/automated-testing/playwright/sdk). Your tests run on Sauce Labs with no code changes, and each test is listed in Sauce Labs with its status, retries, and video. |
-| Playwright Test (JavaScript or TypeScript), Java, or .NET | [Connect directly](#connect-directly) to a Sauce Labs browser. |
-
 ## Connect Directly
 
-To connect directly, you request a browser from Sauce Labs, then pass the WebSocket endpoint you get back to
-Playwright's `connect()`. Each browser you request is one Sauce Labs job.
-
 :::note
-If you write your tests in Python, use the [Playwright SDK](/web-apps/automated-testing/playwright/sdk)
-instead. It connects to Sauce Labs for you and reports each test's results.
+SDKs for JavaScript, TypeScript, Java, and .NET are coming soon, and will be the recommended way to run those
+tests on Sauce Labs. Until they're available, connect directly as described here. If you write your tests in
+Python, use the [Playwright SDK](/web-apps/automated-testing/playwright/sdk) instead.
 :::
+
+To connect directly, you request a browser from Sauce Labs, then pass the `wsEndpoint` you get back to
+Playwright's `connect()`. Each browser you request is one Sauce Labs job.
 
 ### Request a Browser
 
@@ -200,22 +187,10 @@ npx playwright test --config playwright.sauce.config.ts
 ```
 
 Playwright for Java and .NET connect the same way: request a browser, then pass `wsEndpoint` to
-`BrowserType.connect()`.
-
-### Mark Jobs as Passed or Failed
-
-Without an SDK, Sauce Labs doesn't know your test results, so jobs show as **Complete**. To set a job's status,
-call the [Update a Job](/dev/api/jobs#update-a-job) endpoint when the worker or browser finishes:
-
-```bash
-curl -u "$SAUCE_USERNAME:$SAUCE_ACCESS_KEY" -X PUT \
-  -H "Content-Type: application/json" \
-  -d '{"passed": false}' \
-  "https://api.us-west-1.saucelabs.com/rest/v1/$SAUCE_USERNAME/jobs/<job ID>"
-```
-
-In Playwright Test, a custom reporter's `onEnd` hook is a good place for this call, because it knows which tests
-ran in each worker.
+`BrowserType.connect()`. For complete, runnable projects, see the example projects for
+[JavaScript](https://github.com/saucelabs-training/demo-js/tree/main/playwright),
+[Java](https://github.com/saucelabs-training/demo-java/tree/main/playwright-examples), and
+[.NET](https://github.com/saucelabs-training/demo-csharp/tree/main/PlaywrightExamples).
 
 ### Recommended Playwright Test Settings
 
@@ -278,7 +253,7 @@ What you see when you open a job depends on whether you use the SDK.
 Select a job to open the **Test Details** page. It shows the tests that ran in that job, one at a time, with each
 test's name, file, status, retry attempts, video, and steps.
 
-<img src={useBaseUrl('img/playwright/native-test-details.png')} alt="Test Details page for a flaky test, with the attempt picker open showing a failed first attempt and a passed second attempt, next to the test steps and video"/>
+<img src={useBaseUrl('img/playwright/native-test-details.png')} alt="Test Details page for a flaky test, with the attempt picker open showing a failed first attempt and a passed second attempt, the test's steps (page load, fills, click, assertion), and the video paused at the selected click step"/>
 
 To see every test in the run, across all its jobs and browsers, select **All tests**. The list groups tests by file,
 and you can search or filter by status, then select a test to open it.
@@ -295,8 +270,8 @@ Select a job to see:
 - a video for each browser context, listed by number (`context-1`, `context-2`)
 - the job's commands and logs
 
-The job doesn't list the tests that ran in it, and shows **Complete** unless you
-[set the job status](#mark-jobs-as-passed-or-failed) yourself.
+The job doesn't list the tests that ran in it, and shows **Complete** with no pass or fail. Per-test results for
+JavaScript, TypeScript, Java, and .NET come with their SDKs, which are coming soon.
 
 ## Limitations
 
@@ -307,8 +282,26 @@ These apply to Native Playwright during the Beta:
 | Operating systems | Linux and Windows 11 only. macOS and Windows 10 aren't available. | Use [`saucectl`](/web-apps/automated-testing/playwright) for macOS. |
 | Data centers | US West 1 and EU Central 1 only. | — |
 | Branded browsers | Only Playwright's Chromium, Firefox, and WebKit. Setting `channel` to `chrome` or `msedge` doesn't give you branded Chrome or Edge. | Use `saucectl` or [Playwright over Selenium Grid](/web-apps/automated-testing/playwright/selenium-grid). |
-| Test results without an SDK | Sauce Labs doesn't know which test ran in which browser context, and jobs show **Complete** with no pass or fail. | Use the [Playwright SDK](/web-apps/automated-testing/playwright/sdk) (Python), or [set the job status](#mark-jobs-as-passed-or-failed) yourself. |
-| Commands | The job's command list shows page loads and failed assertions, but not clicks, fills, or passing assertions. | Use the video, or your local Playwright trace. |
+| Test results without an SDK | Sauce Labs doesn't know which tests ran in a job, and jobs show **Complete** with no pass or fail. | For Python, use the [Playwright SDK](/web-apps/automated-testing/playwright/sdk). SDKs for JavaScript, TypeScript, Java, and .NET are coming soon. |
+| Command names | Commands are listed by Playwright's internal names, such as `Frame.click` and `Frame.fill`, not by the step titles in your Playwright report. | Expand a command to see its selector and value. |
+| Typed values | A `Frame.fill` command shows the text it typed in plain text, including passwords, to anyone who can view the job. | Use test-only credentials in tests that run on Sauce Labs. |
+
+## Frequently Asked Questions
+
+### How is Native Playwright different from `saucectl` and Playwright over Selenium Grid?
+
+Sauce Labs offers three ways to run Playwright tests:
+
+| | Native Playwright (Beta) | `saucectl` | Playwright over Selenium Grid |
+| :--- | :--- | :--- | :--- |
+| Where your tests run | Your machine or CI | A Sauce Labs VM | Your machine or CI |
+| Browsers | Chromium, Firefox, WebKit | Chromium, Chrome, Firefox, WebKit | Chrome, Edge |
+| Languages | Any Playwright language | JavaScript, TypeScript | Any Playwright language |
+| Operating systems | Linux, Windows 11 | Windows, macOS | Windows, macOS, Linux (Chrome only), ChromiumOS |
+| Per-test results in Sauce Labs | Python, with the [Playwright SDK](/web-apps/automated-testing/playwright/sdk). More languages coming soon. | No | No |
+
+Choose Native Playwright when you want to keep running your suite from your own machine or CI, with the runner,
+reporters, and traces you already use.
 
 ## More Information
 
