@@ -48,7 +48,7 @@ designed to use a remote browser.
 | Browsers | Chromium, Firefox, WebKit | Chromium, Chrome, Firefox, WebKit | Chrome, Edge |
 | Languages | Any Playwright language | JavaScript, TypeScript | Any Playwright language |
 | Operating systems | Linux, Windows 11 | Windows, macOS | Windows, macOS, Linux (Chrome only), ChromiumOS |
-| Per-test results in Sauce Labs | Python, with the [Playwright for Python SDK](/web-apps/automated-testing/playwright/python-sdk) | No | No |
+| Per-test results in Sauce Labs | Python, with the [Playwright SDK](/web-apps/automated-testing/playwright/sdk) | No | No |
 
 Choose Native Playwright when you want to run your suite from your own CI with the runner, reporters, and
 traces you already use, or when you write Playwright tests in Python.
@@ -73,7 +73,7 @@ Pick the setup that matches your test framework:
 
 | You use | Do this |
 | :--- | :--- |
-| Python with pytest and pytest-playwright | Install the [Playwright for Python SDK](/web-apps/automated-testing/playwright/python-sdk). Your tests run on Sauce Labs with no code changes, and each test is listed in Sauce Labs with its status, retries, and video. |
+| Python with pytest and pytest-playwright | Install the [Playwright SDK](/web-apps/automated-testing/playwright/sdk). Your tests run on Sauce Labs with no code changes, and each test is listed in Sauce Labs with its status, retries, and video. |
 | Playwright Test (JavaScript or TypeScript), Java, or .NET | [Connect directly](#connect-directly) to a Sauce Labs browser. |
 
 ## Connect Directly
@@ -82,7 +82,7 @@ To connect directly, you request a browser from Sauce Labs, then pass the WebSoc
 Playwright's `connect()`. Each browser you request is one Sauce Labs job.
 
 :::note
-If you write your tests in Python, use the [Playwright for Python SDK](/web-apps/automated-testing/playwright/python-sdk)
+If you write your tests in Python, use the [Playwright SDK](/web-apps/automated-testing/playwright/sdk)
 instead. It connects to Sauce Labs for you and reports each test's results.
 :::
 
@@ -273,7 +273,7 @@ shows as 8 jobs in one build.
 
 What you see when you open a job depends on whether you use the SDK.
 
-### With the Python SDK
+### With the Playwright SDK
 
 Select a job to open the **Test Details** page. It shows the tests that ran in that job, one at a time, with each
 test's name, file, status, retry attempts, video, and steps.
@@ -286,7 +286,7 @@ and you can search or filter by status, then select a test to open it.
 <img src={useBaseUrl('img/playwright/native-all-tests.png')} alt="All Tests list grouped by file, showing passed, failed, and flaky tests with their browser and duration"/>
 
 For more, see
-[Playwright for Python SDK: View Your Results](/web-apps/automated-testing/playwright/python-sdk#view-your-results).
+[Playwright SDK: View Your Results](/web-apps/automated-testing/playwright/sdk#view-your-results).
 
 ### Without an SDK
 
@@ -307,11 +307,11 @@ These apply to Native Playwright during the Beta:
 | Operating systems | Linux and Windows 11 only. macOS and Windows 10 aren't available. | Use [`saucectl`](/web-apps/automated-testing/playwright) for macOS. |
 | Data centers | US West 1 and EU Central 1 only. | — |
 | Branded browsers | Only Playwright's Chromium, Firefox, and WebKit. Setting `channel` to `chrome` or `msedge` doesn't give you branded Chrome or Edge. | Use `saucectl` or [Playwright over Selenium Grid](/web-apps/automated-testing/playwright/selenium-grid). |
-| Test results without an SDK | Sauce Labs doesn't know which test ran in which browser context, and jobs show **Complete** with no pass or fail. | Use the Python SDK, or [set the job status](#mark-jobs-as-passed-or-failed) yourself. |
+| Test results without an SDK | Sauce Labs doesn't know which test ran in which browser context, and jobs show **Complete** with no pass or fail. | Use the [Playwright SDK](/web-apps/automated-testing/playwright/sdk) (Python), or [set the job status](#mark-jobs-as-passed-or-failed) yourself. |
 | Commands | The job's command list shows page loads and failed assertions, but not clicks, fills, or passing assertions. | Use the video, or your local Playwright trace. |
 
 ## More Information
 
-- [Playwright for Python SDK](/web-apps/automated-testing/playwright/python-sdk)
+- [Playwright SDK](/web-apps/automated-testing/playwright/sdk)
 - [Playwright: Connecting to a remote browser](https://playwright.dev/docs/api/class-browsertype#browser-type-connect)
 - [Data Center Endpoints](/basics/data-center-endpoints)

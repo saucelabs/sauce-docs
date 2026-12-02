@@ -11,7 +11,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 :::note
 The limitations below apply to Playwright with `saucectl`. For Native Playwright (Beta), see
 [Native Playwright limitations](/web-apps/automated-testing/playwright/native#limitations) and
-[Playwright for Python SDK limitations](/web-apps/automated-testing/playwright/python-sdk#limitations).
+[Playwright SDK limitations](/web-apps/automated-testing/playwright/sdk#limitations).
 :::
 
 ### Firefox on macOS 15 (Sequoia)

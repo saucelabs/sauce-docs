@@ -1,8 +1,8 @@
 ---
-id: python-sdk
-title: Playwright for Python SDK
+id: sdk
+title: Playwright SDK
 sidebar_label: Playwright SDK
-description: Run your pytest-playwright tests on Sauce Labs browsers with the Playwright for Python SDK, with per-test status, retries, and video in Sauce Labs.
+description: Run your Playwright tests on Sauce Labs browsers with the Sauce Labs Playwright SDK, with per-test status, retries, and video in Sauce Labs. Available for Python during the Beta.
 keywords:
 - playwright
 - python
@@ -14,9 +14,12 @@ keywords:
 
 <p><span className="sauceGreen">Beta</span></p>
 
-The Playwright for Python SDK runs your existing pytest-playwright tests on Sauce Labs browsers. You install one
-package and set your credentials, and your tests run on Chromium, Firefox, or WebKit on Sauce Labs with no change
-to your test code. Every test then appears in Sauce Labs with its name, status, retry attempts, and its own video.
+The Sauce Labs Playwright SDK runs your existing Playwright tests on Sauce Labs browsers. You install one package and
+set your credentials, and your tests run on Chromium, Firefox, or WebKit on Sauce Labs with no change to your test
+code. Every test then appears in Sauce Labs with its name, status, retry attempts, and its own video.
+
+During the Beta, the SDK is available for Python, with pytest and pytest-playwright. Support for more languages is
+planned.
 
 :::note Beta
 The SDK and [Native Playwright](/web-apps/automated-testing/playwright/native) are in Beta. Settings and how
