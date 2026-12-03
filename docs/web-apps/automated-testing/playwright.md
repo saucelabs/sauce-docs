@@ -10,9 +10,18 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 [Playwright](https://github.com/microsoft/playwright) is a testing framework that you can use to test your web apps remotely on Sauce Labs Cloud using the [`saucectl` CLI](/dev/cli/saucectl).
 
+:::tip New: Native Playwright (Beta)
+You can now run your existing Playwright tests on Sauce Labs browsers from your own machine or CI, in any Playwright
+language, with no changes to your test code. With the Playwright SDK, each test appears in Sauce Labs with its own
+status and video. The SDK is available for Python, and SDKs for JavaScript, TypeScript, Java, and .NET are coming
+soon. See [Native Playwright](/web-apps/automated-testing/playwright/native).
+:::
+
 ## Supported Languages
 
-JavaScript and TypeScript are supported out of the box.
+JavaScript and TypeScript are supported out of the box with `saucectl`.
+Python (with the [Playwright SDK](/web-apps/automated-testing/playwright/sdk)), Java, and .NET are
+supported with [Native Playwright](/web-apps/automated-testing/playwright/native) (Beta).
 Cucumber.js is not directly supported by Playwright. However, Playwright can be used as the backing automation framework. See [this setup guide](cucumberjs-playwright/quickstart.md) for more information.
 
 ## System Requirements
@@ -25,7 +34,8 @@ Supported OS:
 
 ## Supported Testing Platforms
 
-Sauce Labs supports the following test configurations for Playwright:
+Sauce Labs supports the following test configurations for Playwright with `saucectl`. For Native Playwright, see
+[Native Playwright: Supported Platforms](/web-apps/automated-testing/playwright/native#supported-platforms).
 
 <!-- vale sauce.DateFormat = NO -->
 <table id="table-fw">
@@ -153,6 +163,8 @@ The version numbers in the **Supported Browsers** column are the Chromium, Firef
 - [Quickstart](/web-apps/automated-testing/playwright/quickstart): Use our demo repository to quickly set up and run a sample Playwright project and test to see the results.
 - [Run your own tests](/web-apps/automated-testing/playwright/yaml): Customize `saucectl` to run your existing tests just by modifying the `config.yml` file for your project.
 - [Incorporate `saucectl` in your pipeline](/dev/cli/saucectl/usage/use-cases/#integrating-saucectl-in-your-ci-pipeline): Playwright on Sauce supports CI integrations with Circle CI, GitLab, Jenkins, and GitHub Actions.
+- [Native Playwright](/web-apps/automated-testing/playwright/native) (Beta): Run your existing Playwright tests on Sauce Labs browsers from your own machine or CI, with no code changes.
+- [Playwright SDK](/web-apps/automated-testing/playwright/sdk) (Beta): Run your tests on Sauce Labs with no code changes, and see each test's status, retries, and video. Available for Python; more languages coming soon.
 
 ## Playwright Reporter for Sauce Labs
 
