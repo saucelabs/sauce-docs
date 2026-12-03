@@ -959,6 +959,23 @@ suites:
 
 ---
 
+##### `crashReporting`
+
+<p><small>| OPTIONAL | BOOLEAN | <span className="sauceGreen">Real Devices Only</span> |</small></p>
+
+Captures the stack traces of app crashes during the test and sends them to Error Reporting. See [Crash/Error Reporting](/mobile-apps/features/mobile-app-diagnostics/crash-error-reporting/). [`resigningEnabled`](#resigningenabled) must be `true`.
+
+```yaml
+suites:
+  - name: My Saucy Test
+    appSettings:
+      resigningEnabled: true
+      instrumentation:
+        crashReporting: true
+```
+
+---
+
 ##### `biometrics`
 
 <p><small>| OPTIONAL | BOOLEAN | <span className="sauceGreen">Real Devices Only</span> |</small></p>
