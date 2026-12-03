@@ -156,9 +156,19 @@ module.exports = {
                         },
                         {
                             type: 'category',
-                            label: 'Other Integrations',
+                            label: 'Apple Platforms',
                             collapsed: true,
                             items: [
+                                {
+                                    type: 'category',
+                                    label: 'iOS',
+                                    collapsed: true,
+                                    items: [
+                                        'error-reporting/platform-integrations/ios/setup',
+                                        'error-reporting/platform-integrations/ios/configuration',
+                                        'error-reporting/platform-integrations/cocoa/report-delivery',
+                                    ],
+                                },
                                 {
                                     type: 'category',
                                     label: 'macOS',
@@ -170,6 +180,18 @@ module.exports = {
                                         'error-reporting/platform-integrations/macos/troubleshooting',
                                     ],
                                 },
+                                {
+                                    type: 'link',
+                                    label: 'tvOS',
+                                    href: '/error-reporting/platform-integrations/ios/setup/#supported-platforms',
+                                },
+                            ],
+                        },
+                        {
+                            type: 'category',
+                            label: 'Other Integrations',
+                            collapsed: true,
+                            items: [
                                 'error-reporting/platform-integrations/plcrash-reporter',
                                 'error-reporting/platform-integrations/source-map',
                                 'error-reporting/platform-integrations/session-replay',
@@ -240,6 +262,19 @@ module.exports = {
                 },
                 {
                     type: 'category',
+                    label: 'Error Processing',
+                    collapsed: true,
+                    items: [
+                        'error-reporting/project-setup/attributes',
+                        'error-reporting/project-setup/object-reprocessing',
+                        'error-reporting/project-setup/submission-actions',
+                        'error-reporting/project-setup/deduplication',
+                        'error-reporting/project-setup/deduplication-rules',
+                        'error-reporting/security-compliance/privacy-control',
+                    ],
+                },
+                {
+                    type: 'category',
                     label: 'Web Console Views',
                     collapsed: true,
                     items: [
@@ -303,29 +338,33 @@ module.exports = {
                 },
                 {
                     type: 'category',
+                    label: 'Alerts Setup',
+                    collapsed: true,
+                    items: [
+                        'error-reporting/project-setup/alerts',
+                        'error-reporting/project-setup/error-threshold-alerts',
+                    ],
+                },
+                {
+                    type: 'category',
+                    label: 'Scheduled Reports',
+                    collapsed: true,
+                    items: [
+                        'error-reporting/project-setup/scheduled-reports',
+                        'error-reporting/project-setup/manage-scheduled-reports',
+                    ],
+                },
+                {
+                    type: 'category',
                     label: 'Project Settings',
                     collapsed: true,
                     items: [
                         {
                             type: 'category',
-                            label: 'Error Processing',
-                            collapsed: true,
-                            items: [
-                                'error-reporting/project-setup/attributes',
-                                'error-reporting/project-setup/deduplication',
-                                'error-reporting/project-setup/deduplication-rules',
-                                'error-reporting/project-setup/submission-actions',
-                                'error-reporting/project-setup/object-reprocessing',
-                            ],
-                        },
-                        {
-                            type: 'category',
                             label: 'Workflow',
                             collapsed: true,
                             items: [
-                                'error-reporting/project-setup/alerts',
                                 'error-reporting/project-setup/connections',
-                                'error-reporting/project-setup/scheduled-reports',
                                 'error-reporting/project-setup/metrics-stability-scores',
                                 'error-reporting/project-setup/stability-metrics',
                                 'error-reporting/project-setup/metric-export',
@@ -365,7 +404,6 @@ module.exports = {
                     items: [
                         'error-reporting/security-compliance/audit-logs',
                         'error-reporting/security-compliance/common-questions',
-                        'error-reporting/security-compliance/privacy-control',
                     ],
                 },
                 {
@@ -763,6 +801,8 @@ module.exports = {
                                 'basics/integrations/wonderproxy',
                                 'basics/integrations/appdome',
                                 'basics/integrations/testrail',
+                                'basics/integrations/jira',
+                                'basics/integrations/slack',
                                 'basics/integrations/webhooks',
                             ],
                         },
@@ -1270,6 +1310,8 @@ module.exports = {
                                     label: 'Migration Guides',
                                     collapsed: true,
                                     items: [
+                                        'mobile-apps/automated-testing/appium/migration-guides/appium-4-migration',
+                                        'mobile-apps/automated-testing/appium/migration-guides/appium-3-migration',
                                         'mobile-apps/automated-testing/appium/migration-guides/appium-2-migration',
                                         'mobile-apps/automated-testing/appium/migration-guides/appium-stable-migration',
                                     ],
@@ -1731,6 +1773,7 @@ module.exports = {
                         'espresso',
                         'figma',
                         'pdf',
+                        'xcuitest',
                     ]
                         .sort()
                         .map((el) => `visual-testing/integrations/${el}`),
