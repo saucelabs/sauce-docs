@@ -83,11 +83,13 @@ Webhooks are sent as `POST` requests with a JSON body. The payload includes even
   "filesize": 15728640,
   "buildUrl": "https://your-org.testfairy.com/projects/61545",
   "landingPageUrl": "https://your-org.testfairy.com/install/8f3c2a1b9d4e3b2c",
-  "landingPageBuildUrl": "https://your-org.testfairy.com/install/9d4e3b2c8f3c2a1b",
+  "landingPageBuildUrl": "https://your-org.testfairy.com/install/my-app?build=123",
   "appUrl": "https://your-org.testfairy.com/install/9d4e3b2c8f3c2a1b/download",
   "changeLog": "Fixed login crash on startup."
 }
 ```
+
+`landingPageBuildUrl` opens this build. If the app has a URL alias, it is `/install/{alias}?build={buildId}`. Otherwise it is `/install/{token}` with the build's own token.
 
 ### `download` event
 

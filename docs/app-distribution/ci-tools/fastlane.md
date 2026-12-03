@@ -112,8 +112,8 @@ The response is a hash containing all fields from the [upload API](/app-distribu
 | `metadata`                         | Metadata associated with the build                |
 | `has_testfairy_sdk`                | Always `false`; present for compatibility only    |
 | `symbols_download_url`             | URL to download symbols file (if uploaded)        |
-| `landing_page_url`                 | URL of the build's landing page                   |
-| `build_specific_landing_page_url`  | Landing page URL specific to this build           |
+| `landing_page_url`                 | URL of the app's landing page                     |
+| `build_specific_landing_page_url`  | Landing page URL for this build (`?build=` form if the app has a URL alias) |
 | `attachments`                      | Always `null`; present for compatibility only     |
 | `landing_page_mode`                | Landing page visibility (`open` or `closed`)      |
 | `app_description`                  | Description text displayed on the landing page    |
