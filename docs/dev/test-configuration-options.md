@@ -356,9 +356,11 @@ Sets command timeout in seconds. As a safety measure to prevent Selenium crashes
 
 ### `idleTimeout`
 
-<p><small>| OPTIONAL | DURATION | INTEGER | <span className="sauceGreen">Desktop Only</span> | </small></p>
+<p><small>| OPTIONAL | DURATION | INTEGER | <span className="sauceGreen">Desktop and Virtual Devices</span> | </small></p>
 
-Sets idle test timeout in seconds. As a safety measure to prevent tests from running too long after something has gone wrong, we limit how long a browser can wait for a test to send a new command. This is set to 90 seconds by default and limited to a maximum value of 1000 seconds.
+Sets idle test timeout in seconds. As a safety measure to prevent tests from running too long after something has gone wrong, we limit how long a browser or virtual device can wait for a test to send a new command. This is set to 90 seconds by default and limited to a maximum value of 1000 seconds.
+
+On Android Emulators and iOS Simulators, `idleTimeout` sets how long the session waits for a new command before it times out. To allow longer pauses between commands on a virtual device, set `idleTimeout`, not [`appium:newCommandTimeout`](#appiumnewcommandtimeout).
 
 ```java
 "idleTimeout": 90
@@ -930,6 +932,10 @@ Specifies the amount of time in seconds, in which the driver waits for a new com
 MutableCapabilities capabilities = new MutableCapabilities();
 capabilities.setCapability("appium:newCommandTimeout", 90);
 ```
+
+:::note
+On Android Emulators and iOS Simulators, `appium:newCommandTimeout` doesn't change how long the session waits for a new command. Use [`idleTimeout`](#idletimeout) instead.
+:::
 
 :::tip
 Using Appium 2? Prevent `appium:`-prefix repetitiveness and start using [`appium:options`](#appiumoptions) for Real Devices instead.
