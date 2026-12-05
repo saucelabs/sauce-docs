@@ -53,6 +53,7 @@ Sauce MCP works with any MCP-compatible client, including:
   <a className="client-tile" href="/sauce-ai/sauce-mcp-getting-started"><img src={useBaseUrl('img/sauce-mcp/clients/antigravity.png')} alt="Antigravity logo" /><span>Antigravity</span></a>
   <a className="client-tile" href="/sauce-ai/sauce-mcp-getting-started"><img src={useBaseUrl('img/sauce-mcp/clients/gemini.svg')} alt="Google Gemini logo" /><span>Gemini CLI</span></a>
   <a className="client-tile" href="/sauce-ai/sauce-mcp-getting-started"><img src={useBaseUrl('img/sauce-mcp/clients/goose.png')} alt="Goose logo" /><span>Goose</span></a>
+  <a className="client-tile" href="/sauce-ai/sauce-mcp-getting-started"><img src={useBaseUrl('img/sauce-mcp/clients/openai.svg')} alt="OpenAI Codex logo" /><span>Codex</span></a>
 </div>
 
 See [Connect your AI client](/sauce-ai/sauce-mcp-getting-started) for setup instructions.
