@@ -8,9 +8,11 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-In addition to website testing, Sauce Visual also supports testing of native mobile apps for Android and iOS with Appium.
+In addition to website testing, Sauce Visual also supports testing of native apps:
+- Android and iOS apps with Appium.
+- iOS, iPadOS, tvOS, and macOS apps with XCUITest. See [XCUITest Integration](/visual-testing/integrations/xcuitest/).
 
-In principle, the process is the same as writing a visual test for a website, except that instead of a website, a mobile native app needs to be specified in the capabilities.
+With Appium, the process is the same as writing a visual test for a website, except that instead of a website, a mobile native app needs to be specified in the capabilities.
 
 Check [our examples](https://github.com/saucelabs/visual-examples/) to see visual for mobile native in action.
 
@@ -39,4 +41,5 @@ Learn more about native full-page options on the integration pages:
 <ul>
   <li><a href="/visual-testing/integrations/java/#full-page-screenshots">Java</a></li>
   <li><a href="/visual-testing/integrations/webdriverio/#full-page-screenshots">WebdriverIO</a></li>
+  <li><a href="/visual-testing/integrations/xcuitest/#full-page-screenshots">XCUITest</a></li>
 </ul>
