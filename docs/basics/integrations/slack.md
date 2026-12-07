@@ -9,6 +9,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+<p><span className="sauceGreen">Beta</span></p>
+
 Slack is a messaging platform that teams use to communicate and collaborate in channels. The Sauce Labs integration with Slack lets you send Sauce Labs test results and alerts directly to your Slack channels, so your team can see important results without having to continuously check the [Sauce Labs dashboard](/test-results/viewing-test-results/). The following sections explain how to set up the integration and use it with your Sauce Labs tests.
 
 :::note
@@ -34,7 +36,7 @@ The integration is configured and managed entirely in Sauce Labs. You can use it
 Before you begin, make sure you have:
 
 * Access to the Slack workspace that you want to connect to Sauce Labs.
-* A Sauce Labs account with access to the [Integrations](https://app.saucelabs.com/integrations) page. See [Viewing Test Results](/test-results/viewing-test-results/) for where results appear before you route them to Slack.
+* A Sauce Labs account with the organization admin role. Only an organization admin can set up and configure the Slack integration on the [Integrations](https://app.saucelabs.com/integrations) page. See [Viewing Test Results](/test-results/viewing-test-results/) for where results appear before you route them to Slack.
 * Permission to authorize apps in your Slack workspace. A Slack administrator may be required to authorize the Slack integration for your workspace.
 
 ## Authentication and Permissions
@@ -71,21 +73,11 @@ The Slack integration uses **Slack's app authorization** instead of an API key o
 
 If your Slack workspace restricts app installations, a Slack administrator may need to approve the Sauce Labs app before you can connect the workspace.
 
-To revoke access, [disconnect the workspace](#disconnect-a-slack-workspace) in Sauce Labs. This also disconnects saucebot from your Slack workspace.
+To revoke access, [disconnect the workspace](#disconnect-a-slack-workspace) in Sauce Labs. Disconnecting deletes the tokens that Sauce Labs stores for the workspace, but it doesn't remove saucebot from your Slack workspace. To remove saucebot, remove the Sauce Labs app in your Slack workspace settings.
 
 ## Set Up the Integration
 
-Setting up the integration has three parts: install the Sauce Labs app in Slack, connect your Slack workspace in Sauce Labs, and add the channels that should receive notifications.
-
-### Install the Sauce Labs App in Slack
-
-**Step 1:** Sign in to the Slack workspace that you want to connect to Sauce Labs.
-
-**Step 2:** From the Slack Marketplace, search for the Sauce Labs integration and install it.
-
-**Step 3:** Add saucebot as a member of each public channel where you want to receive alerts.
-
-**Step 4:** Return to Sauce Labs to connect the workspace.
+Setting up the integration has two parts: connect your Slack workspace in Sauce Labs, and add the channels that should receive notifications. You don't need to install anything from the Slack Marketplace. Connecting the workspace from Sauce Labs adds the Sauce Labs app (saucebot) to your Slack workspace.
 
 ### Connect Your Slack Workspace
 
@@ -129,15 +121,17 @@ Only public channels available to the Sauce Labs Slack integration appear in the
 
 To add a Slack channel:
 
-**Step 1:** In the connected workspace, select **Add Channel**.
+**Step 1:** In Slack, add saucebot as a member of the public channel where you want to receive alerts.
+
+**Step 2:** In Sauce Labs, in the connected workspace, select **Add Channel**.
 
 <img src={useBaseUrl('/img/integrations/slack/slack-9.png')} alt="Add Channel button on the connected workspace card"/>
 
-**Step 2:** In the **Add Channel** dialog, select the **Slack Channel** field to view the available channels, and then select the channel where you want to receive Sauce Labs notifications.
+**Step 3:** In the **Add Channel** dialog, select the **Slack Channel** field to view the available channels, and then select the channel where you want to receive Sauce Labs notifications.
 
 <img src={useBaseUrl('/img/integrations/slack/slack-10.png')} alt="Slack Channel field in the Add Channel dialog"/>
 
-**Step 3:** Click **Add Channel**.
+**Step 4:** Click **Add Channel**.
 
 <img src={useBaseUrl('/img/integrations/slack/slack-11.png')} alt="Add Channel button in the Add Channel dialog"/>
 
@@ -150,7 +144,7 @@ To add a Slack channel:
 After setup, confirm the integration from both sides:
 
 * **In Sauce Labs:** On the **[Slack Configuration](#slack-configuration-page)** page, the workspace card shows the **Connected** status, and the channels you added are listed under **Channels**. If the workspace is not connected, see [Connect Your Slack Workspace](#connect-your-slack-workspace). If a channel is missing, see [Add Slack Channels](#add-slack-channels).
-* **In Slack:** Saucebot is a member of each channel you added. If it is not, see [Install the Sauce Labs App in Slack](#install-the-sauce-labs-app-in-slack).
+* **In Slack:** Saucebot is a member of each channel you added. If it is not, add saucebot to the channel in Slack. See [Add Slack Channels](#add-slack-channels).
 
 If either check still fails, see [Troubleshooting](#troubleshooting).
 
@@ -300,7 +294,11 @@ Disconnect a Slack workspace when you no longer want Sauce Labs to send notifica
 
 <img src={useBaseUrl('/img/integrations/slack/slack-26.png')} alt="Disconnect option in the workspace More options menu"/>
 
-**Result:** The workspace is disconnected from Sauce Labs, and saucebot is also disconnected from your Slack workspace. Other Slack workspaces connected to your Sauce Labs organization remain unaffected.
+**Result:** The workspace is disconnected from Sauce Labs, and the tokens that Sauce Labs stored for it are deleted. Other Slack workspaces connected to your Sauce Labs organization remain unaffected.
+
+:::note
+Disconnecting doesn't remove saucebot from your Slack workspace. To remove it, remove the Sauce Labs app in your Slack workspace settings. You may need a Slack administrator to do this.
+:::
 
 ## Alert Reference
 
@@ -338,6 +336,13 @@ If the Slack integration does not work as expected, use the following solutions 
 <summary><strong>You cannot authorize the Sauce Labs app in Slack</strong></summary>
 
 Your Slack workspace may require administrator approval for apps. Contact a Slack administrator to authorize the Slack integration for your workspace.
+
+</details>
+
+<details>
+<summary><strong>You cannot configure the Slack integration in Sauce Labs</strong></summary>
+
+Only an organization admin can set up and configure the Slack integration. Contact an organization admin in your Sauce Labs organization to connect the workspace or change its settings.
 
 </details>
 
