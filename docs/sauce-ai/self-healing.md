@@ -123,13 +123,17 @@ A test shows one badge. If a test both healed some commands and then failed on a
 
 ## Review Healed Commands in Test Details
 
-**Step 1:** Open the test results, and then click the test to open **Test Details**. For more information, see [View Test Results](/sauce-ai/test-authoring/view-your-test-results/).
+After a run with self-healing turned on, review what self-healing changed in **Test Details**. You can see which steps were healed or couldn't be healed, compare the original selector with the one that self-healing used, and decide whether to update your test case.
 
-Under the test name, the **Self-healing** line shows how many commands were healed and in which steps. To go to the first healed command, click **Jump to first heal**.
+**Step 1:** In Sauce Labs, click **Automated**, and then click **Test Results**.
 
-<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-summary.png')} alt="Self-healing line under the test name in Test Details, with the number of healed commands, the healed steps, and the Jump to first heal link" width="100%"/>
+<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-test-results-nav.png')} alt="Test Results option under Automated in the left navigation menu" width="100%"/>
 
-**Step 2:** In the **Commands** list, find the test steps with a self-healing badge. A step that self-healing fixed shows **Healed**.
+**Step 2:** Click the test that ran with self-healing to open **Test Details**. For more information, see [View Test Results](/sauce-ai/test-authoring/view-your-test-results/).
+
+<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-test-results-list.png')} alt="List of test runs on the Test Results page" width="100%"/>
+
+**Step 3:** In the **Commands** list, find the test steps with a self-healing badge. A step that self-healing fixed shows **Healed**.
 
 When you expand a healed step, a line shows what changed and how confident Sauce AI was in the match, for example **Very strong match · 99% confidence**.
 
@@ -139,11 +143,11 @@ A step that self-healing couldn't fix shows **Couldn't heal**, and the test stop
 
 <img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-couldnt-heal.png')} alt="Click on an element step with the Couldn't heal badge in the Commands list of Test Details" width="100%"/>
 
-**Step 3:** Click the healed command to see the original selector and the selector that self-healing used. The original selector is shown in red, and the new one in green. To copy the new selector, click **Copy**.
+**Step 4:** Click the healed command to see the original selector and the selector that self-healing used. The original selector is shown in red, and the new one in green. To copy the new selector, click **Copy**.
 
 <img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-selector-diff.png')} alt="Healed Find element command opened to show the original selector in red and the new selector in green" width="672"/>
 
-**Step 4:** To see a heal in the test video, click the timestamp next to one of the commands that were part of the healing attempt. The video jumps to that moment.
+**Step 5:** To see a heal in the test video, click the timestamp next to one of the commands that were part of the healing attempt. The video jumps to that moment.
 
 If self-healing was on but no command needed it, the test shows the **Nothing healed** badge.
 
