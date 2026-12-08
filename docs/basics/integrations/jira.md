@@ -235,7 +235,7 @@ Disconnect the Jira site when you no longer want to create Jira tickets from Sau
 
 **Step 2:** Under **Connected Sites**, click the **More options (⋯)** menu next to the Jira site, and then click **Disconnect**.
 
-<img src={useBaseUrl('/img/integrations/jira/jira-21.png')} alt="Disconnect button for the connected Jira site on the Jira Configuration page"/>
+<img src={useBaseUrl('/img/integrations/jira/jira-21.png')} alt="More options menu open next to the connected Jira site, with the Disconnect option, on the Jira Configuration page"/>
 
 **Result:** The Jira site is disconnected from Sauce Labs, and the tokens that Sauce Labs stored for it are deleted. If no other Jira site is connected, the **Create Jira Ticket** option is disabled, with the hint **Connect a Jira site under Integrations**. Tickets that were already created stay in Jira.
 
