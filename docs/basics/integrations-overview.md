@@ -25,6 +25,7 @@ Looking for community-built test frameworks such as Maestro or Vibium? See [Comm
   <a className="client-tile" href="/sauce-ai/sauce-mcp-getting-started"><img src={useBaseUrl('img/sauce-mcp/clients/antigravity.png')} alt="Antigravity logo" /><span>Antigravity</span></a>
   <a className="client-tile" href="/sauce-ai/sauce-mcp-getting-started"><img src={useBaseUrl('img/sauce-mcp/clients/gemini.svg')} alt="Google Gemini logo" /><span>Gemini CLI</span></a>
   <a className="client-tile" href="/sauce-ai/sauce-mcp-getting-started"><img src={useBaseUrl('img/sauce-mcp/clients/goose.png')} alt="Goose logo" /><span>Goose</span></a>
+  <a className="client-tile" href="/sauce-ai/sauce-mcp-getting-started"><img src={useBaseUrl('img/sauce-mcp/clients/openai.svg')} alt="OpenAI Codex logo" /><span>Codex</span></a>
 </div>
 
 See [Connect your AI client](/sauce-ai/sauce-mcp-getting-started) for setup instructions.
@@ -209,6 +210,27 @@ Your CI/CD process needs automated testing in order to be successful. Sauce Labs
     <div className="container">
         <a href="https://zebrunner.com/documentation/integrations/saucelabs/"> <img src={useBaseUrl('img/integrations/zebrunner.png')} alt="Zebrunner logo" width="50" />
         <h3>Zebrunner</h3>
+        </a>
+    </div>
+  </div>
+</div>
+
+## Issue Tracking and Notifications
+
+Create Jira tickets from your test results, and send test result notifications to your Slack channels.
+
+<div className="box-wrapper" markdown="1">
+  <div className="box box1 card">
+    <div className="container">
+        <a href="/basics/integrations/jira/"> <img src={useBaseUrl('img/integrations/jira.png')} alt="Jira logo" width="50" />
+        <h3>Jira (Beta)</h3>
+        </a>
+    </div>
+  </div>
+  <div className="box box2 card">
+    <div className="container">
+        <a href="/basics/integrations/slack/"> <img src={useBaseUrl('img/integrations/slack.svg')} alt="Slack logo" width="50" />
+        <h3>Slack</h3>
         </a>
     </div>
   </div>

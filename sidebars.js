@@ -156,9 +156,19 @@ module.exports = {
                         },
                         {
                             type: 'category',
-                            label: 'Other Integrations',
+                            label: 'Apple Platforms',
                             collapsed: true,
                             items: [
+                                {
+                                    type: 'category',
+                                    label: 'iOS',
+                                    collapsed: true,
+                                    items: [
+                                        'error-reporting/platform-integrations/ios/setup',
+                                        'error-reporting/platform-integrations/ios/configuration',
+                                        'error-reporting/platform-integrations/cocoa/report-delivery',
+                                    ],
+                                },
                                 {
                                     type: 'category',
                                     label: 'macOS',
@@ -170,6 +180,18 @@ module.exports = {
                                         'error-reporting/platform-integrations/macos/troubleshooting',
                                     ],
                                 },
+                                {
+                                    type: 'link',
+                                    label: 'tvOS',
+                                    href: '/error-reporting/platform-integrations/ios/setup/#supported-platforms',
+                                },
+                            ],
+                        },
+                        {
+                            type: 'category',
+                            label: 'Other Integrations',
+                            collapsed: true,
+                            items: [
                                 'error-reporting/platform-integrations/plcrash-reporter',
                                 'error-reporting/platform-integrations/source-map',
                                 'error-reporting/platform-integrations/session-replay',
@@ -240,6 +262,19 @@ module.exports = {
                 },
                 {
                     type: 'category',
+                    label: 'Error Processing',
+                    collapsed: true,
+                    items: [
+                        'error-reporting/project-setup/attributes',
+                        'error-reporting/project-setup/object-reprocessing',
+                        'error-reporting/project-setup/submission-actions',
+                        'error-reporting/project-setup/deduplication',
+                        'error-reporting/project-setup/deduplication-rules',
+                        'error-reporting/security-compliance/privacy-control',
+                    ],
+                },
+                {
+                    type: 'category',
                     label: 'Web Console Views',
                     collapsed: true,
                     items: [
@@ -303,29 +338,33 @@ module.exports = {
                 },
                 {
                     type: 'category',
+                    label: 'Alerts Setup',
+                    collapsed: true,
+                    items: [
+                        'error-reporting/project-setup/alerts',
+                        'error-reporting/project-setup/error-threshold-alerts',
+                    ],
+                },
+                {
+                    type: 'category',
+                    label: 'Scheduled Reports',
+                    collapsed: true,
+                    items: [
+                        'error-reporting/project-setup/scheduled-reports',
+                        'error-reporting/project-setup/manage-scheduled-reports',
+                    ],
+                },
+                {
+                    type: 'category',
                     label: 'Project Settings',
                     collapsed: true,
                     items: [
                         {
                             type: 'category',
-                            label: 'Error Processing',
-                            collapsed: true,
-                            items: [
-                                'error-reporting/project-setup/attributes',
-                                'error-reporting/project-setup/deduplication',
-                                'error-reporting/project-setup/deduplication-rules',
-                                'error-reporting/project-setup/submission-actions',
-                                'error-reporting/project-setup/object-reprocessing',
-                            ],
-                        },
-                        {
-                            type: 'category',
                             label: 'Workflow',
                             collapsed: true,
                             items: [
-                                'error-reporting/project-setup/alerts',
                                 'error-reporting/project-setup/connections',
-                                'error-reporting/project-setup/scheduled-reports',
                                 'error-reporting/project-setup/metrics-stability-scores',
                                 'error-reporting/project-setup/stability-metrics',
                                 'error-reporting/project-setup/metric-export',
@@ -365,7 +404,6 @@ module.exports = {
                     items: [
                         'error-reporting/security-compliance/audit-logs',
                         'error-reporting/security-compliance/common-questions',
-                        'error-reporting/security-compliance/privacy-control',
                     ],
                 },
                 {
@@ -440,6 +478,7 @@ module.exports = {
                 'dev/api/error-reporting', // Error Reporting
                 'dev/api/insights', // Insights
                 'dev/api/jobs', // Jobs
+                'app-distribution/developer/api-reference', // Mobile App Distribution
                 'dev/api/performance', // Performance
                 'dev/api/platform', // Platform
                 {
@@ -456,6 +495,7 @@ module.exports = {
                 'dev/api/storage', // Storage
                 'dev/api/test-authoring', // Test Authoring
                 'dev/api/usage', // Usage Analytics
+                'dev/api/visual', // Visual
             ],
         },
         {
@@ -519,6 +559,22 @@ module.exports = {
                                         'dev/cli/saucectl/artifacts/download',
                                         'dev/cli/saucectl/artifacts/list',
                                         'dev/cli/saucectl/artifacts/upload',
+                                    ],
+                                },
+                                {
+                                    type: 'category',
+                                    label: 'saucectl authoring',
+                                    collapsed: true,
+                                    link: {
+                                        type: 'doc',
+                                        id: 'dev/cli/saucectl/authoring/authoring',
+                                    },
+                                    items: [
+                                        'dev/cli/saucectl/authoring/testcases',
+                                        'dev/cli/saucectl/authoring/testsuites',
+                                        'dev/cli/saucectl/authoring/schedules',
+                                        'dev/cli/saucectl/authoring/variables',
+                                        'dev/cli/saucectl/authoring/download-artifact',
                                     ],
                                 },
                                 'dev/cli/saucectl/completion',
@@ -619,6 +675,7 @@ module.exports = {
                             items: [
                                 'basics/community-frameworks',
                                 'basics/community-frameworks/maestro',
+                                'basics/community-frameworks/mobilewright',
                                 'basics/community-frameworks/vibium',
                             ],
                         },
@@ -744,6 +801,8 @@ module.exports = {
                                 'basics/integrations/wonderproxy',
                                 'basics/integrations/appdome',
                                 'basics/integrations/testrail',
+                                'basics/integrations/jira',
+                                'basics/integrations/slack',
                                 'basics/integrations/webhooks',
                             ],
                         },
@@ -798,6 +857,7 @@ module.exports = {
                                 'secure-connections/sauce-connect-5/guides/localhost-proxying',
                                 'secure-connections/sauce-connect-5/guides/proxies',
                                 'secure-connections/sauce-connect-5/guides/tls-resigning',
+                                'secure-connections/sauce-connect-5/guides/grpc',
                                 'secure-connections/sauce-connect-5/guides/inspecting',
                                 'secure-connections/sauce-connect-5/guides/ci-cd-integration',
                                 'secure-connections/sauce-connect-5/guides/sharing-tunnel',
@@ -958,9 +1018,92 @@ module.exports = {
                     label: 'Developer',
                     collapsed: true,
                     items: [
-                        'app-distribution/developer/api-reference',
+                        {
+                            type: 'link',
+                            label: 'API Reference',
+                            href: '/app-distribution/developer/api-reference',
+                        },
                         'app-distribution/developer/legacy-api-v1',
                         'app-distribution/developer/api-migration-guide',
+                    ],
+                },
+                {
+                    type: 'category',
+                    label: 'Sauce Mobile SDK',
+                    className: 'sidebar-beta',
+                    collapsed: true,
+                    items: [
+                        'app-distribution/sdk/adding-sauce-mobile-beta-sdk',
+                        'app-distribution/sdk/backtrace-coexistence',
+                        {
+                            type: 'category',
+                            label: 'Android',
+                            collapsed: true,
+                            items: [
+                                'app-distribution/sdk/android/integrating-android',
+                            ],
+                        },
+                        {
+                            type: 'category',
+                            label: 'iOS',
+                            collapsed: true,
+                            items: [
+                                'app-distribution/sdk/ios/integrating-ios',
+                                'app-distribution/sdk/ios/hiding-webview',
+                                'app-distribution/sdk/ios/log-network',
+                            ],
+                        },
+                        {
+                            type: 'category',
+                            label: 'React Native',
+                            collapsed: true,
+                            items: [
+                                'app-distribution/sdk/react-native/react-native',
+                                'app-distribution/sdk/react-native/expo',
+                            ],
+                        },
+                        'app-distribution/sdk/viewing-sessions',
+                        'app-distribution/sdk/viewing-feedback',
+                        'app-distribution/sdk/options',
+                        'app-distribution/sdk/session-attributes',
+                        'app-distribution/sdk/identifying-users',
+                        'app-distribution/sdk/user-feedback',
+                        'app-distribution/sdk/app-updates',
+                        'app-distribution/sdk/logging',
+                        'app-distribution/sdk/remote-logging',
+                        'app-distribution/sdk/map-locations',
+                        'app-distribution/sdk/private-cloud-int',
+                        'app-distribution/sdk/sauce-mobile-beta-production',
+                        'app-distribution/sdk/crash-handler-testing',
+                        'app-distribution/sdk/supported-platforms',
+                        {
+                            type: 'category',
+                            label: 'Bug Tracking',
+                            collapsed: true,
+                            items: [
+                                'app-distribution/sdk/bug-tracking/jira-cloud',
+                            ],
+                        },
+                        {
+                            type: 'category',
+                            label: 'Security',
+                            collapsed: true,
+                            items: [
+                                'app-distribution/sdk/security/data-encryption',
+                                'app-distribution/sdk/security/hiding-data',
+                            ],
+                        },
+                        {
+                            type: 'category',
+                            label: 'Migrating from the TestFairy SDK',
+                            collapsed: true,
+                            items: [
+                                'app-distribution/sdk/migration/overview',
+                                'app-distribution/sdk/migration/ios',
+                                'app-distribution/sdk/migration/android',
+                                'app-distribution/sdk/migration/react-native',
+                            ],
+                        },
                     ],
                 },
                 {
@@ -988,6 +1131,8 @@ module.exports = {
                             collapsed: true,
                             items: [
                                 'testfairy/app-distribution/managing-dist',
+                                'testfairy/app-distribution/ad-hoc-ipa',
+                                'testfairy/app-distribution/adding-udids',
                                 'testfairy/app-distribution/app-versioning',
                                 'testfairy/app-distribution/landing-pages',
                                 'testfairy/app-distribution/app-expiration',
@@ -1005,6 +1150,7 @@ module.exports = {
                                 'testfairy/testers/building-testers-app',
                                 'testfairy/testers/testing-android-apps',
                                 'testfairy/testers/reg-ios-device',
+                                'testfairy/testers/custom-ent-apps',
                                 'testfairy/testers/testers-dashboard',
                             ],
                         },
@@ -1164,6 +1310,8 @@ module.exports = {
                                     label: 'Migration Guides',
                                     collapsed: true,
                                     items: [
+                                        'mobile-apps/automated-testing/appium/migration-guides/appium-4-migration',
+                                        'mobile-apps/automated-testing/appium/migration-guides/appium-3-migration',
                                         'mobile-apps/automated-testing/appium/migration-guides/appium-2-migration',
                                         'mobile-apps/automated-testing/appium/migration-guides/appium-stable-migration',
                                     ],
@@ -1227,6 +1375,11 @@ module.exports = {
                             type: 'link',
                             label: 'Maestro (Community)',
                             href: '/basics/community-frameworks/maestro',
+                        },
+                        {
+                            type: 'link',
+                            label: 'Mobilewright (Community)',
+                            href: '/basics/community-frameworks/mobilewright',
                         },
                         'mobile-apps/automated-testing/ipa-files',
                         'mobile-apps/automated-testing/app-files',
@@ -1313,6 +1466,8 @@ module.exports = {
                             items: [
                                 'web-apps/automated-testing/playwright',
                                 'web-apps/automated-testing/playwright/quickstart',
+                                'web-apps/automated-testing/playwright/native',
+                                'web-apps/automated-testing/playwright/sdk',
                                 'web-apps/automated-testing/playwright/selenium-grid',
                                 'web-apps/automated-testing/playwright/yaml',
                                 'web-apps/automated-testing/playwright/advanced',
@@ -1620,6 +1775,7 @@ module.exports = {
                         'espresso',
                         'figma',
                         'pdf',
+                        'xcuitest',
                     ]
                         .sort()
                         .map((el) => `visual-testing/integrations/${el}`),
