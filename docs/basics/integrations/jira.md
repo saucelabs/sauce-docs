@@ -233,7 +233,7 @@ Disconnect the Jira site when you no longer want to create Jira tickets from Sau
 
 <img src={useBaseUrl('/img/integrations/jira/jira-20.png')} alt="Configure button for Integrate with Jira on the Integrations page"/>
 
-**Step 2:** Under **Connected Sites**, click **Disconnect** next to the Jira site.
+**Step 2:** Under **Connected Sites**, click the **More options (⋯)** menu next to the Jira site, and then click **Disconnect**.
 
 <img src={useBaseUrl('/img/integrations/jira/jira-21.png')} alt="Disconnect button for the connected Jira site on the Jira Configuration page"/>
 
