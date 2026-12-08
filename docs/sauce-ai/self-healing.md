@@ -2,7 +2,7 @@
 id: self-healing
 title: Self-Healing (Beta)
 sidebar_label: Self-Healing
-description: "Use self-healing to keep Sauce AI test runs going when an element's selector changes, and review which commands were healed in Test Details, Test Results, and Build Details."
+description: "Use self-healing to keep Sauce AI test runs going when an element's selector changes, and review which commands were healed in Test Details."
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -10,7 +10,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 <p><span className="sauceYellow">Beta release</span></p>
 
 :::note
-Self-healing is available only to organizations that have it enabled. Features and labels may change before general availability.
+Self-healing is available only to organizations that have Sauce AI for Test Authoring enabled. Features and labels may change before general availability.
 :::
 
 Tests find elements on a page with selectors, such as `data-test="checkout"`. When your application changes and a selector no longer matches, the test fails even if the application works. Self-healing reduces these failures. When a selector finds nothing during a test run, Sauce AI looks for the element in other ways and, if it is confident it found the right one, uses it so the test can continue.
@@ -23,14 +23,14 @@ In Beta, self-healing works for:
 
 - Web tests that you author and run in Sauce AI Test Authoring.
 
-Self-healing doesn't support:
+Self-healing doesn't currently support:
 
 - Mobile app tests.
 - Tests that you export and run outside Sauce Labs, such as test code in your own repository.
 
 ## How Self-Healing Works
 
-Self-healing applies only to commands that look up an element, such as **Find element**. Commands that don't look up an element, such as navigating to a URL, sending keys, or getting the page title, are never healed.
+Self-healing applies only to commands that look up an element, such as **Find element**. Commands that don't look up an element, such as navigating to a URL, sending keys, or getting the page title, aren't healed at this point.
 
 Self-healing fixes only elements whose selector changed, for example when an ID or attribute was renamed. It doesn't fix failures caused by timing, network issues, test data, or layout changes.
 
@@ -44,16 +44,14 @@ When the original selector of a command finds nothing, Sauce AI searches the pag
 A failure below 85% confidence can mean that your application changed in a way that needs attention, or that there is a bug. Review the command to decide whether to update the test case or fix the application.
 
 :::note
-In Beta, a heal applies only to the run in which it happens. Your saved test case doesn't change. To keep a healed selector, update the test case.
+In Beta, a heal applies only to the test execution in which it happens. Your saved test case doesn't change. To keep a healed selector, update the test case manually.
 :::
 
 ## Enable Self-Healing
 
 ### Prerequisites
 
-- Self-healing must be enabled for your organization. If you don't see the **Self-healing** toggle, contact your organization admin.
-
-{/* TODO: Confirm on staging whether an org admin turns on self-healing in Organization Settings, and add the steps to this section. */}
+- Self-healing must be enabled for your organization. If you don't see the **Self-healing** toggle, contact your Sauce Labs representative.
 
 ### Turn On Self-Healing for a Test Case Run
 
@@ -121,7 +119,7 @@ After a run with self-healing turned on, Sauce AI shows a badge on the test, on 
 
 <img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-statuses.png')} alt="Test results with the Couldn't heal, Nothing healed, and Healed badges next to the test names" width="618"/>
 
-A test shows one badge. If a test both healed some commands and then failed on a command that couldn't be healed, it shows **Couldn't heal**. Tests that ran with self-healing turned off show no badge.
+A test shows one badge. If a test both healed some commands and then failed on a command that couldn't be healed, it shows **Couldn't heal**. Tests that ran with self-healing turned off show no self-healing badge.
 
 ## Review Healed Commands in Test Details
 
@@ -145,27 +143,9 @@ A step that self-healing couldn't fix shows **Couldn't heal**, and the test stop
 
 <img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-selector-diff.png')} alt="Healed Find element command opened to show the original selector in red and the new selector in green" width="672"/>
 
-**Step 4:** To see a heal in the test video, click a healing marker on the video timeline. The video jumps to that moment. To move between heals, click **Previous heal** or **Next heal**.
-
-<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-video.png')} alt="Video timeline in Test Details with healing markers and the Previous heal and Next heal links" width="600"/>
+**Step 4:** To see a heal in the test video, click the timestamp next to one of the commands that were part of the healing attempt. The video jumps to that moment.
 
 If self-healing was on but no command needed it, the test shows the **Nothing healed** badge.
-
-## View Self-Healing Results in Test Results and Build Details
-
-On the **Test Results** page, finished runs that had self-healing turned on show a self-healing badge next to the test name. Hover over the badge to see a summary of what self-healing did in the run, and click **Open test details** to go to the test. To show only certain results, use the **Self-healing** filter at the top of the page.
-
-<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-test-results.png')} alt="Test Results with the Self-healing filter, a Healed badge next to a test name, and the hover card that opens from the badge" width="100%"/>
-
-On the **Build Details** page, the summary shows how many tests were healed. To filter the tests in the build, click the **Healing result** list next to **View by**, and then select one or more options:
-
-- **Couldn't heal**
-- **Healed**
-- **Nothing healed**
-
-To remove the filter, click **Clear**.
-
-<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-build-details.png')} alt="Build Details with the healed count in the summary and the Healing result filter open, showing the Couldn't heal, Healed, and Nothing healed options" width="838"/>
 
 ## Related Topics
 
