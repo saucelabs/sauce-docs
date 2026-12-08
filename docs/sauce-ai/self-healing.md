@@ -15,7 +15,7 @@ Self-healing is available only to organizations that have it enabled. Features a
 
 Tests find elements on a page with selectors, such as `data-test="checkout"`. When your application changes and a selector no longer matches, the test fails even if the application works. Self-healing reduces these failures. When a selector finds nothing during a test run, Sauce AI looks for the element in other ways and, if it is confident it found the right one, uses it so the test can continue.
 
-You can turn on self-healing when you run a test case or a test suite from Test Authoring, and then see which commands were healed in the test results.
+You can turn on self-healing when you run a test case or a test suite, or create a scheduled run in Test Authoring, and then see which commands were healed in the test results.
 
 ## Supported Tests
 
@@ -55,19 +55,55 @@ In Beta, a heal applies only to the run in which it happens. Your saved test cas
 
 {/* TODO: Confirm on staging whether an org admin turns on self-healing in Organization Settings, and add the steps to this section. */}
 
-### Turn On Self-Healing for a Run
+### Turn On Self-Healing for a Test Case Run
 
 **Step 1:** In Sauce Labs, click **Test Authoring**, and then click **Test Cases and Suites**.
 
 <img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-navigation.png')} alt="Test Cases and Suites option under Test Authoring in the left navigation menu" width="100%"/>
 
-**Step 2:** Click **Run Test** next to the test case, or run the test suite. For more information, see [Run Test Cases](/sauce-ai/test-authoring/run-your-test-cases/) and [Run Test Suite](/sauce-ai/test-authoring/run-your-test-suite/).
+**Step 2:** Click **Run Test** next to the test case. For more information, see [Run Test Cases](/sauce-ai/test-authoring/run-your-test-cases/).
 
 <img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-run-test.png')} alt="Run Test option next to each test case on the Test Cases and Suites page" width="100%"/>
 
-**Step 3:** In the run settings, turn on the **Self-healing** toggle, and then click **Run**.
+**Step 3:** In the **Test Across Devices** dialog, turn on the **Self-healing** toggle, and then click **Run Tests**.
 
-{/* Screenshot: run settings with the Self-healing toggle turned on */}
+<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-run-settings.png')} alt="Self-healing toggle with the Beta label turned on in the Test Across Devices dialog" width="700"/>
+
+### Turn On Self-Healing for a Test Suite Run
+
+When you run a test suite with self-healing turned on, self-healing applies to every test case in the suite. Use this to keep a full regression run going when small selector changes would otherwise fail several tests at once.
+
+**Step 1:** In Sauce Labs, click **Test Authoring**, and then click **Test Cases and Suites**.
+
+<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-navigation.png')} alt="Test Cases and Suites option under Test Authoring in the left navigation menu" width="100%"/>
+
+**Step 2:** Click **Group by**, and then select **Test Suites**.
+
+<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-group-by-suites.png')} alt="Group by list on the Test Authoring page with Test Suites selected" width="100%"/>
+
+**Step 3:** Click **Run Suite** next to the test suite. For more information, see [Run Test Suite](/sauce-ai/test-authoring/run-your-test-suite/).
+
+<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-run-suite.png')} alt="Run Suite option next to each test suite on the Test Authoring page" width="100%"/>
+
+**Step 4:** In the **Test Across Devices** dialog, turn on the **Self-healing** toggle, and then click **Run Tests**.
+
+<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-suite-run-settings.png')} alt="Self-healing toggle with the Beta label turned on in the Test Across Devices dialog for a test suite" width="700"/>
+
+### Turn On Self-Healing for a Scheduled Run
+
+**Step 1:** In Sauce Labs, click **Test Authoring**, and then click **Scheduled Runs**.
+
+<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-scheduled-runs.png')} alt="Scheduled Runs option under Test Authoring in the left navigation menu" width="100%"/>
+
+**Step 2:** Click **Create Scheduled Run**, or edit an existing scheduled run. For more information, see [Schedule Test Runs](/sauce-ai/test-authoring/schedule-your-test-runs/).
+
+<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-create-schedule.png')} alt="Create Scheduled Run button on the Schedules page" width="100%"/>
+
+**Step 3:** Under **Run as**, turn on the **Self-healing** toggle, and then click **Save Schedule**.
+
+<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-schedule-toggle.png')} alt="Self-healing toggle with the Beta label turned on under Run as on the Scheduled Run page" width="600"/>
+
+Every run that the schedule starts uses self-healing. If an element can't be found during a run, Sauce AI tries to locate it and continue instead of failing the step.
 
 :::tip
 Keep self-healing turned off for critical flows, such as checkout, payments, or sign-in. A test that runs without self-healing fails on any change, so a person always checks it.
@@ -95,13 +131,15 @@ Under the test name, the **Self-healing** line shows how many commands were heal
 
 <img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-summary.png')} alt="Self-healing line under the test name in Test Details, with the number of healed commands, the healed steps, and the Jump to first heal link" width="100%"/>
 
-**Step 2:** In the **Commands** list, find the commands with a self-healing badge. Healed commands are grouped under their test step. To show only the healed steps, click **Healed steps**.
+**Step 2:** In the **Commands** list, find the test steps with a self-healing badge. A step that self-healing fixed shows **Healed**.
 
-Under each healed command, a line shows what changed and how confident Sauce AI was in the match. For example:
+When you expand a healed step, a line shows what changed and how confident Sauce AI was in the match, for example **Very strong match · 99% confidence**.
 
-`data-test="cart" was gone · Very strong match · 96% confidence`
+<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-commands.png')} alt="Click on Add to cart step with the Healed badge in the Commands list of Test Details" width="100%"/>
 
-<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-commands.png')} alt="Commands list with the Healed steps filter, and two steps with the Healed badge, one opened to show the healed Find element command and its confidence line" width="664"/>
+A step that self-healing couldn't fix shows **Couldn't heal**, and the test stops at that step.
+
+<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-couldnt-heal.png')} alt="Click on an element step with the Couldn't heal badge in the Commands list of Test Details" width="100%"/>
 
 **Step 3:** Click the healed command to see the original selector and the selector that self-healing used. The original selector is shown in red, and the new one in green. To copy the new selector, click **Copy**.
 
@@ -133,4 +171,5 @@ To remove the filter, click **Clear**.
 
 - [Run Test Cases](/sauce-ai/test-authoring/run-your-test-cases/)
 - [Run Test Suite](/sauce-ai/test-authoring/run-your-test-suite/)
+- [Schedule Test Runs](/sauce-ai/test-authoring/schedule-your-test-runs/)
 - [View Test Results](/sauce-ai/test-authoring/view-your-test-results/)
