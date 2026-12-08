@@ -11,7 +11,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 Playwright can connect to Sauce Labs remotely via its [Selenium Grid
 support](https://playwright.dev/docs/selenium-grid) to launch the Google
 Chrome or Microsoft Edge browser on Windows and macOS virtual machines, or
-Google Chrome on [ChromiumOS](/web-apps/chromiumos/) virtual machines.
+Google Chrome on Linux and [ChromiumOS](/web-apps/chromiumos/) virtual machines.
 
 Playwright connects to the browser using the Chrome DevTools Protocol (CDP).
 Selenium 4 _currently_ exposes this capability.
@@ -29,7 +29,7 @@ today, follow the guidelines shown below.
 - Your Sauce Labs [Username and Access Key](https://app.saucelabs.com/user-settings)
 - Playwright installed in your project
 - Supported browsers: Google Chrome or Microsoft Edge
-- Supported platforms: Windows, macOS, and ChromiumOS
+- Supported platforms: Windows, macOS, Linux, and ChromiumOS
 
 ## Connect Playwright to Sauce Labs
 
@@ -249,6 +249,7 @@ The examples above target `Windows 11`. To run the same tests somewhere else, ch
 |---|---|---|---|
 | Windows | `Windows 11`, `Windows 10` | `chrome`, `MicrosoftEdge` | |
 | macOS | `macOS 15`, `macOS 14`, and earlier | `chrome`, `MicrosoftEdge` | macOS 14 and later require `armRequired: true` in `sauce:options`. See [macOS Apple Silicon](/web-apps/macos-apple-silicon/). |
+| Linux | `Linux` | `chrome` | Chrome only — Microsoft Edge is not offered on Linux. |
 | ChromiumOS | `ChromiumOS` | `chrome` (or `googlechrome`) | Chrome only — Microsoft Edge is not offered on ChromiumOS. |
 
 Use the [Platform Configurator](/basics/platform-configurator) for the full list of platform and browser
@@ -307,7 +308,7 @@ via Selenium Grid:
   executed properly. We're actively working on improving how Playwright commands are displayed.
 
 - **Browser Support**: Only Google Chrome and Microsoft Edge are supported, as they provide CDP
-  endpoints. On ChromiumOS, Google Chrome is the only available browser.
+  endpoints. On Linux and ChromiumOS, Google Chrome is the only available browser.
 
 - **Headed Mode Required**: Tests must run in headed mode for video capture to work.
 

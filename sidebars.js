@@ -1310,6 +1310,8 @@ module.exports = {
                                     label: 'Migration Guides',
                                     collapsed: true,
                                     items: [
+                                        'mobile-apps/automated-testing/appium/migration-guides/appium-4-migration',
+                                        'mobile-apps/automated-testing/appium/migration-guides/appium-3-migration',
                                         'mobile-apps/automated-testing/appium/migration-guides/appium-2-migration',
                                         'mobile-apps/automated-testing/appium/migration-guides/appium-stable-migration',
                                     ],
@@ -1468,6 +1470,8 @@ module.exports = {
                             items: [
                                 'web-apps/automated-testing/playwright',
                                 'web-apps/automated-testing/playwright/quickstart',
+                                'web-apps/automated-testing/playwright/native',
+                                'web-apps/automated-testing/playwright/sdk',
                                 'web-apps/automated-testing/playwright/selenium-grid',
                                 'web-apps/automated-testing/playwright/yaml',
                                 'web-apps/automated-testing/playwright/advanced',
