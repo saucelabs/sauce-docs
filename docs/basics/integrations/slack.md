@@ -9,8 +9,6 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-<p><span className="sauceGreen">Beta</span></p>
-
 Slack is a messaging platform that teams use to communicate and collaborate in channels. The Sauce Labs integration with Slack lets you send Sauce Labs test results and alerts directly to your Slack channels, so your team can see important results without having to continuously check the [Sauce Labs dashboard](/test-results/viewing-test-results/). The following sections explain how to set up the integration and use it with your Sauce Labs tests.
 
 :::note
@@ -223,9 +221,9 @@ To send a test result to Slack:
 
 <img src={useBaseUrl('/img/integrations/slack/slack-20.png')} alt="Test Details page"/>
 
-**Step 2:** Select the **Actions** menu in the upper-right corner of the page, and then select **Send to Slack**.
+**Step 2:** Select the **Share** icon in the upper-right corner of the page, and then select **Send to Slack**.
 
-<img src={useBaseUrl('/img/integrations/slack/slack-21.png')} alt="Send to Slack option in the Actions menu"/>
+<img src={useBaseUrl('/img/integrations/slack/slack-21.png')} alt="Send to Slack option in the Share menu on the Test Details page"/>
 
 **Step 3:** In the **Send to Slack** dialog, select the **Channel** field and choose the Slack channel where you want to send the test result. Channels where saucebot is not available are shown as unavailable and cannot be selected.
 

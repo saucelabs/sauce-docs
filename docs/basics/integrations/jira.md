@@ -7,8 +7,6 @@ description: Connect Sauce Labs to Jira Cloud to create Jira tickets from your t
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-<p><span className="sauceGreen">Beta</span></p>
-
 Jira is an issue and project tracking tool that teams use to plan, track, and resolve work. The Sauce Labs integration with Jira lets you create Jira tickets directly from your Sauce Labs test results, so you can log a defect where you find it without copying details between tools.
 
 Each ticket includes the test context you choose and a link back to the result in Sauce Labs, and stays linked to the test result, so you can see which tickets were already created for it.
@@ -57,7 +55,7 @@ Sauce Labs requests the following permissions:
 | Write | `write:issue:jira`, `write:issue.property:jira`, `write:attachment:jira`, `write:comment:jira`, `write:comment.property:jira` |
 | Other | `offline_access`, which keeps the connection active without signing in again. |
 
-To revoke access, [disconnect the Jira site](#disconnect-a-jira-site) in Sauce Labs. Disconnecting deletes the tokens that Sauce Labs stores for the site, but it doesn't remove the Sauce Labs app from your Jira site. To remove the app, remove it in your Atlassian or Jira site settings.
+To revoke access, [disconnect the Jira site](#disconnect-a-jira-site) in Sauce Labs. Disconnecting deletes the tokens that Sauce Labs stores for the site, but it doesn't remove the Sauce Labs app from your Atlassian account. To remove the app, see the note in [Disconnect a Jira Site](#disconnect-a-jira-site).
 
 ## Set Up the Integration
 
@@ -176,7 +174,7 @@ The **Create Jira Ticket** dialog shows the connected Jira site next to **Worksp
 
 **Step 1:** In **Project**, search for and select the Jira project where you want to create the ticket. The rest of the fields appear after you select a project.
 
-<img src={useBaseUrl('/img/integrations/jira/jira-14.png')} alt="700"/>
+<img src={useBaseUrl('/img/integrations/jira/jira-14.png')} alt="Project field in the Create Jira Ticket dialog" width="600"/>
 
 **Step 2:** Complete the ticket fields described in the following table. The fields available after **Project** depend on the configuration of the selected Jira project.
 
@@ -240,7 +238,10 @@ Disconnect the Jira site when you no longer want to create Jira tickets from Sau
 **Result:** The Jira site is disconnected from Sauce Labs, and the tokens that Sauce Labs stored for it are deleted. If no other Jira site is connected, the **Create Jira Ticket** option is disabled, with the hint **Connect a Jira site under Integrations**. Tickets that were already created stay in Jira.
 
 :::note
-Disconnecting doesn't remove the Sauce Labs app from your Jira site. To remove it, remove the app in your Atlassian or Jira site settings. You may need a Jira administrator to do this.
+Disconnecting doesn't remove the Sauce Labs app from Atlassian. To remove it:
+
+- **For your account:** The user who connected the Jira site can remove the app on the [Connected apps](https://id.atlassian.com/manage-profile/apps) page of their Atlassian account.
+- **For everyone on the site:** A site or organization admin can uninstall the app in **Atlassian Administration**, under **Site settings** > **Connected apps**.
 :::
 
 ## Troubleshooting
