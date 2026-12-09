@@ -61,6 +61,7 @@ Tags change from a comma-separated string (v1) to a JSON array (v3).
 | `GET /api/1/projects` | `GET /api/v3/projects` | v3 shape; v1's stripped-down shape is gone |
 | `GET /api/2/projects` | `GET /api/v3/projects` | — |
 | `GET /api/2/projects/{pid}` | `GET /api/v3/projects/{id}` | — |
+| `GET /api/1/projects/{pid}` | `GET /api/v3/projects/{id}/landing-page` | The landing page settings, under new field names. The legacy route was internal to the TestFairy web app and now returns `404`. The v3 route also accepts the TestFairy app ID, but a current ID takes precedence, so switch to current IDs |
 | `GET /api/2/projects/{pid}/builds` | `GET /api/v3/projects/{id}/builds` | — |
 | `GET /api/2/projects/{pid}/testers` | `GET /api/v3/projects/{id}/testers` | Direct project_tester rows + group members, deduped |
 

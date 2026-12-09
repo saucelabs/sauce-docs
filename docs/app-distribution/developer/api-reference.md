@@ -92,11 +92,73 @@ Paginated responses include a `pagination` object. The list key matches the reso
 | --- | --- | --- |
 | <M>GET</M> | `/api/v3/projects` | List all apps (paginated) |
 | <M>GET</M> | `/api/v3/projects/{id}` | Get an app |
+| <M>GET</M> | `/api/v3/projects/{id}/landing-page` | Get an app's landing page settings |
 | <M>POST</M> | `/api/v3/projects` | Create an app |
 | <M>PUT</M> | `/api/v3/projects/{id}` | Update an app |
 | <M>DELETE</M> | `/api/v3/projects/{id}` | Delete an app (admin) |
 | <M>GET</M> | `/api/v3/projects/{id}/testers` | List testers assigned to an app (direct + via groups, deduped) |
 | <M>POST</M> | `/api/v3/projects/{id}/copy` | Copy an app |
+
+#### Landing Page Settings
+
+`GET /api/v3/projects/{id}/landing-page` returns an app's landing page settings, the build the landing page serves, and what the caller may do. It is read-only, and available to anyone who can get the app with `GET /api/v3/projects/{id}`.
+
+```bash
+curl https://your-org.testfairy.com/api/v3/projects/$PROJECT_ID/landing-page \
+  -H "X-API-Key: $API_KEY"
+```
+
+```json
+{
+  "landing_page": {
+    "enabled": true,
+    "landing_page_slug": "acme-shop",
+    "landing_page_url": "https://your-org.testfairy.com/install/acme-shop",
+    "landing_page_mode": "closed",
+    "app_description": "Internal beta of the Acme Shop app.",
+    "include_release_notes": true,
+    "custom_css": null,
+    "pinned_build_version_id": null,
+    "shown_build_id": 4567,
+    "latest_build_id": 4567,
+    "build_count": 14
+  },
+  "project": {
+    "id": 123,
+    "name": "Acme Shop",
+    "package_name": "com.acme.shop",
+    "icon_url": "https://your-org.testfairy.com/install/0123456789abcdef/icon",
+    "has_installable_build": true
+  },
+  "permissions": {
+    "can_read": true,
+    "can_write": true
+  }
+}
+```
+
+| Field | Description |
+| --- | --- |
+| `landing_page.enabled` | Whether the landing page is switched on. `true` for an app with no saved settings |
+| `landing_page.landing_page_slug` | The custom URL alias, or `null` if none is set |
+| `landing_page.landing_page_url` | The landing page URL for the alias, on your organization's host whatever host the request was sent to. `null` if no alias is set |
+| `landing_page.landing_page_mode` | `open` or `closed`: the mode visitors get. It is `closed` when **Require login before download** is on, or when an ad-hoc iOS app is kept closed, whatever was saved |
+| `landing_page.app_description` | The app description shown on the page, or `null` |
+| `landing_page.include_release_notes` | Whether the page shows release notes |
+| `landing_page.custom_css` | The custom CSS of the page, or `null` |
+| `landing_page.pinned_build_version_id` | The build pinned in the landing page settings. `null` when no build is pinned or the pinned build was deleted |
+| `landing_page.shown_build_id` | The build the page serves: the pinned build, otherwise the newest build that can be installed, otherwise the newest build. `null` when the app has no builds or the pinned build was deleted |
+| `landing_page.latest_build_id` | The most recently uploaded build. Re-uploading an existing version counts as a new upload; if two builds were uploaded at the same time, the one with the higher ID. `null` when the app has no builds |
+| `landing_page.build_count` | Number of builds. Equals `pagination.total` of `GET /api/v3/projects/{id}/builds` |
+| `project.id`, `project.name`, `project.package_name` | The same values as `GET /api/v3/projects/{id}` |
+| `project.icon_url` | The icon of the latest build, or `null` when the app has no builds |
+| `project.has_installable_build` | Whether the app has at least one build that can be installed |
+| `permissions.can_read` | Always `true` in a successful response |
+| `permissions.can_write` | Whether the caller may change the landing page settings |
+
+The build IDs, `build_count` and `has_installable_build` cover only the builds the caller has access to. A tester gets `null` for a build they were not given access to.
+
+An app that doesn't exist, or that the caller can't see, returns `404 {"error": "Project not found."}`.
 
 ### Builds
 
