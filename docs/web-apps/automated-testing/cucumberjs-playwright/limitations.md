@@ -8,6 +8,10 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
+### Cucumber.js 13 Requires Node.js 22.12 or Later
+
+Cucumber.js 13 and later require Node.js 22.12 or later. On the default Node.js 22.11.0, tests fail with `ERR_REQUIRE_ESM`. Set `nodeVersion: v24` in your `config.yml` (see [Using Node.js Runtime on Sauce Cloud](/web-apps/automated-testing/cucumberjs-playwright/advanced#using-nodejs-runtime-on-sauce-cloud)), or use Cucumber.js 12.
+
 ### Special Characters in Test Names
 
 We recommend that you avoid the use of special characters when naming your tests. If your test name contains any special characters, your test may not run or its artifacts may not be visible in our platform.
