@@ -38,10 +38,10 @@ When the original selector of a command finds nothing, Sauce AI searches the pag
 
 | Confidence | What happens |
 | --- | --- |
-| **85% or higher** | Sauce AI uses the new element for this run, and the test continues. The command is marked **Healed**. |
-| **Below 85%** | Sauce AI doesn't use the match. The test fails at this command, and nothing after it runs. The command is marked **Couldn't heal**. |
+| **70% or higher** | Sauce AI uses the new element for this run, and the test continues. The command is marked **Healed**. |
+| **Below 70%** | Sauce AI doesn't use the match. The test fails at this command, and nothing after it runs. The command is marked **Couldn't heal**. |
 
-A failure below 85% confidence can mean that your application changed in a way that needs attention, or that there is a bug. Review the command to decide whether to update the test case or fix the application.
+A failure below 70% confidence can mean that your application changed in a way that needs attention, or that there is a bug. Review the command to decide whether to update the test case or fix the application.
 
 :::note
 In Beta, a heal applies only to the test execution in which it happens. Your saved test case doesn't change. To keep a healed selector, update the test case manually.
