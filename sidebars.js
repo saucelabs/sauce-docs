@@ -1425,7 +1425,11 @@ module.exports = {
                     label: 'Automated Testing',
                     collapsed: true,
                     items: [
-                        'web-apps/automated-testing/electron',
+                        {
+                            type: 'doc',
+                            id: 'web-apps/automated-testing/electron',
+                            className: 'sidebar-beta',
+                        },
                         {
                             type: 'category',
                             label: 'Selenium',
@@ -1666,6 +1670,12 @@ module.exports = {
                         'sauce-ai/test-authoring/run-your-test-cases',
                         'sauce-ai/test-authoring/create-and-manage-test-suites',
                         'sauce-ai/test-authoring/run-your-test-suite',
+                        {
+                            type: 'doc',
+                            id: 'sauce-ai/self-healing',
+                            label: 'Self-Healing',
+                            className: 'sidebar-beta',
+                        },
                         'sauce-ai/test-authoring/schedule-your-test-runs',
                         'sauce-ai/test-authoring/view-your-test-results',
                     ],
