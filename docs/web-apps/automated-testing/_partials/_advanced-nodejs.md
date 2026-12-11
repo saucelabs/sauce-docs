@@ -11,7 +11,7 @@ Only supported test runners can use configurable Node.js versions. Check the fol
 
 ### Supported Node.js Versions
 
-Sauce Labs supports the following Node.js versions:
+Sauce Labs supports the following Node.js versions. If you don't set `nodeVersion`, tests run on the default, Node.js 22.11.0.
 
 <table id="table-nodejs">
   <tr>
@@ -22,8 +22,14 @@ Sauce Labs supports the following Node.js versions:
   </tr>
   <tbody>
     <tr>
-      <td>22.11.0</td>
-      <td>jod, lts</td>
+      <td>24.22.3</td>
+      <td>krypton, lts</td>
+      <td>April 30, 2028</td>
+      <td>July 30, 2028</td>
+    </tr>
+    <tr>
+      <td>22.11.0 (default)</td>
+      <td>jod</td>
       <td>April 30, 2027</td>
       <td>July 30, 2027</td>
     </tr>

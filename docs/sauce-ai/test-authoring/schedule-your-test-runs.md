@@ -30,12 +30,13 @@ Scheduling test runs allows you to automatically **trigger your test suites** at
 | **3** | **Tunnel Proxies** | **[Enable this option](/docs/secure-connections/sauce-connect-4/proxy-tunnels.md)** to override individual test case tunnel settings and use a specific tunnel for all tests in the schedule. | Enabled – `johndoe-1029` |
 | **4** | **Automated run (build) name** | Optional name used to identify the automated test run. If not provided, the schedule name is used by default. | Daily Regression Build |
 | **5** | **Run as** | Select the user or service account that will own the test runs triggered by the schedule. | John Smith `john.smith@example.com` |
-| **6** | **Start time** | Define the date and time when the schedule should begin running. | June 15, 2025, 10:00 AM |
-| **7** | **Time Zone** | Specify the time zone used for the scheduled start time and recurring runs. | Asia/Kolkata (UTC+05:30) |
-| **8** | **Repeat** | Choose how frequently the scheduled run should run. Available options include Hourly, Daily, Weekly, Weekdays, or Monthly. | Daily |
-| **9** | **Ends on** | Define when the schedule should stop running. You can choose no end date, a specific end date, or stop after a certain number of executions. | No end date |
+| **6** | **Self-healing** (Beta) | Turn on to let Sauce AI locate an element whose selector no longer matches and continue the run, instead of failing the step. See [Self-Healing](/sauce-ai/self-healing/). | Enabled |
+| **7** | **Start time** | Define the date and time when the schedule should begin running. | June 15, 2025, 10:00 AM |
+| **8** | **Time Zone** | Specify the time zone used for the scheduled start time and recurring runs. | Asia/Kolkata (UTC+05:30) |
+| **9** | **Repeat** | Choose how frequently the scheduled run should run. Available options include Hourly, Daily, Weekly, Weekdays, or Monthly. | Daily |
+| **10** | **Ends on** | Define when the schedule should stop running. You can choose no end date, a specific end date, or stop after a certain number of executions. | No end date |
 
-<img src={useBaseUrl('/img/ai-authoring/schedule-test/schedule-test-3.png')} alt="Schedule Your Test Runs" width="100%"/>
+<img src={useBaseUrl('/img/ai-authoring/schedule-test/schedule-test-3.png')} alt="Scheduled Run page with the numbered fields, including the Self-healing toggle under Run as" width="100%"/>
 
 **Step 4:** Click **Save Schedule** to create the scheduled test run. After the schedule is created, it appears on the **Scheduled Runs** page, where you can monitor its status and manage it as needed.
 

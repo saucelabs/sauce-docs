@@ -92,6 +92,7 @@ Paginated responses include a `pagination` object. The list key matches the reso
 | --- | --- | --- |
 | <M>GET</M> | `/api/v3/projects` | List all apps (paginated) |
 | <M>GET</M> | `/api/v3/projects/{id}` | Get an app |
+| <M>GET</M> | `/api/v3/projects/{id}/landing-page` | Get an app's landing page settings |
 | <M>POST</M> | `/api/v3/projects` | Create an app |
 | <M>PUT</M> | `/api/v3/projects/{id}` | Update an app |
 | <M>DELETE</M> | `/api/v3/projects/{id}` | Delete an app (admin) |
