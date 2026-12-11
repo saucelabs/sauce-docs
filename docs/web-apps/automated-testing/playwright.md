@@ -156,8 +156,6 @@ Sauce Labs supports the following test configurations for Playwright with `sauce
 
 *macOS 14+ requires an appropriate subscription. For additional details see [macOS Browser Tests on Apple Silicon](/web-apps/macos-apple-silicon)
 
-The **Node.js Version** column shows the Node.js version the Sauce runner is built with. On Sauce Cloud, tests run on Node.js 22.11.0 unless you set [`nodeVersion`](/web-apps/automated-testing/playwright/advanced#using-nodejs-runtime-on-sauce-cloud). To run on Node.js 24, set `nodeVersion: v24`.
-
 The version numbers in the **Supported Browsers** column are the Chromium, Firefox, and WebKit builds bundled with each Playwright release, as published in the [Playwright release notes](https://playwright.dev/docs/release-notes). "Chrome" refers to the stable Google Chrome channel and is not version-pinned to the Playwright release.
 
 ## How to Get Started

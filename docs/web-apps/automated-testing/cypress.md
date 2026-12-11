@@ -156,8 +156,6 @@ Sauce Labs supports the following test configurations for Cypress:
 
 *macOS 14+ requires an appropriate subscription. For additional details see [macOS Browser Tests on Apple Silicon](/web-apps/macos-apple-silicon).
 
-The **Node.js Version** column shows the Node.js version the Sauce runner is built with. On Sauce Cloud, tests run on Node.js 22.11.0 unless you set [`nodeVersion`](/web-apps/automated-testing/cypress/advanced#using-nodejs-runtime-on-sauce-cloud). To run on Node.js 24, set `nodeVersion: v24`.
-
 † On macOS 15 and macOS 26, Cypress supports Chrome, Microsoft Edge, and Webkit (Experimental); Firefox is not available (on macOS 15 this is due to a macOS firewall issue). Chrome, Firefox, Microsoft Edge, and Webkit (Experimental) all remain available on macOS 11.00, 12, 13, and 14.
 
 Cypress 16.1.1 and later run on macOS 13 and later. To test on macOS 11.00 or 12, use Cypress 15.21.1 or earlier.
