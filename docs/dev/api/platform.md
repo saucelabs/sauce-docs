@@ -220,8 +220,12 @@ curl -u "$SAUCE_USERNAME:$SAUCE_ACCESS_KEY" --location \
 ### Get End of Life Dates for Appium Versions
 
 <details>
-<summary><span className="api get">GET</span> <code>/rest/v1/info/platforms/appium/eol</code></summary>
+<summary><span className="api get">GET</span> <code>/rest/v1/info/platforms/appium/eol</code>  <small><span className="sauceGold">DEPRECATED</span></small></summary>
 <p/>
+
+This endpoint is <strong>DEPRECATED</strong> and will be removed on January 31, 2027.
+
+<hr />
 
 Returns the expected date (in Unix time) on which Sauce Labs support for each Appium version is to be discontinued.
 
