@@ -1549,6 +1549,10 @@ components:
         isPrivate:
           type: boolean
           description: "`true` for a private device of your organization, `false` for a public device."
+        phoneNumber:
+          type: string
+          description: "The phone number of a private device with a SIM card. Returned by Get a Specific Device only, and absent on public devices and on devices without a number."
+          example: "+1 415 555 0100"
         supportsAppiumWebAppTesting:
           type: boolean
           description: "Whether Appium can test web apps in the device's browser."

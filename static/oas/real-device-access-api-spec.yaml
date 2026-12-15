@@ -2,7 +2,7 @@ openapi: "3.0.0"
 info:
   version: "2.0.0"
   title: "Real Device Access API Reference"
-  x-last-modified: "2026-09-15"
+  x-last-modified: "2026-12-15"
   x-beta: false
   description: |
     Access Sauce Labs' specialized real device farm to automate, test, and develop on real iOS and Android devices in the cloud. This API opens up our device infrastructure, enabling you to go beyond traditional testing workflows. Reserve a device once, then run multiple operations back-to-back on the same session—whether you're running automated tests, developing new features, or building custom automation workflows.
@@ -2203,6 +2203,10 @@ components:
           type: boolean
           description: "Whether this is a private device."
           example: false
+        phoneNumber:
+          type: string
+          description: "The phone number of a private device with a SIM card. Absent on public devices and on devices without a number."
+          example: "+1 415 555 0100"
         hasOnScreenButtons:
           type: boolean
           description: "Whether the device has software navigation buttons (Android)."
