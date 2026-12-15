@@ -703,6 +703,48 @@ paths:
         "404":
           $ref: "#/components/responses/DeviceSessionNotFound"
 
+  /sessions/{sessionId}/device/gpsLocation:
+    post:
+      operationId: setGpsLocation
+      summary: Set the GPS location of the device
+      description: "Sets the device's GPS location to the given coordinates."
+      tags:
+        - "Device Interactions"
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          description: The id of the device session
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - latitude
+                - longitude
+              properties:
+                latitude:
+                  type: number
+                  minimum: -90
+                  maximum: 90
+                  example: 52.52
+                longitude:
+                  type: number
+                  minimum: -180
+                  maximum: 180
+                  example: 13.405
+      responses:
+        "204":
+          description: Command executed successfully
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/DeviceSessionNotFound"
+
   /sessions/{sessionId}/device/launchApp:
     post:
       operationId: launchApp
