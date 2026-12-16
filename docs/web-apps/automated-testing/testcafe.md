@@ -59,7 +59,7 @@ Sauce Labs supports the following test configurations for TestCafe:
       <td rowspan='3'>3.7.6</td>
       <td rowspan='3'>24</td>
       <td rowspan='3'>✅</td>
-      <td><b>macOS:</b> 13, 14*, 15*, 26*</td>
+      <td><b>macOS:</b> 13, 14*, 15*</td>
       <td>Safari, Chrome, Firefox, Microsoft Edge</td>
       <td rowspan='3'>July 9th, 2027</td>
     </tr>
