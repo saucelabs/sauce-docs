@@ -2,7 +2,7 @@ openapi: "3.0.0"
 info:
   version: "2.0.0"
   title: "Real Device Access API Reference"
-  x-last-modified: "2026-09-15"
+  x-last-modified: "2026-12-15"
   x-beta: false
   description: |
     Access Sauce Labs' specialized real device farm to automate, test, and develop on real iOS and Android devices in the cloud. This API opens up our device infrastructure, enabling you to go beyond traditional testing workflows. Reserve a device once, then run multiple operations back-to-back on the same session—whether you're running automated tests, developing new features, or building custom automation workflows.
@@ -695,6 +695,48 @@ paths:
                   type: boolean
                   description: "**Android only.** Enable or disable system animations to improve test stability and speed."
                   example: false
+      responses:
+        "204":
+          description: Command executed successfully
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/DeviceSessionNotFound"
+
+  /sessions/{sessionId}/device/gpsLocation:
+    post:
+      operationId: setGpsLocation
+      summary: Set the GPS location of the device
+      description: "Sets the device's GPS location to the given coordinates."
+      tags:
+        - "Device Interactions"
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          description: The id of the device session
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - latitude
+                - longitude
+              properties:
+                latitude:
+                  type: number
+                  minimum: -90
+                  maximum: 90
+                  example: 52.52
+                longitude:
+                  type: number
+                  minimum: -180
+                  maximum: 180
+                  example: 13.405
       responses:
         "204":
           description: Command executed successfully
@@ -2161,6 +2203,10 @@ components:
           type: boolean
           description: "Whether this is a private device."
           example: false
+        phoneNumber:
+          type: string
+          description: "The phone number of a private device with a SIM card. Absent on public devices and on devices without a number."
+          example: "+1 415 555 0100"
         hasOnScreenButtons:
           type: boolean
           description: "Whether the device has software navigation buttons (Android)."
