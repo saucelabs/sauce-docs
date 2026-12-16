@@ -1447,12 +1447,14 @@ html[data-theme="dark"]
     background-color: rgba(232, 134, 61, 0.18);
 }
 
-/* "Sauce Mobile SDK" sidebar category: a BETA tag next to the label, in the
+/* BETA tag in the sidebar. Add className: 'sidebar-beta' to any sidebar item,
+   a category or a single doc, to show the tag next to its label. It uses the
    same yellow as the in-page "Beta release" label (.sauceYellow). */
 .sidebar-beta
     > .menu__list-item-collapsible
     > .menu__link
-    [class*="categoryLinkLabel"]::after {
+    [class*="categoryLinkLabel"]::after,
+.sidebar-beta > .menu__link::after {
     content: "BETA";
     display: inline-block;
     margin-left: 0.45em;
@@ -1472,7 +1474,8 @@ html[data-theme="dark"]
     .sidebar-beta
     > .menu__list-item-collapsible
     > .menu__link
-    [class*="categoryLinkLabel"]::after {
+    [class*="categoryLinkLabel"]::after,
+html[data-theme="dark"] .sidebar-beta > .menu__link::after {
     color: #fddf7f;
     background-color: rgba(253, 223, 127, 0.18);
 }

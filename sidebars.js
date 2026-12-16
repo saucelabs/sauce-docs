@@ -156,9 +156,19 @@ module.exports = {
                         },
                         {
                             type: 'category',
-                            label: 'Other Integrations',
+                            label: 'Apple Platforms',
                             collapsed: true,
                             items: [
+                                {
+                                    type: 'category',
+                                    label: 'iOS',
+                                    collapsed: true,
+                                    items: [
+                                        'error-reporting/platform-integrations/ios/setup',
+                                        'error-reporting/platform-integrations/ios/configuration',
+                                        'error-reporting/platform-integrations/cocoa/report-delivery',
+                                    ],
+                                },
                                 {
                                     type: 'category',
                                     label: 'macOS',
@@ -170,6 +180,18 @@ module.exports = {
                                         'error-reporting/platform-integrations/macos/troubleshooting',
                                     ],
                                 },
+                                {
+                                    type: 'link',
+                                    label: 'tvOS',
+                                    href: '/error-reporting/platform-integrations/ios/setup/#supported-platforms',
+                                },
+                            ],
+                        },
+                        {
+                            type: 'category',
+                            label: 'Other Integrations',
+                            collapsed: true,
+                            items: [
                                 'error-reporting/platform-integrations/plcrash-reporter',
                                 'error-reporting/platform-integrations/source-map',
                                 'error-reporting/platform-integrations/session-replay',
@@ -1288,6 +1310,8 @@ module.exports = {
                                     label: 'Migration Guides',
                                     collapsed: true,
                                     items: [
+                                        'mobile-apps/automated-testing/appium/migration-guides/appium-4-migration',
+                                        'mobile-apps/automated-testing/appium/migration-guides/appium-3-migration',
                                         'mobile-apps/automated-testing/appium/migration-guides/appium-2-migration',
                                         'mobile-apps/automated-testing/appium/migration-guides/appium-stable-migration',
                                     ],
@@ -1401,7 +1425,11 @@ module.exports = {
                     label: 'Automated Testing',
                     collapsed: true,
                     items: [
-                        'web-apps/automated-testing/electron',
+                        {
+                            type: 'doc',
+                            id: 'web-apps/automated-testing/electron',
+                            className: 'sidebar-beta',
+                        },
                         {
                             type: 'category',
                             label: 'Selenium',
@@ -1442,6 +1470,8 @@ module.exports = {
                             items: [
                                 'web-apps/automated-testing/playwright',
                                 'web-apps/automated-testing/playwright/quickstart',
+                                'web-apps/automated-testing/playwright/native',
+                                'web-apps/automated-testing/playwright/sdk',
                                 'web-apps/automated-testing/playwright/selenium-grid',
                                 'web-apps/automated-testing/playwright/yaml',
                                 'web-apps/automated-testing/playwright/advanced',
@@ -1640,6 +1670,12 @@ module.exports = {
                         'sauce-ai/test-authoring/run-your-test-cases',
                         'sauce-ai/test-authoring/create-and-manage-test-suites',
                         'sauce-ai/test-authoring/run-your-test-suite',
+                        {
+                            type: 'doc',
+                            id: 'sauce-ai/self-healing',
+                            label: 'Self-Healing',
+                            className: 'sidebar-beta',
+                        },
                         'sauce-ai/test-authoring/schedule-your-test-runs',
                         'sauce-ai/test-authoring/view-your-test-results',
                     ],

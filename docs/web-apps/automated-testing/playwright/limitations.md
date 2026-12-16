@@ -8,6 +8,11 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
+:::note
+The limitations below apply to Playwright with `saucectl`. For Native Playwright (Beta), see
+[Native Playwright limitations](/web-apps/automated-testing/playwright/native#limitations) and
+[Playwright SDK limitations](/web-apps/automated-testing/playwright/sdk#limitations).
+:::
 
 ### Firefox on macOS 15 (Sequoia)
 

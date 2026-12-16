@@ -61,6 +61,7 @@ The configuration examples below include the `X-Sauce-Region` header. Replace `<
     {label: <span className="tab-client"><span className="tab-client-logo"><img src={useBaseUrl('img/sauce-mcp/clients/antigravity.png')} alt="" /></span>Antigravity</span>, value: 'antigravity'},
     {label: <span className="tab-client"><span className="tab-client-logo"><img src={useBaseUrl('img/sauce-mcp/clients/gemini.svg')} alt="" /></span>Gemini CLI</span>, value: 'gemini'},
     {label: <span className="tab-client"><span className="tab-client-logo"><img src={useBaseUrl('img/sauce-mcp/clients/goose.png')} alt="" /></span>Goose</span>, value: 'goose'},
+    {label: <span className="tab-client"><span className="tab-client-logo"><img src={useBaseUrl('img/sauce-mcp/clients/openai.svg')} alt="" /></span>Codex</span>, value: 'codex'},
   ]}>
 
 <TabItem value="claude-code">
@@ -253,6 +254,20 @@ Add an extension in Goose with these settings:
 - **Endpoint:** `https://mcp.saucelabs.com`
 - **Header:** `Authorization: Basic <BASE64_OF_USERNAME_COLON_ACCESSKEY>`
 - **Header:** `X-Sauce-Region: <REGION>`
+
+</TabItem>
+
+<TabItem value="codex">
+
+Add the server to `~/.codex/config.toml` (`codex mcp add` cannot pass custom headers, so edit the config file directly):
+
+```toml
+[mcp_servers.sauce-labs]
+url = "https://mcp.saucelabs.com"
+http_headers = { "Authorization" = "Basic <BASE64_OF_USERNAME_COLON_ACCESSKEY>", "X-Sauce-Region" = "<REGION>" }
+```
+
+Restart Codex to pick up the change.
 
 </TabItem>
 
