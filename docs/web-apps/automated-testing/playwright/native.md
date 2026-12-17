@@ -104,6 +104,7 @@ key:
 | `sauce:options.build` | The build to group the job in. Use the same value for every job in a CI run. |
 | `sauce:options.tunnelName` | Optional. The name of a running [Sauce Connect tunnel](#test-apps-behind-your-firewall). |
 | `sauce:options.tunnelOwner` | Optional. The username of the tunnel owner, if another user started the tunnel. |
+| `sauce:options.idleTimeout` | Optional. How many seconds the browser waits for a new command before the job times out. The default is 90 and the maximum is 1000. Raise it if you stop at breakpoints while debugging. See [`idleTimeout`](/dev/test-configuration-options#idletimeout). |
 
 While Sauce Labs prepares the browser, or waits for a free concurrency slot, it answers `303 See Other`. Follow
 the `Location` header with a `GET` request, using the same credentials, until you get `200 OK`:
@@ -284,6 +285,7 @@ These apply to Native Playwright during the Beta:
 | Branded browsers | Only Playwright's Chromium, Firefox, and WebKit. Setting `channel` to `chrome` or `msedge` doesn't give you branded Chrome or Edge. | Use `saucectl` or [Playwright over Selenium Grid](/web-apps/automated-testing/playwright/selenium-grid). |
 | Test results without an SDK | Sauce Labs doesn't know which tests ran in a job, and jobs show **Complete** with no pass or fail. | For Python, use the [Playwright SDK](/web-apps/automated-testing/playwright/sdk). SDKs for JavaScript, TypeScript, Java, and .NET are coming soon. |
 | Command names | Commands are listed by Playwright's internal names, such as `Frame.click` and `Frame.fill`, not by the step titles in your Playwright report. | Expand a command to see its selector and value. |
+| Live view | You can't watch the browser while a job runs. The job page shows the video after the job ends. `page.pause()` doesn't open the Playwright Inspector. | To watch the browser live while you debug, use [Playwright over Selenium Grid](/web-apps/automated-testing/playwright/selenium-grid) and run your tests headed. |
 | Typed values | A `Frame.fill` command shows the text it typed in plain text, including passwords, to anyone who can view the job. | Use test-only credentials in tests that run on Sauce Labs. |
 
 ## Frequently Asked Questions
