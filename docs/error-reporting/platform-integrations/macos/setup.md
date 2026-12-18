@@ -38,44 +38,37 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 ## Install the SDK
 
-You can install the SDK with Swift Package Manager (SPM) or CocoaPods. The SDK is the same `backtrace-cocoa` package used for iOS — it includes macOS support out of the box.
-
-<Tabs>
-  <TabItem value="xcode" label="Xcode" default>
-   <ol>
-   <li>In <b>Xcode</b> select <b>File > Add Packages</b>, then search for and add <code>https://github.com/backtrace-labs/backtrace-cocoa.git</code>.</li>
-   <li>Verify your project <b>Package Dependencies</b> list for backtrace-cocoa.</li>
-   <li>Add Backtrace to your macOS target's <b>Frameworks, Libraries, and Embedded Content</b>.</li>
-   </ol>
-  </TabItem>
-  <TabItem value="SPM" label="Swift Package Manager">
-   Add the following dependency to your <code>Package.swift</code> file:
-
-```swift
-.package(url: "https://github.com/backtrace-labs/backtrace-cocoa.git", from: "2.1.0")
-```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="CocoaPods">
-   Add the following to your <code>Podfile</code>:
-   <ol>
-   <li>Set the platform to macOS with <code>platform :osx, '12.0'</code>.</li>
-   <li>Specify <code>use_frameworks!</code>.</li>
-   <li>
-       Add the <code>Backtrace</code> pod:
-
-```ruby
-pod 'Backtrace'
-```
-
-   </li>
-   </ol>
+Install Backtrace with Swift Package Manager in Xcode or in your package's `Package.swift` file. The `backtrace-cocoa` package supports both macOS and iOS.
 
 :::note
-When using CocoaPods for macOS, specify `platform :osx` (not `platform :ios`).
+**The `Backtrace` pod is deprecated.** [CocoaPods trunk is read-only](https://blog.cocoapods.org/Future-of-Xcodeproj/). Existing releases stay available on trunk. New releases omit the podspec, so projects that load it from Git or a local path must migrate before upgrading.
+
+Remove `Backtrace` from your `Podfile` and run `pod install` in that directory. Then add Backtrace to each affected target using one of the methods below.
 :::
 
-  </TabItem>
+<Tabs>
+<TabItem value="xcode" label="Xcode" default>
+
+1. In Xcode, choose **File > Add Package Dependency**.
+2. Enter `https://github.com/backtrace-labs/backtrace-cocoa.git` and select a version.
+3. Add the `Backtrace` library product to your app target.
+
+</TabItem>
+<TabItem value="SPM" label="Package.swift">
+
+Add the package to the top-level `dependencies` array in `Package.swift`.
+
+```swift
+.package(url: "https://github.com/backtrace-labs/backtrace-cocoa.git", from: "2.2.1")
+```
+
+Add the `Backtrace` product to your target's `dependencies` array.
+
+```swift
+.product(name: "Backtrace", package: "backtrace-cocoa")
+```
+
+</TabItem>
 </Tabs>
 
 ## Initialize the Backtrace Client
@@ -134,6 +127,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 By default, the macOS runtime does not forward all uncaught exceptions to crash reporters. To ensure that Backtrace captures these additional exceptions, you have two options:
 
 ### Option 1: Set `NSPrincipalClass` (Recommended)
+
+If you're migrating from CocoaPods, check that your Swift package version includes `BacktraceCrashExceptionApplication` before setting this key. The 2.2.1 Swift package omits this class. For that version, use the prebuilt [XCFrameworks](https://github.com/backtrace-labs/backtrace-cocoa/releases) or follow option 2.
 
 Set `NSPrincipalClass` in your app's `Info.plist` to `Backtrace.BacktraceCrashExceptionApplication`. This replaces the default `NSApplication` with a Backtrace subclass that automatically intercepts and reports uncaught exceptions.
 
@@ -270,5 +265,4 @@ The following table summarizes the key differences between the macOS and iOS set
 | **App delegate method** | `applicationDidFinishLaunching(_:)` | `application(_:didFinishLaunchingWithOptions:)` |
 | **App delegate protocol** | `NSApplicationDelegate` | `UIApplicationDelegate` |
 | **Uncaught exception handling** | `BacktraceCrashExceptionApplication` via `NSPrincipalClass` | Not needed (UIKit forwards exceptions) |
-| **CocoaPods platform** | `platform :osx, '12.0'` | `platform :ios, '13.0'` |
 | **Framework import** | `Cocoa` / `AppKit` | `UIKit` |
