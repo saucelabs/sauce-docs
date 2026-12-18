@@ -49,6 +49,19 @@ Sauce Labs supports the following test configurations for Playwright with `sauce
   </tr>
     <tbody>
       <tr>
+        <td rowspan='2'>1.65.2</td>
+        <td rowspan='2'>24</td>
+        <td rowspan='2'>✅</td>
+        <td><b>macOS:</b> 14*, 15*, 26*</td>
+        <td rowspan='2'>Chromium 159.0.8154.6, Chrome, Firefox 159.0, Webkit 27.2</td>
+        <td rowspan='2'>December 16th, 2027</td>
+      </tr>
+      <tr>
+        <td><b>Windows:</b> 10, 11</td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
         <td rowspan='2'>1.64.1</td>
         <td rowspan='2'>24</td>
         <td rowspan='2'>✅</td>
