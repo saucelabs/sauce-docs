@@ -39,7 +39,7 @@ A selector that matches several elements hides all of them:
 TestFairy.hideWebViewElements("input");
 ```
 
-## What to Know
+## Limitations
 
 - Call `hideWebViewElements` with one selector per app process. If you set more than one selector, with two or more calls, the SDK takes no screenshots of a screen that shows a `WebView`. Use a selector list instead, as shown above.
 - Do not use single quotes in the selector. For an attribute value, use double quotes: `TestFairy.hideWebViewElements("input[type=\"password\"]")`.
@@ -55,4 +55,4 @@ To hide a complete `WebView`, pass the view to `hideView`:
 TestFairy.hideView(webView);
 ```
 
-The SDK then leaves the view out of every screenshot. It runs no script in the page, and the rules in [What to Know](#what-to-know) do not apply. Use `hideView` for a page that should not be recorded at all, such as a sign-in page. See [Hiding Sensitive Data](/app-distribution/sdk/security/hiding-data) for the other ways to call it.
+The SDK then leaves the view out of every screenshot. It runs no script in the page, and the [limitations](#limitations) above do not apply. Use `hideView` for a page that should not be recorded at all, such as a sign-in page. See [Hiding Sensitive Data](/app-distribution/sdk/security/hiding-data) for the other ways to call it.
