@@ -111,7 +111,7 @@ values={[
 
 ```groovy
 dependencies {
-    implementation "com.saucelabs.mobilebeta:sauce-mobile-beta-android:2.3.0"
+    implementation "com.saucelabs.mobilebeta:sauce-mobile-beta-android:2.3.2"
 }
 ```
 
@@ -121,7 +121,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("com.saucelabs.mobilebeta:sauce-mobile-beta-android:2.3.0")
+    implementation("com.saucelabs.mobilebeta:sauce-mobile-beta-android:2.3.2")
 }
 ```
 
@@ -210,9 +210,11 @@ The AAR bundles its consumer ProGuard rules, so Gradle applies them to your app 
 
 ## Upgrading
 
-Always pin an exact version, such as `2.3.0`, and update it deliberately. Do not use version wildcards such as `2.+`: they can pull in a build you have not tested.
+Always pin an exact version, such as `2.3.2`, and update it deliberately. Do not use version wildcards such as `2.+`: they can pull in a build you have not tested.
 
-To upgrade, change the version string in `build.gradle` and rebuild. `2.3.0` is served from `https://maven.saucelabs.com` under the coordinate `com.saucelabs.mobilebeta:sauce-mobile-beta-android:2.3.0`.
+To upgrade, change the version string in `build.gradle` and rebuild. `2.3.2` is served from `https://maven.saucelabs.com` under the coordinate `com.saucelabs.mobilebeta:sauce-mobile-beta-android:2.3.2`.
+
+If your app uses 2.3.0 or 2.3.1, upgrade to 2.3.2. It fixes a build failure and lost session data in some apps. Both are described in [Troubleshooting](#troubleshooting). For what changed in each version, see the [Android SDK Release Notes](/app-distribution/sdk/android/release-notes).
 
 ## How to Identify Users (Optional)
 
@@ -249,4 +251,22 @@ To automatically upload the wifi status to your account, add the `android.permis
 
 ## Troubleshooting
 
-The SDK is served from `maven.saucelabs.com` (and from `maven.testfairy.com`, which serves the same repository), not jcenter. If Gradle reports a `Could not GET` error for a `jcenter.bintray.com` URL, or `Could not find com.saucelabs.mobilebeta:sauce-mobile-beta-android:2.3.0`, add the repository as described in [step 1](#1-add-the-maven-repository) of the installation section.
+**`Could not find com.saucelabs.mobilebeta:sauce-mobile-beta-android:2.3.2`** or a `Could not GET` error for a `jcenter.bintray.com` URL. The SDK is served from `maven.saucelabs.com` (and from `maven.testfairy.com`, which serves the same repository), not jcenter. Add the repository as described in [step 1](#1-add-the-maven-repository) of the installation section.
+
+**`Duplicate class` errors for classes in single-letter packages, such as `a.a`.** Version 2.3.0 contains classes outside the SDK's own packages, and they collide with other obfuscated libraries in your app. Upgrade to 2.3.2. Since 2.3.1, every class of the SDK is inside its own packages.
+
+**A session stops receiving data, feedback fails, or no session starts, and logcat shows no SDK error.** With 2.3.0 and 2.3.1, this can happen in an app that routes `URL.openConnection()` through its own HTTP client for the whole process, for example with `URL.setURLStreamHandlerFactory` and OkHttp. The SDK's requests fail from the moment that client is in place, and `onFeedbackFailed` reports `REASON_NETWORK_ERROR`. Upgrade to 2.3.2.
+
+**Finding out why a session start, an upload, or feedback failed.** Since 2.3.2, the SDK logs each of these failures as a warning under the logcat tag `TESTFAIRYSDK`, with the server endpoint and the reason: an HTTP status or a connection error.
+
+```bash
+adb logcat -s TESTFAIRYSDK
+```
+
+```text
+Could not connect to server endpoint https://<host>/services/, setting event queue to offline mode with reason: <reason>
+Could not upload session events to https://<host>/services/: <reason>. They stay on the device and are sent again
+Feedback was not delivered to https://<host>/services/: <reason>
+```
+
+If the endpoint in the line is not your Server Endpoint from **Organization Settings > SDK Settings**, correct the value that you pass to `setServerEndpoint` in [step 3](#3-initialize-the-sdk).

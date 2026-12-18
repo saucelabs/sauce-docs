@@ -1041,6 +1041,8 @@ module.exports = {
                             collapsed: true,
                             items: [
                                 'app-distribution/sdk/android/integrating-android',
+                                'app-distribution/sdk/android/hiding-webview',
+                                'app-distribution/sdk/android/release-notes',
                             ],
                         },
                         {
