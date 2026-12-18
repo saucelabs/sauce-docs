@@ -230,7 +230,7 @@ Create Jira tickets from your test results, and send test result notifications t
   <div className="box box2 card">
     <div className="container">
         <a href="/basics/integrations/slack/"> <img src={useBaseUrl('img/integrations/slack.svg')} alt="Slack logo" width="50" />
-        <h3>Slack</h3>
+        <h3>Slack (Beta)</h3>
         </a>
     </div>
   </div>
