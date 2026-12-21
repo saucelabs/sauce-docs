@@ -66,7 +66,7 @@ response lists the versions that are available.
 
 :::note
 SDKs for Java and .NET are coming soon, and will be the recommended way to run those tests on Sauce Labs. Until
-they're available, connect directly as described here. If you write your tests in JavaScript, TypeScript, or
+they're available, connect directly as this section describes. If you write your tests in JavaScript, TypeScript, or
 Python, use the [Playwright SDK](/web-apps/automated-testing/playwright/sdk) instead.
 :::
 

@@ -25,7 +25,7 @@ set your credentials, and your tests run on Chromium, Firefox, or WebKit on Sauc
 code. Every test then appears in Sauce Labs with its name, status, retry attempts, and its own video.
 
 During the Beta, the SDK is available for JavaScript and TypeScript, with Playwright Test, and for Python, with pytest
-and pytest-playwright. SDKs for Java and .NET are coming soon.
+and `pytest-playwright`. SDKs for Java and .NET are coming soon.
 
 :::note Beta
 The SDK and [Native Playwright](/web-apps/automated-testing/playwright/native) are in Beta. Settings and how
@@ -466,7 +466,7 @@ run's exit code. For more detail, set `DEBUG=saucelabs:playwright`.
 | `npm ci` or another tool fails to find `@saucelabs/playwright/register` | `NODE_OPTIONS` is set for more than the test command | Set `NODE_OPTIONS` on the test command only. |
 | Every program fails to start with Yarn | Yarn's Plug'n'Play has no `node_modules` folder, so Node.js can't find the SDK | Set `nodeLinker: node-modules` in `.yarnrc.yml`. |
 | Tests still run on local browsers | `NODE_OPTIONS` doesn't reach the test command, or the tests don't use a browser fixture | Check `NODE_OPTIONS` (in VS Code, the `playwright.env` setting), and that tests use `page`, `context`, or `browser`. |
-| Tests fail with "no browser within 300 s" | No free concurrency slot for five minutes | Lower `workers`, or run when fewer of your team's sessions are in use. |
+| Tests fail with "no Sauce Labs browser within 300 s" | No free concurrency slot for five minutes | Lower `workers`, or run when fewer of your team's sessions are in use. |
 | Tests fail with "Playwright … is not installed on this image" | Sauce Labs doesn't run your Playwright version | Install Playwright Test 1.59 to 1.65. The message lists the supported versions. |
 | Tests fail with "launchOptions.channel is only supported on Windows 11" | `channel` is set and the platform is Linux | Remove `channel`. Branded Chrome and Edge aren't available on Native Playwright. |
 | Your Playwright report or trace shows `page.evaluate` steps you didn't write | On some Playwright versions the SDK can't hide the calls that tell Sauce Labs which test is running | Nothing to fix. The SDK warns once. |
