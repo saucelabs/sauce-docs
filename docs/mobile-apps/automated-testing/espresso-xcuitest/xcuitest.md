@@ -900,7 +900,7 @@ suites:
 
 <p><small>| OPTIONAL | BOOLEAN | <span className="sauceGreen">Real Devices Only</span> |</small></p>
 
-Enables resigning of the app so that it can run on RDC devices. Set to `true` by default. It must be kept as `true` in order for instrumentation features to work. Can be set to `false` for private devices to install the app to the device as is.
+Enables resigning of the app so that it can run on RDC devices. Set to `true` by default. It must be kept as `true` in order for instrumentation features to work. Can be set to `false` for private devices to install the app to the device as is. Set it to `false` to test Apple Pay, see [Testing Apple Pay](/mobile-apps/live-testing/testing-apple-pay/#xcuitest-and-xctest).
 
 ```yaml
 suites:

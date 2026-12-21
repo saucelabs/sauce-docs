@@ -149,8 +149,12 @@ Enable this setting to test Apple Pay. This will persist assistive touch on the 
 Please send us a support ticket to set up Confirm with AssistiveTouch on your device. This requires manual intervention from our side.
 
 :::important
-This feature **requires** setting the Account Allow List.  
-Please see [Testing Apple Pay](/mobile-apps/live-testing/testing-apple-pay) for more information.  
+This feature **requires** the following allow lists on the same device:
+
+- **Account Allow List**: your Apple sandbox tester account, so that it stays signed in after cleaning.
+- **System App Allow List**: `com.apple.Passbook`, the Wallet app.
+
+Please see [Testing Apple Pay](/mobile-apps/live-testing/testing-apple-pay) for the full setup.  
 :::
 
 ## Cleaning Policies
