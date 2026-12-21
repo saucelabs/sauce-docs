@@ -154,6 +154,8 @@ This feature **requires** the following allow lists on the same device:
 - **Account Allow List**: your Apple sandbox tester account, so that it stays signed in after cleaning.
 - **System App Allow List**: `com.apple.Passbook`, the Wallet app.
 
+Confirming a payment also needs **Confirm with AssistiveTouch** on the device, which only the Sauce Labs team can enable (support ticket).
+
 Please see [Testing Apple Pay](/mobile-apps/live-testing/testing-apple-pay) for the full setup.  
 :::
 

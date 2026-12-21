@@ -25,7 +25,7 @@ Apple Pay is a mobile payment and digital wallet service developed by Apple Inc.
 | **Device Type**          |             |               |
 | iOS private real devices | &checkmark; |               |
 | iOS public real devices  |             |   &#x2715;    |
-| iOS Simulators           |  see below  |               |
+| iOS Simulators           |   Limited   |               |
 |                          |             |               |
 | **Test Type**            |             |               |
 | Live Testing             | &checkmark; |               |
@@ -57,17 +57,17 @@ Apple Pay has a limitation that it cannot work with an enterprise certificate. Y
 
 ## Set Up Your Private Device
 
-You set up the device once. The settings below survive the [device cleaning](/mobile-apps/real-device-cleaning) that runs after every session.
+You set up the device once. Everything below survives the [device cleaning](/mobile-apps/real-device-cleaning) that runs after every session, except the card in the Wallet app (see [What Happens After Each Session](#what-happens-after-each-session)).
 
 ### Step 1: Configure the Device Settings
 
 1. On Sauce Labs, click **ACCOUNT** and then click **Organization Management**.
-2. Click the **DEVICES** tab, hover over your private device, and then click **Edit**.
-3. In the device modal, configure the following and then click **Save**:
-   - **Enable Apple Pay**: keeps AssistiveTouch enabled on the device, which is required to confirm a payment.
-   - **Account Allow List**: add your Apple sandbox tester account so that it stays signed in after cleaning.
-   - **System App Allow List**: add `com.apple.Passbook` (the Wallet app).
-   - **App Allow List**: add the bundle ID of your app if you want to keep it installed between sessions.
+2. On the **DEVICES** tab, click the pencil icon in the **Action** column of your private device.
+3. In the **Device Management** modal, configure the following and then click **Apply**:
+   - **Apple Pay Support**: turn it **On**. This keeps AssistiveTouch enabled on the device, which is required to confirm a payment.
+   - **Account Allowlist**: add your Apple sandbox tester account so that it stays signed in after cleaning.
+   - **System App Allowlist**: add `com.apple.Passbook` (the Wallet app).
+   - **App Allowlist**: add the bundle ID of your app if you want to keep it installed between sessions.
 
    <img src={useBaseUrl('img/live-testing/apple-pay-device-settings.png')} alt="Apple Pay setup - device settings with the allow lists and Apple Pay Support" width="550"/>
 
@@ -95,7 +95,7 @@ Confirming a payment with AssistiveTouch requires the **Confirm with AssistiveTo
 
 Sauce Labs re-signs apps with an enterprise certificate by default. Apple Pay does not work with the enterprise certificate, so you need to instruct Sauce Labs to not re-sign the app when it is installed.
 
-1. On Sauce Labs, in the left navigation, click **Live** and then click **Mobile-App**. Upload your app if you have not done so yet.
+1. On Sauce Labs, click **LIVE** and then click **Mobile App**. Upload your app if you have not done so yet.
 2. Hover over the app row and then click **Settings**.
 
    <img src={useBaseUrl('img/live-testing/apple-pay-9.png')} alt="Apple Pay setup - Settings" width="650"/>
@@ -115,7 +115,7 @@ Disabling re-signing will break the installation of the app on public devices. T
 ### Step 4: Sign In and Add a Sandbox Card
 
 1. Start a live test with your app on the private device (see [Live Testing](#live-testing)).
-2. On the device, go to **Settings** and sign in with your Apple sandbox tester account. If Apple asks for two-factor authentication, choose your preferred method. When prompted for the device passcode, enter `089675`.
+2. On the device, go to **Settings** > **Apple Account**, tap **Sign in Manually**, and sign in with your Apple sandbox tester account. If Apple asks for two-factor authentication, choose your preferred method. When prompted for the device passcode, enter `089675`.
 
    <img src={useBaseUrl('img/live-testing/apple-pay-sign-in.png')} alt="Apple Pay setup - Sign in manually with the sandbox account" width="250"/>
 
@@ -137,7 +137,7 @@ Disabling re-signing will break the installation of the app on public devices. T
 
    <img src={useBaseUrl('img/live-testing/apple-pay-wallet-card-added.png')} alt="Apple Pay setup - Card Added" width="250"/>
 
-6. On the device, go to **Settings** > **Accessibility** > **Touch** > **AssistiveTouch** > **Customize Top Level Menu**, tap an icon to replace, and then select **Pay**.
+6. On the device, go to **Settings** > **Accessibility** > **Touch** > **AssistiveTouch**, tap **Customize Top Level Menu**, tap the plus icon, scroll down to **System**, and then tap **Pay**.
 
    <img src={useBaseUrl('img/live-testing/apple-pay-assistivetouch-menu.png')} alt="Apple Pay setup - AssistiveTouch Customize Top Level Menu" width="250"/>
 
@@ -152,15 +152,15 @@ The **Pay** icon is only available when a card is in the Wallet app and **Confir
 Sauce Labs cleans the device after every session. For Apple Pay this means:
 
 - The device passcode is removed. Because Apple ties the cards in the Wallet app to the passcode, the cards are removed as well.
-- The sandbox Apple account stays signed in (Account Allow List), the Wallet app stays installed (System App Allow List), and AssistiveTouch with the **Pay** icon stays enabled (Enable Apple Pay).
+- The sandbox Apple account stays signed in (Account Allowlist), the Wallet app stays installed (System App Allowlist), and AssistiveTouch with the **Pay** icon stays enabled (Apple Pay Support).
 
 At the start of the next session, the passcode is set again by the **Device Passcode** app setting, and you re-add the card from **Previous Cards**:
 
-1. In **Wallet**, tap the plus sign, select **Debit or Credit Card**, and then tap **Continue**. The card you added before is listed under **Previous Cards**.
+1. In **Wallet**, tap the plus sign, tap **Previous Cards**, select the card you added before, and then tap **Continue**.
 
    <img src={useBaseUrl('img/live-testing/apple-pay-previous-cards.png')} alt="Apple Pay - Previous Cards" width="250"/>
 
-2. Select the card, tap **Next**, and then enter the passcode `089675` when prompted. The card is active again after a few seconds.
+2. On the **Add Card** screen, tap **Next**, and then enter the passcode `089675` when prompted. The card is active again after a few seconds.
 
    <img src={useBaseUrl('img/live-testing/apple-pay-previous-cards-next.png')} alt="Apple Pay - Add Card, Next" width="250"/>
 
@@ -169,13 +169,13 @@ Alternatively, trigger the payment in your app and select **Add a Payment Card**
 <img src={useBaseUrl('img/live-testing/apple-pay-sheet-add-card.png')} alt="Apple Pay sheet - Add a Payment Card" width="350"/>
 
 :::note
-Do not enable the **Clear Wallet** cleaning step in your [cleaning policy](/basics/acct-team-mgmt/private-device-mgmt/#cleaning-policies). It also removes the cards from the **Previous Cards** list.
+Leave the **Clear Wallet** step of your [cleaning policy](/basics/acct-team-mgmt/private-device-mgmt/#cleaning-policies) off, which is the default. It is not needed, the passcode removal already clears the cards.
 :::
 
 ## Live Testing
 
 1. On Sauce Labs, click **LIVE** and then click **Mobile App**, hover over your app, and then click **Choose Device**.
-2. Select your private device and click **Launch**. The passcode is set during the session start.
+2. Select your private device and click **Launch**. The passcode is set during the session start. You can check it in the left toolbar under **Device Settings** > **Passcode**.
 
    <img src={useBaseUrl('img/live-testing/apple-pay-live-passcode.png')} alt="Live test - Device Settings with Passcode on" width="450"/>
 
@@ -211,6 +211,10 @@ Apple Pay automation is supported on devices running iOS 15 to 26.
 :::
 
 ## XCUITest and XCTest
+
+:::caution
+The **Device Passcode** app setting is applied to live and Appium sessions only. Until it is applied to XCUITest and XCTest runs as well, the card cannot be re-added from the test, so Apple Pay in native runs is not available yet. Contact your Sauce Labs CSM for the current status.
+:::
 
 With `saucectl`, run your XCUITest or XCTest suite on the private device with resigning disabled, and confirm the payment from your test code through AssistiveTouch.
 
@@ -258,10 +262,11 @@ The `sauce:applepay` command is only available in Appium sessions. In XCUITest a
 
 ## Troubleshooting
 
-| Symptom                                                | Cause                                                                             | Fix                                                                                                             |
-| :----------------------------------------------------- | :-------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
-| The **Pay** icon is missing in the AssistiveTouch menu | No card in the Wallet app, or **Confirm with AssistiveTouch** is not enabled      | Re-add the card from **Previous Cards**; open a support ticket for **Confirm with AssistiveTouch**              |
-| The app fails to install                               | Resigning is still enabled, or the device UDID is not in the provisioning profile | Disable **Instrumentation** in the app settings and rebuild the app with the device in the provisioning profile |
-| The Wallet app refuses to add a card                   | No device passcode                                                                | Enable **Device Passcode** in the app settings                                                                  |
-| The Apple Pay sheet shows no card                      | The device was cleaned after the previous session                                 | Re-add the card from **Previous Cards**                                                                         |
-| The sandbox account is signed out                      | The account is not in the **Account Allow List**                                  | Add the account to the allow list in the device settings                                                        |
+| Symptom                                                | Cause                                                                        | Fix                                                                                                |
+| :----------------------------------------------------- | :--------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------- |
+| The **Pay** icon is missing in the AssistiveTouch menu | No card in the Wallet app, or **Confirm with AssistiveTouch** is not enabled | Re-add the card from **Previous Cards**; open a support ticket for **Confirm with AssistiveTouch** |
+| The app fails to install                               | The device UDID is not in the provisioning profile                           | Rebuild the app with the device in the provisioning profile                                        |
+| The Apple Pay sheet does not open                      | The app was re-signed with the Sauce Labs enterprise certificate             | Disable **Instrumentation** in the app settings                                                    |
+| The Wallet app refuses to add a card                   | No device passcode                                                           | Enable **Device Passcode** in the app settings                                                     |
+| The Apple Pay sheet shows no card                      | The device was cleaned after the previous session                            | Re-add the card from **Previous Cards**                                                            |
+| The sandbox account is signed out                      | The account is not in the **Account Allowlist**                              | Add the account to the allowlist in the device settings                                            |
