@@ -126,6 +126,6 @@ On Android the following options are restricted:
 Setting up VPNs on private devices is not supported. Please consult our documentation on how to set up a secure connection to your internal networks, firewalls, or endpoints. For more details, visit [Sauce Connect](/secure-connections/sauce-connect-5).
 :::
 
-While both Private and Public Devices follow the same cleaning process, Private Devices can be configured to allow applications and accounts to persist between sessions. Please see [Private Device Management](/basics/acct-team-mgmt/private-device-mgmt) for details.
+Private Devices are cleaned according to your organization's cleaning policies, so they can skip steps that Public Devices always run. They can also be configured to allow applications and accounts to persist between sessions. See [Private Device Management](/basics/acct-team-mgmt/private-device-mgmt) for details.
 
 With Configurable Cleaning, organization admins can configure cleaning policies and customize the cleaning cycle to meet their needs. You can opt for a faster cleaning cycle or a more thorough one. See [Cleaning Policies](/basics/acct-team-mgmt/private-device-mgmt#cleaning-policies) for details.

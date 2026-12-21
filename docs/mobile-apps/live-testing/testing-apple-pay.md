@@ -63,17 +63,15 @@ You set up the device once. Everything below survives the [device cleaning](/mob
 
 1. On Sauce Labs, click **ACCOUNT** and then click **Organization Management**.
 2. On the **DEVICES** tab, click the pencil icon in the **Action** column of your private device.
-3. In the **Device Management** modal, configure the following and then click **Apply**:
-   - **Apple Pay Support**: turn it **On**. This keeps AssistiveTouch enabled on the device, which is required to confirm a payment.
-   - **Account Allowlist**: add your Apple sandbox tester account so that it stays signed in after cleaning.
-   - **System App Allowlist**: add `com.apple.Passbook` (the Wallet app).
-   - **App Allowlist**: add the bundle ID of your app if you want to keep it installed between sessions.
+3. The **Device Management** dialog shows the device's [cleaning policy](/basics/acct-team-mgmt/private-device-mgmt/#cleaning-policies). Set the following and then click **Apply**:
+   - **Account Allowlist**: add your Apple sandbox tester account so that it stays signed in after cleaning. It's under **EXCEPTIONS KEPT ON DEVICE**, next to **Sign out of Apple ID**. If that step is off, the account isn't signed out, and the dialog shows a dash (**—**) instead.
+   - **System App Allowlist**: add `com.apple.Passbook` (the Wallet app). It's under **Other settings**.
+   - **Apple Pay Support**: turn it **On**, under **Other settings**. This keeps AssistiveTouch enabled on the device, which is required to confirm a payment.
+   - **App Allowlist**: add the bundle ID of your app if you want to keep it installed between sessions. It's next to **Uninstall customer-installed apps**, at the top of the steps.
 
-   <img src={useBaseUrl('img/live-testing/apple-pay-device-settings.png')} alt="Apple Pay setup - device settings with the allow lists and Apple Pay Support" width="550"/>
+   <img src={useBaseUrl('img/live-testing/apple-pay-device-settings.png')} alt="Device Management dialog with the Account Allowlist next to Sign out of Apple ID, the System App Allowlist, Apple Pay Support and Apply highlighted" width="900"/>
 
-   With [Configurable Cleaning](/basics/acct-team-mgmt/private-device-mgmt/#cleaning-policies), the dialog shows the device's cleaning policy. **App Allowlist** and **Account Allowlist** are in the **EXCEPTIONS KEPT ON DEVICE** column, next to **Uninstall customer-installed apps** and **Sign out of Apple ID**. **System App Allowlist** and **Apple Pay Support** are under **Other settings**. **Apply** saves them as the device's own policy.
-
-   See [Private Device Management](/basics/acct-team-mgmt/private-device-mgmt/#enable-apple-pay) for details.
+   **Apply** saves these settings as the device's own policy. See [Private Device Management](/basics/acct-team-mgmt/private-device-mgmt/#enable-apple-pay) for details.
 
 :::note
 Confirming a payment with AssistiveTouch requires the **Confirm with AssistiveTouch** setting on the device, which can only be enabled by a physical double click of the side button. Send us a support ticket with the device name and we set it up for you.
