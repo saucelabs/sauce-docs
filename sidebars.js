@@ -1257,6 +1257,7 @@ module.exports = {
                                 'mobile-apps/features/accessibility-testing/android-talkback',
                             ],
                         },
+                        'mobile-apps/live-testing/testing-apple-pay',
                         'mobile-apps/features/appium-inspector',
                         'mobile-apps/features/audio-capture',
                         'mobile-apps/features/audio-injection',
@@ -1292,7 +1293,6 @@ module.exports = {
                     items: [
                         'mobile-apps/live-testing/live-mobile-app-testing',
                         'mobile-apps/live-testing/testing-push-notifications',
-                        'mobile-apps/live-testing/testing-apple-pay',
                         'mobile-apps/live-testing/error-reporting',
                     ],
                 },
