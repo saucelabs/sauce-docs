@@ -66,3 +66,32 @@ To fully unlock the potential of Sauce Connect, we recommend setting the open fi
 On Linux and macOS, you can temporarily increase the open file limit by running `ulimit -n <limit>` in terminal before starting Sauce Connect.
 This change applies only to the current shell session. To make it persistent, system configuration changes are needed.
 On Windows there's no direct `ulimit` equivalent. If Sauce Connect hits OS limits, consider running multiple instances.
+
+## Network Requirements
+
+Sauce Connect 5 only makes outbound connections, all of them over TCP port `443`. No inbound ports have to be opened.
+
+To start a tunnel and keep it running, the Sauce Connect host must be able to reach:
+
+1. The Sauce Labs REST API for your data center. Sauce Connect uses it to create the tunnel, report its status and shut it down.
+2. The Sauce Connect tunnel servers for your data center. The REST API tells Sauce Connect which server to connect to when the tunnel starts, so allow the whole hostname pattern, not a single server.
+
+The simplest setup is to allow outbound HTTPS to `*.saucelabs.com`. If your network needs a narrower list, use the endpoints for your data center:
+
+| Data Center  | REST API                              | Tunnel Servers                                                                          |
+|--------------|---------------------------------------|-----------------------------------------------------------------------------------------|
+| US West 1    | `api.us-west-1.saucelabs.com:443`    | `maki*.miso.saucelabs.com:443`<br/>`*.tunnels.us-west-4-i3er.saucelabs.com:443`          |
+| US East 4    | `api.us-east-4.saucelabs.com:443`    | `*.tunnels.us-east-4.saucelabs.com:443`                                                  |
+| EU Central 1 | `api.eu-central-1.saucelabs.com:443` | `maki*.eu-central-1.miso.saucelabs.com:443`<br/>`*.tunnels.eu-west-3-lnbf.saucelabs.com:443` |
+| Asia South 2 | `api.asia-south-2.saucelabs.com:443` | `*.tunnels.asia-south-2-ud8b.saucelabs.com:443`                                          |
+
+For IP-based allowlists, see [IP Address Ranges](/basics/data-center-endpoints/#ip-address-ranges---outgoing).
+
+If the Sauce Connect host can only reach the internet through a proxy, pass it with `--proxy`. Traffic to Sauce Labs then goes through that proxy, and the proxy must allow the endpoints above.
+
+### TLS Inspection
+
+We recommend excluding the tunnel server hostnames above from TLS inspection.
+Tunnel connections are long-lived, and TLS inspection devices that decrypt them can reset or stall them.
+Some firewalls also fail on large or segmented TLS ClientHello messages and reset the connection during the handshake.
+If the tunnel fails to connect with a connection reset right after the TLS handshake starts, check TLS inspection first.

@@ -25,7 +25,7 @@ When Sauce Connect 5 fails to start, it’s almost always due to network issues 
 
 ### Allowlist Sauce Labs Domains at Corporate Firewall / VPN
 
-Make sure that sc host is able to reach `*.saucelabs.com` and [Sauce Labs Data Center Endpoints](/basics/data-center-endpoints/#data-center-endpoints).
+Make sure that sc host is able to reach `*.saucelabs.com` on port `443`. For the exact REST API and tunnel server endpoints of each data center, see [Network Requirements](/secure-connections/sauce-connect-5/system-requirements/#network-requirements).
 
 ### Check DNS Resolution
 
@@ -149,7 +149,7 @@ If you see an error like:
 
 ```
 [tunnel] [INFO] Sauce Connect server is not reachable after 5s
-[tunnel] [ERROR] connect failed address=maki1234.us-west-1.miso.saucelabs.com:443 backoff=100ms: <error message>
+[tunnel] [ERROR] connect failed address=maki1234.miso.saucelabs.com:443 backoff=100ms: <error message>
 ```
 
 That indicates network or DNS failure. Review the exact `<error message>` to pinpoint the cause, address it, and then retry.
