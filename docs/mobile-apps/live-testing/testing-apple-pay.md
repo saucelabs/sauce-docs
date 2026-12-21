@@ -71,6 +71,8 @@ You set up the device once. Everything below survives the [device cleaning](/mob
 
    <img src={useBaseUrl('img/live-testing/apple-pay-device-settings.png')} alt="Apple Pay setup - device settings with the allow lists and Apple Pay Support" width="550"/>
 
+   With [Configurable Cleaning](/basics/acct-team-mgmt/private-device-mgmt/#cleaning-policies), the dialog shows the device's cleaning policy. **App Allowlist** and **Account Allowlist** are in the **EXCEPTIONS KEPT ON DEVICE** column, next to **Uninstall customer-installed apps** and **Sign out of Apple ID**. **System App Allowlist** and **Apple Pay Support** are under **Other settings**. **Apply** saves them as the device's own policy.
+
    See [Private Device Management](/basics/acct-team-mgmt/private-device-mgmt/#enable-apple-pay) for details.
 
 :::note

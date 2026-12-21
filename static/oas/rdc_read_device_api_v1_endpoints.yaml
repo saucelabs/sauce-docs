@@ -1006,6 +1006,10 @@ paths:
       description: |
         Returns the private devices of your organization with their current state, the teams they are assigned to and
         their persistence settings (apps, accounts and folders kept between sessions). Organization admins only.
+
+        The persistence settings are those of the
+        [cleaning policy](https://docs.saucelabs.com/basics/acct-team-mgmt/private-device-mgmt/#cleaning-policies) each
+        device follows.
       tags:
         - "Private Real Device Management"
       responses:
@@ -1087,6 +1091,12 @@ paths:
 
         `systemAppAllowlist` and `applePaySupportEnabled` apply to iOS devices only and are ignored on Android.
         Each list holds at most 100 entries.
+
+        These settings are part of your
+        [cleaning policies](https://docs.saucelabs.com/basics/acct-team-mgmt/private-device-mgmt/#cleaning-policies).
+        The settings you change are saved in the device's own cleaning policy. If the device followed your organization's
+        policy, it gets its own policy: a copy of the organization policy with your changes. It no longer follows later
+        changes to the organization policy.
 
         The response is the full list of your private devices, as returned by
         [Get Private Devices](#tag/private-real-device-management/GET/v1/rdc/device-management/devices), with the new settings

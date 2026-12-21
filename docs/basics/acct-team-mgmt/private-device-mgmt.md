@@ -65,15 +65,15 @@ Any new team assignments will override the existing ones.
 1. On Sauce Labs, click **ACCOUNT** and then click **Organization Management**.
 2. On the **DEVICES** tab, click on the Pencil icon under the Action column to edit a device.
    <img src={useBaseUrl('img/team-mgmt/device-mgmt-device-edit.png')} alt="Private device management edit" width="700"/>
-3. In the device modal, you can configure your private device: App Allow List, Account Allow List, System App Allow List, Retain folders, Enable Apple Pay.
+3. In the **Device Management** dialog, you can configure your private device: App Allowlist, System App Allowlist, Account Allowlist, Skip Cleaning Folders/Files and Apple Pay Support.
    
    <img src={useBaseUrl('img/team-mgmt/device-mgmt-device-edit-modal.png')} alt="Private device management modal view" width="450" height="600"/>
 
 :::note
-Configurable Cleaning is an experimental feature that will be rolled out progressively. You will be able to see an extended list of options in the device modal if the feature is enabled for you. See [Cleaning Policies](#cleaning-policies).
+With Configurable Cleaning, these settings are part of your [cleaning policies](#cleaning-policies). On the **DEVICES** tab of the **Organization Management** page, the Pencil icon opens the device's policy dialog, which shows these settings next to the cleaning steps that use them. See [Setting a Device Policy](#setting-a-device-policy).
 :::
 
-### App Allow List
+### App Allowlist {#app-allow-list}
 The [device cleaning process](/mobile-apps/real-device-cleaning) will remove apps installed from [Sauce Storage](/mobile-apps/app-storage) and the App Store/Play Store between sessions. To have installed apps and app data persist between sessions, update this setting for each of the application identifiers. This might be the app you are testing or dependent apps, e.g. MFA app, Microsoft Authenticator, etc.
 
 :::important
@@ -90,7 +90,7 @@ This setting does **NOT** install the app. You must manually or via automation i
 *Multiple entries must be comma-separated. There is an upper limit of 100 entries for this list.*
 :::
 
-### System App Allow List (iOS)
+### System App Allowlist (iOS) {#system-app-allow-list-ios}
 
 Certain iOS preinstalled apps are hidden by default, e.g. Messages, Mail, Notes. To access iOS preinstalled applications, add the bundle ID for each app.
 
@@ -104,7 +104,7 @@ https://support.apple.com/en-gb/guide/deployment/depece748c41/web
 *Multiple entries must be comma-separated. There is an upper limit of 100 entries for this list.*
 :::
 
-### Account Allow List
+### Account Allowlist {#account-allow-list}
 
 Update this setting for each account email to preserve store and payment account sign-ins between sessions.
 
@@ -118,7 +118,7 @@ Update this setting for each account email to preserve store and payment account
 *Multiple entries must be comma-separated. There is an upper limit of 100 entries for this list.*
 :::
 
-### Retain folders/filepath (Android)
+### Skip Cleaning Folders/Files (Android) {#retain-foldersfilepath-android}
 
 You have the option to retain specific filepaths or folders on your private Android devices between sessions. 
 This feature ensures that selected data remains intact during the device cleaning process.
@@ -126,7 +126,7 @@ This feature ensures that selected data remains intact during the device cleanin
 - Filepaths or folders associated with specific applications can be retained.
 - This is especially useful for retaining data that is crucial for continuous testing or for maintaining certain app states.
 
-You can specify multiple folders (comma-separated) ensuring that their contents are retained between sessions (iOS/Android):
+You can specify multiple folders (comma-separated) ensuring that their contents are retained between sessions:
 
 ![private-device-skip-folder.png](..%2F..%2Fassets%2Fprivate-device-skip-folder.png)
 
@@ -143,16 +143,16 @@ Invalid path: `/data/local/tmp/`
 *Multiple entries must be comma-separated. There is an upper limit of 100 entries for this list.*
 :::
 
-### Enable Apple Pay
+### Apple Pay Support {#enable-apple-pay}
 
 Enable this setting to test Apple Pay. This will persist assistive touch on the device, which is required to confirm payment.
 Send us a support ticket to set up Confirm with AssistiveTouch on your device. This requires manual intervention from our side.
 
 :::important
-This feature **requires** the following allow lists on the same device:
+This feature **requires** the following allowlists on the same device:
 
-- **Account Allow List**: your Apple sandbox tester account, so that it stays signed in after cleaning.
-- **System App Allow List**: `com.apple.Passbook`, the Wallet app.
+- **Account Allowlist**: your Apple sandbox tester account, so that it stays signed in after cleaning.
+- **System App Allowlist**: `com.apple.Passbook`, the Wallet app.
 
 Confirming a payment also needs **Confirm with AssistiveTouch** on the device, which only the Sauce Labs team can enable (support ticket).
 
@@ -164,27 +164,37 @@ See [Testing Apple Pay](/mobile-apps/live-testing/testing-apple-pay) for the ful
 After every session, Sauce Labs cleans the device to an initial state to ensure deterministic test runs (see [Real Device Cleaning Process](/mobile-apps/real-device-cleaning)). Cleaning policies let organization admins choose which cleaning steps run on their private devices. Skipping the steps you don't need gets devices ready for the next session sooner, and keeps data you want to reuse between sessions.
 
 :::note
-Configurable Cleaning is an experimental feature that is being rolled out progressively. Until your organization is enrolled, your private devices will be cleaned as usual according to [Real Device Cleaning Process](/mobile-apps/real-device-cleaning). Once enrolled, the settings in [Customizing Private Devices](#customizing-private-devices) apply. Contact your Sauce Labs account team to opt-in.
+Configurable Cleaning is on for all organizations. Only organization admins can view and change cleaning policies.
 :::
 
-Each policy applies to one operating system, Android or iOS. After a session, a private device is cleaned with:
+Each policy applies to one operating system, Android or iOS. A device follows its own policy (a device policy) if it has one, otherwise the organization policy for its operating system. Without either, it's cleaned as before Configurable Cleaning.
 
-1. Its own policy (a device policy), if it has one.
-2. Otherwise, the organization policy for its operating system.
-3. Otherwise, the default steps, which are the same as **Fast cleaning**.
+When Configurable Cleaning was turned on, Sauce Labs made your policies from your device settings, so your devices kept the cleaning they had. These policies are usually shown as **Custom**. Devices whose settings differed from the rest got their own policy.
+
+### Choosing Your Organization Policy
+
+Until an organization admin chooses the organization policy for both Android and iOS, the **Choose a cleaning policy for your private devices** box is shown at the top of the **DEVICES** tab on the **Organization Management** page, in place of the [Organization Cleaning Policy banner](#organization-cleaning-policy-banner). It asks about both operating systems, even if your organization only has devices of one. A policy that Sauce Labs made from your device settings doesn't count as chosen.
+
+:::important
+On January 31, 2027, every organization policy that hasn't been chosen changes to **Fast cleaning**. Device policies don't change. To keep the cleaning your devices have today, or to pick another preset, choose your organization policy before then.
+:::
+
+1. On Sauce Labs, click **ACCOUNT** and then click **Organization Management**.
+2. Click the **DEVICES** tab.
+3. In the **Choose a cleaning policy for your private devices** box, select **Fast cleaning**, **Full clean** or **Custom**. The **Current** label marks the preset of your organization policy today, for example **Current for Android**. To see every step of each preset first, click **Compare all steps**.
+4. Click **Confirm Fast cleaning** or **Confirm Full clean**. The preset is saved as the organization policy of each operating system listed after **Applies to**, below the cards. Your allowlists and other settings are kept.
+
+   To choose the steps one by one, select **Custom** and click **Customize steps** instead. The **Organization Cleaning Policy** dialog opens with **Custom** selected. Set the steps. If both operating systems are listed, click **Next** and choose a preset for the other one too. Then click **Apply**.
+
+Once both operating systems have a chosen policy, the box is replaced by the **Organization Cleaning Policy** banner. Saving the organization policy in the **Organization Cleaning Policy** dialog also counts as choosing it.
 
 ### Organization Cleaning Policy Banner
 
-When cleaning policies are on, the **Organization Cleaning Policy** banner is shown at the top of the **DEVICES** tab on the **Organization Management** page.
+Once your organization policies are chosen, the **Organization Cleaning Policy** banner is shown at the top of the **DEVICES** tab on the **Organization Management** page.
 
 <img src={useBaseUrl('img/team-mgmt/cleaning-policy-org-banner.png')} alt="Organization Cleaning Policy banner with an Android policy label, an iOS policy label, and the View link" width="700"/>
 
-The banner shows one label for each operating system:
-
-- **Custom policy** (orange): your organization has saved a policy for this operating system.
-- **Default cleaning** (gray): your organization has no policy for this operating system, so the default steps run.
-
-To open the organization policy, click **View**, highlighted in the image above.
+The banner shows the preset of the organization policy for each operating system, for example **Android: Custom**. To open the organization policy, click **View**, highlighted in the image above.
 
 ### Presets
 
@@ -192,9 +202,11 @@ Every policy starts from a preset. The presets are shown as three cards at the t
 
 | Preset | Steps that run |
 | --- | --- |
+| **Fast cleaning** | Only the steps marked **Yes** in the **In Fast cleaning** column of [Cleaning Steps](#cleaning-steps). It removes the apps from the last session and deletes files. On iOS, it also deletes saved passwords, signs out of the Apple ID, and resets the language. Sauce Labs recommends this preset. |
 | **Full clean** | Every cleaning step. Slowest. |
-| **Fast cleaning** | Only the steps that are on by default: it removes the apps from the last session, signs out of accounts, and deletes files. Sauce Labs recommends this preset. |
-| **Custom** | The steps you turn on individually. Changing any step of Full clean or Fast cleaning selects **Custom**. |
+| **Custom** | The steps you turn on individually. Changing any step of Fast cleaning or Full clean selects **Custom**. |
+
+While you [choose your organization policy](#choosing-your-organization-policy), **Fast cleaning** is marked **Recommended**, and the preset of your organization policy today is marked **Current**.
 
 ### Policy Dialog
 
@@ -206,22 +218,22 @@ The numbers in the image match the table below.
 
 | # | Item | Description |
 | --- | --- | --- |
-| 1 | **Preset cards** | **Full clean**, **Fast cleaning** and **Custom**. The selected card is highlighted. See [Presets](#presets). |
-| 2 | **CLEANING STEPS AFTER EACH SESSION** | The list of cleaning steps for the selected operating system. The counter next to the heading, for example **3 of 10 running**, shows how many steps are turned on. Hover over the info icon next to a step name to see what the step does. For the full list, see [Cleaning Steps](#cleaning-steps). |
-| 3 | **Turn all on** | Turns on every step in the list. |
-| 4 | **EXCEPTIONS KEPT ON DEVICE** | For steps that can keep data, a field for the entries the step leaves on the device, for example the package names or bundle IDs of the apps to keep. Type one or more entries, separated by commas, and press **Enter** to add them. Each list holds up to 100 entries. To remove an entry, click the **X** next to it. A dash (**—**) means the step has no exceptions, or is turned off. |
-| 5 | **RUN AFTER SESSION** | A toggle for each step. When the toggle is on, the step runs after every session. |
-| 6 | **Cancel** / **Apply** | **Apply** saves the policy. **Cancel** or the **X** in the upper-right corner closes the dialog without saving. |
+| 1 | **Preset cards** | See [Presets](#presets). |
+| 2 | **CLEANING STEPS AFTER EACH SESSION** | The steps for the selected operating system, and how many of them run. See [Cleaning Steps](#cleaning-steps). |
+| 3 | **Turn all on** | Turns on every step. |
+| 4 | **EXCEPTIONS KEPT ON DEVICE** | What the step keeps on the device, for example the apps to keep. Type entries separated by commas and press **Enter**. Each list holds up to 100 entries. |
+| 5 | **RUN AFTER SESSION** | Whether the step runs after every session. |
+| 6 | **Cancel** / **Apply** | **Apply** saves the policy. |
 
 Below the steps, **Other settings** lists the settings that are not cleaning steps. See [Other Settings](#other-settings).
 
 ### Setting the Organization Policy
 
-The organization policy is the default policy that applies to every private device of that operating system, including devices added to your organization later. This will allow you to propagate the same configuration to all your private devices in a few clicks.
+The organization policy applies to every private device of that operating system that has no policy of its own, including devices added to your organization later.
 
 1. On Sauce Labs, click **ACCOUNT** and then click **Organization Management**.
 2. Click the **DEVICES** tab.
-3. In the **Organization Cleaning Policy** banner, click **View**. The **Organization Cleaning Policy** dialog opens.
+3. In the **Organization Cleaning Policy** banner, click **View**. If the **Choose a cleaning policy for your private devices** box is shown instead, click **Compare all steps**. The **Organization Cleaning Policy** dialog opens.
 4. Select **Android** or **iOS**.
 5. Select a preset card, or turn individual steps on or off with the toggles in the **RUN AFTER SESSION** column. To run every step, click **Turn all on**.
 6. Under **EXCEPTIONS KEPT ON DEVICE**, add the entries you want to keep on the device, such as apps or folders.
@@ -229,12 +241,12 @@ The organization policy is the default policy that applies to every private devi
 
 ### Cleaning Column
 
-Individual private devices can either inherit the configured organization cleaning policy or have a custom policy set. The **Cleaning** column of the **DEVICES** tab shows which policy each device follows:
+The **Cleaning** column of the **DEVICES** tab shows which policy each device follows, and its preset:
 
 | Cleaning column | Meaning |
 | --- | --- |
-| **Org policy: Fast cleaning** (gray) | The device follows the organization policy, or the default steps, and they match the preset shown: Full clean, Fast cleaning or Custom. |
-| **Fast cleaning** (orange) | The device has its own policy, which matches the preset shown: Full clean, Fast cleaning or Custom. |
+| **Org policy: Fast cleaning** (gray) | The device follows the organization policy. |
+| **Fast cleaning** (orange) | The device has its own policy. |
 
 <img src={useBaseUrl('img/team-mgmt/cleaning-policy-column.png')} alt="DEVICES tab with the Cleaning column and the Pencil icon highlighted" width="700"/>
 
@@ -245,9 +257,7 @@ The **App Allowlist**, **System App Allowlist**, **Account Allowlist**, **Skip C
 A device policy replaces the organization policy for one device. The device keeps its own policy when the organization policy changes later.
 
 1. On the **DEVICES** tab, click the Pencil icon under the **Action** column of the device, highlighted in the image in [Cleaning Column](#cleaning-column). The **Device Management** dialog opens.
-2. Check the sentence at the top of the dialog:
-   - "This device has no policy of its own." means the device follows the organization policy, or the default steps if your organization has no policy. The dialog shows those steps.
-   - "This device has its own policy, which replaces the organization's Android policy." (or iOS policy) means the device already has a device policy.
+2. The sentence at the top of the dialog says whether the device has its own policy or follows the organization policy.
 
    <img src={useBaseUrl('img/team-mgmt/cleaning-policy-device-modal.png')} alt="Device Management dialog for a device with its own policy, showing the Use organization policy link and the Full clean preset" width="700"/>
 
@@ -256,28 +266,39 @@ A device policy replaces the organization policy for one device. The device keep
 
 To make a device follow the organization policy again, open its **Device Management** dialog and click **Use organization policy**, highlighted in the image above. The device policy is removed right away, without clicking **Apply**.
 
+Changing a device's allowlists, Skip Cleaning Folders/Files or Apple Pay Support anywhere else, on a team's **DEVICES** tab or with the [API](#private-device-management-api), also saves them as the device's own policy: a copy of the policy it followed, with your changes.
+
+### Setting a Policy for Several Devices
+
+1. On the **DEVICES** tab, select the devices.
+2. Click **Set cleaning policy**.
+3. Select a preset card, turn individual steps on or off, or edit the exceptions. If you selected Android and iOS devices, click **Next** to set the policy for the other operating system.
+4. Click **Apply**. The policy replaces any policy the selected devices have of their own.
+
+To make the selected devices follow the organization policy again, click **Use organization policy** instead of **Set cleaning policy**, and then click **Use organization policy** in the dialog that opens.
+
 ### Cleaning Steps
 
-**On by default** shows the steps that run when no policy turns them off. **Fast cleaning** runs exactly these steps.
+**In Fast cleaning** shows the steps the **Fast cleaning** preset runs. **Full clean** runs every step.
 
 #### Android
 
-| Step | What it does | On by default | Exceptions kept on device |
+| Step | What it does | In Fast cleaning | Exceptions kept on device |
 | --- | --- | --- | --- |
-| Uninstall customer-installed apps | Uninstalls every app you or your tests installed, except the ones in your App Allowlist. | Yes | App Allowlist |
-| Verify no third-party packages remain | Checks that every app you or your tests installed is gone, except the ones in your App Allowlist. Cleaning fails if one is left. Runs only while **Uninstall customer-installed apps** is on. | Yes | |
+| Uninstall customer-installed apps | Uninstalls every app you or your tests installed, except the ones in your App Allowlist, and then checks that none of them is left. Cleaning fails if one is left. | Yes | App Allowlist |
 | Delete files | Deletes the files saved on the device, such as downloads. | Yes | Skip Cleaning Folders/Files |
 | Reset device settings | Sets system settings, such as font size, autofill, and text-to-speech, back to their defaults. | No | |
 | Reset locale and country | Sets the device's locale and country back to the data center's defaults, clears the clipboard, and sets a black wallpaper. | No | |
 | Reset time zone | Turns automatic date and time back on and sets the time zone back to the data center's. | No | |
 | Reset navigation mode | Sets navigation back to its default: three buttons on Samsung devices, gestures on others. | No | |
-| Clear alarms, clipboard, browser, and launcher data | Deletes alarms, clipboard contents, browser data, and home screen changes. | No | |
+| Clear alarms, clipboard, browser, and launcher data | Deletes alarms, browser data, and home screen changes, and the clipboard contents on Samsung devices. | No | |
 | Enable high-accuracy location | Turns high-accuracy location back on, so apps get precise locations. | No | |
 | Reset mock GPS location | Sets the GPS location back to the data center's location. | No | |
+| Delete contacts | Deletes all contacts and contact groups, including those of the accounts signed in on the device. | No | |
 
 #### iOS
 
-| Step | What it does | On by default | Exceptions kept on device |
+| Step | What it does | In Fast cleaning | Exceptions kept on device |
 | --- | --- | --- | --- |
 | Uninstall customer-installed apps | Uninstalls every app you or your tests installed, except the ones in your App Allowlist. It also signs out of Google Chrome before removing it. | Yes | App Allowlist |
 | Delete files | Deletes the files saved on the device, such as downloads. | Yes | |
@@ -288,24 +309,28 @@ To make a device follow the organization policy again, open its **Device Managem
 | Reset time zone | Turns automatic date and time back on and sets the time zone back to the data center's. | No | |
 | Clear Safari history and website data | Clears Safari's history and website data, such as cookies, and turns JavaScript and Web Inspector back on. | No | |
 | Reset Safari website permissions | Sets websites' access to the camera, microphone, and location back to Ask. | No | |
-| Reset Safari settings | Turns JavaScript and Web Inspector back on in Safari's settings when Safari wasn't used during the session. | No | |
+| Reset Safari settings | Turns JavaScript and Web Inspector back on in Safari's settings when **Clear Safari history and website data** doesn't run, because it's off or Safari wasn't used during the session. | No | |
 | Delete reminders | Deletes all reminders. | No | |
+| Delete contacts | Deletes all contacts and contact groups, including those of the accounts signed in on the device. | No | |
 | Delete all photos | Deletes all photos in the Photos app. | No | |
 | Clear Wallet | Removes the cards and passes in Wallet. | No | |
 | Reset mock GPS location | Sets the GPS location back to the data center's location. | No | |
 
-:::note
-The exceptions are kept only while their step runs. For example, the App Allowlist has no effect while **Uninstall customer-installed apps** is off, because no apps are removed.
-:::
-
 #### Other Settings
 
-You can find your old device settings in the device modal under **Other settings**.
+**Other settings**, below the steps, lists the settings that aren't tied to a cleaning step:
 
-- **Account Allowlist** (Android): see [Account Allow List](#account-allow-list).
-- **System App Allowlist** (iOS): see [System App Allow List (iOS)](#system-app-allow-list-ios).
-- **Apple Pay Support** (iOS): see [Enable Apple Pay](#enable-apple-pay).
+- **Account Allowlist** (Android): see [Account Allowlist](#account-allow-list).
+- **System App Allowlist** (iOS): see [System App Allowlist (iOS)](#system-app-allow-list-ios).
+- **Apple Pay Support** (iOS): see [Apple Pay Support](#enable-apple-pay).
 
 ## Private Device Management API
 Manage your private real devices with our [Device Management API endpoints](pathname:///dev/api/rdc/#tag/private-real-device-management/GET/v1/rdc/device-management/devices)
 to obtain device information, assign devices to specific teams, and update device settings efficiently. 
+
+:::note
+With Configurable Cleaning, the device settings are part of your [cleaning policies](#cleaning-policies):
+
+- Updating a device's settings saves them in the device's own policy. If the device followed the organization policy, it gets its own policy: a copy of the organization policy with your changes. It no longer follows later changes to the organization policy.
+- The settings returned for each device are those of the policy it follows.
+:::
