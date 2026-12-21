@@ -74,7 +74,7 @@ You set up the device once. Everything below survives the [device cleaning](/mob
    See [Private Device Management](/basics/acct-team-mgmt/private-device-mgmt/#enable-apple-pay) for details.
 
 :::note
-Confirming a payment with AssistiveTouch requires the **Confirm with AssistiveTouch** setting on the device, which can only be enabled by a physical double click of the side button. Please send us a support ticket with the device name and we set it up for you.
+Confirming a payment with AssistiveTouch requires the **Confirm with AssistiveTouch** setting on the device, which can only be enabled by a physical double click of the side button. Send us a support ticket with the device name and we set it up for you.
 :::
 
 ### Step 2: Build Your App With the Device in Your Provisioning Profile
@@ -83,7 +83,7 @@ Confirming a payment with AssistiveTouch requires the **Confirm with AssistiveTo
    1. Set up Apple Pay integration in your app.
    2. Register the Merchant ID in your Apple developer account.
    3. Set up an Apple sandbox tester account (see [Create a sandbox tester account](https://developer.apple.com/help/app-store-connect/test-in-app-purchases/create-a-sandbox-apple-account) for more information).
-2. **Add your private device to your developer certificate**. Add the device and its UDID to the device list on Apple's [Certificates, Identifiers & Profiles page](https://developer.apple.com/account/resources/) for your developer account. You can get the UDID of your private device by contacting your Sauce Labs CSM.
+2. **Add your private device to your developer certificate**. Add the device and its UDID to the device list of your [Apple developer account](https://developer.apple.com/account/resources/). You can get the UDID of your private device by contacting your Sauce Labs CSM.
 
    <img src={useBaseUrl('img/live-testing/apple-pay-2.png')} alt="Apple Pay setup - Xcode shows the device is not registered" width="550"/>
 

@@ -145,8 +145,8 @@ Invalid path: `/data/local/tmp/`
 
 ### Enable Apple Pay
 
-Enable this setting to test Apple Pay. This will persist assistive touch on the device, which is required to confirm payment. 
-Please send us a support ticket to set up Confirm with AssistiveTouch on your device. This requires manual intervention from our side.
+Enable this setting to test Apple Pay. This will persist assistive touch on the device, which is required to confirm payment.
+Send us a support ticket to set up Confirm with AssistiveTouch on your device. This requires manual intervention from our side.
 
 :::important
 This feature **requires** the following allow lists on the same device:
@@ -156,7 +156,7 @@ This feature **requires** the following allow lists on the same device:
 
 Confirming a payment also needs **Confirm with AssistiveTouch** on the device, which only the Sauce Labs team can enable (support ticket).
 
-Please see [Testing Apple Pay](/mobile-apps/live-testing/testing-apple-pay) for the full setup.  
+See [Testing Apple Pay](/mobile-apps/live-testing/testing-apple-pay) for the full setup.
 :::
 
 ## Cleaning Policies
