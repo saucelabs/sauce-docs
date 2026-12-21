@@ -145,12 +145,18 @@ Invalid path: `/data/local/tmp/`
 
 ### Enable Apple Pay
 
-Enable this setting to test Apple Pay. This will persist assistive touch on the device, which is required to confirm payment. 
-Please send us a support ticket to set up Confirm with AssistiveTouch on your device. This requires manual intervention from our side.
+Enable this setting to test Apple Pay. This will persist assistive touch on the device, which is required to confirm payment.
+Send us a support ticket to set up Confirm with AssistiveTouch on your device. This requires manual intervention from our side.
 
 :::important
-This feature **requires** setting the Account Allow List.  
-Please see [Testing Apple Pay](/mobile-apps/live-testing/testing-apple-pay) for more information.  
+This feature **requires** the following allow lists on the same device:
+
+- **Account Allow List**: your Apple sandbox tester account, so that it stays signed in after cleaning.
+- **System App Allow List**: `com.apple.Passbook`, the Wallet app.
+
+Confirming a payment also needs **Confirm with AssistiveTouch** on the device, which only the Sauce Labs team can enable (support ticket).
+
+See [Testing Apple Pay](/mobile-apps/live-testing/testing-apple-pay) for the full setup.
 :::
 
 ## Cleaning Policies

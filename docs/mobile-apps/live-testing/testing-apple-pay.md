@@ -2,28 +2,36 @@
 id: testing-apple-pay
 title: Testing Apple Pay
 sidebar_label: Testing Apple Pay
+description: Learn how to test Apple Pay in your iOS app on Sauce Labs real private devices with live testing, Appium, XCUITest, and XCTest.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Apple Pay is a mobile payment and digital wallet service developed by Apple Inc. It allows you to make payments using your Apple devices, including iPhones and iPads. However, testing Apple Pay can be challenging, especially when it comes to testing it on different devices and environments. In this regard, Sauce Labs provides three ways to test Apple Pay, including using Simulators, using real private devices with an [Apple Pay Sandbox Testing account](https://developer.apple.com/apple-pay/sandbox-testing/), and using real private devices with a real production account and real credit cards.
+Apple Pay is a mobile payment and digital wallet service developed by Apple Inc. It allows you to make payments using your Apple devices, including iPhones and iPads. Testing Apple Pay can be challenging because Apple requires a passcode, a card in the Wallet app, and an app signed with your own developer certificate. Sauce Labs supports Apple Pay testing on real private devices in live testing, Appium, XCUITest, and XCTest.
 
 ## What You'll Need
 
 - A Sauce Labs account ([Log in](https://accounts.saucelabs.com/am/XUI/#login/) or sign up for a [free trial license](https://saucelabs.com/sign-up)).
-- A native iOS, or iPadOS mobile app with Passcode capability enabled
-- A [private devices](/mobile-apps/supported-devices/#private-device-cloud) with Apple Pay enabled! To access our private device cloud and Apple Pay, contact your Sauce Labs account executive or our support team.
+- A native iOS or iPadOS app with the [Apple Pay entitlement](https://developer.apple.com/documentation/passkit/apple_pay/setting_up_apple_pay_requirements), built with your Apple developer certificate (see [Apple Certificates](#apple-certificates)).
+- A [private device](/mobile-apps/supported-devices/#private-device-cloud) with Apple Pay enabled. To access our private device cloud and Apple Pay, contact your Sauce Labs account executive or our support team.
+- An [Apple sandbox tester account](https://developer.apple.com/help/app-store-connect/test-in-app-purchases/create-a-sandbox-apple-account) and the [Apple Pay sandbox test cards](https://developer.apple.com/apple-pay/sandbox-testing/).
 
+## Key Specs
 
-## Testing Apple Pay
-
-Sauce Labs offers three ways to test Apple Pay :
-
-- Using Simulators.
-- Using real private devices with an Apple Pay Sandbox Testing account.
-- Using real private devices with a real production account and real credit cards.
+|                          |  Supported  | Not Supported |
+| :----------------------- | :---------: | :-----------: |
+| **Device Type**          |             |               |
+| iOS private real devices | &checkmark; |               |
+| iOS public real devices  |             |   &#x2715;    |
+| iOS Simulators           |   Limited   |               |
+|                          |             |               |
+| **Test Type**            |             |               |
+| Live Testing             | &checkmark; |               |
+| Appium                   | &checkmark; |               |
+| XCUITest                 | &checkmark; |               |
+| XCTest                   | &checkmark; |               |
 
 :::caution iOS Simulators
 There are important differences between the Apple Pay Real Device and Simulator flow. The Simulator has the following limitations:
@@ -37,95 +45,228 @@ There are important differences between the Apple Pay Real Device and Simulator 
 
 :::
 
-## Requirements
-
-- You need to use [Private devices](#apple-pay-on-real-private-devices) with Apple Payment enabled.
-- [Instrumentation](#disable-instrumentation) needs to be disabled.
-- You need to add your Sauce Labs hosted Private device [UDID](#apple-pay-on-real-private-devices) to your own provisioning profile.
-- Devices with Assistive touch enabled. In this case, you need to accept Apple Payment confirmation through assistive touch!
-
 ## Apple Certificates
 
 Apple certificates are used to ensure security in their systems, and they are much more strict about them than Android. This level of security makes certificates a very complex part of making Apple Pay work with devices in a cloud.
 
-To give you an example, Android apps can be installed without any specific signing on whatever real device you want. With Apple you have two options, or you need to add a remote device to your developer certificate and the provisioning profile, so you are allowed to install the app on that specific device. Or you need to use an enterprise certificate where the Apple device that has that certificate installed allows you to install the app. Similarly, when you install an iOS app on a device, we re-sign the app with a Sauce Labs enterprise certificate so you can install your app on all Sauce Labs public/private devices.
+To give you an example, Android apps can be installed without any specific signing on whatever real device you want. With Apple you have two options. Either you add a remote device to your developer certificate and the provisioning profile, so you are allowed to install the app on that specific device. Or you use an enterprise certificate, where the Apple device that has that certificate installed allows you to install the app. When you install an iOS app on a device, we re-sign the app with a Sauce Labs enterprise certificate so you can install your app on all Sauce Labs public and private devices.
 
 :::note
 Apple Pay has a limitation that it cannot work with an enterprise certificate. You need to use the developer certificate where the device has been added to the provisioning profile to make this work. This can only be done for Sauce Labs private devices on which you have disabled the instrumentation.
 :::
 
-## Apple Pay on Real Private Devices
+## Set Up Your Private Device
+
+You set up the device once. Everything below survives the [device cleaning](/mobile-apps/real-device-cleaning) that runs after every session, except the card in the Wallet app (see [What Happens After Each Session](#what-happens-after-each-session)).
+
+### Step 1: Configure the Device Settings
+
+1. On Sauce Labs, click **ACCOUNT** and then click **Organization Management**.
+2. On the **DEVICES** tab, click the pencil icon in the **Action** column of your private device.
+3. In the **Device Management** modal, configure the following and then click **Apply**:
+   - **Apple Pay Support**: turn it **On**. This keeps AssistiveTouch enabled on the device, which is required to confirm a payment.
+   - **Account Allowlist**: add your Apple sandbox tester account so that it stays signed in after cleaning.
+   - **System App Allowlist**: add `com.apple.Passbook` (the Wallet app).
+   - **App Allowlist**: add the bundle ID of your app if you want to keep it installed between sessions.
+
+   <img src={useBaseUrl('img/live-testing/apple-pay-device-settings.png')} alt="Apple Pay setup - device settings with the allow lists and Apple Pay Support" width="550"/>
+
+   See [Private Device Management](/basics/acct-team-mgmt/private-device-mgmt/#enable-apple-pay) for details.
 
 :::note
-Our real devices are cleaned after every test session. Therefore, you need to configure your Apple Pay Sandbox Testing account, including a passcode and sandbox cards, every time you want to test Apple Pay on an iOS real device.
+Confirming a payment with AssistiveTouch requires the **Confirm with AssistiveTouch** setting on the device, which can only be enabled by a physical double click of the side button. Send us a support ticket with the device name and we set it up for you.
 :::
 
-To make Apple Pay work on Sauce Labs real private devices:
+### Step 2: Build Your App With the Device in Your Provisioning Profile
 
-1. **Follow Apple’s steps to enable Apple Pay (see [Setting Up Apple Pay Requirements](https://developer.apple.com/documentation/passkit/apple_pay/setting_up_apple_pay_requirements))**. Apple is strict about certificates, so they require you to follow very specific steps:
-1. Set up Apple Pay integration in your app.
-1. Register the Merchant ID in your Apple developer account.
-1. Set up an Apple sandbox tester account (see [Create a sandbox tester account](https://help.apple.com/app-store-connect/#/dev8b997bee1) for more information).
-1. **Build your app**. Apple Pay doesn’t work with enterprise certificates, so it will not work with Sauce Labs out of the box. The first step is to add the Sauce Labs real private devices to your Apple developer certificate before building the app. You can do that in one of the following ways:
-1. Manually adding the device and its UDID to the device list for your developer certificate.
-   :::note
-   Your device list can be found on Apple’s [Certificates, Identifiers & Profiles page](https://developer.apple.com/account/resources/) for your developer account, and you can get the UDID of your private device by contacting your Sauce Labs CSM.
-   :::
-## Passcode
+1. **Follow Apple's steps to enable Apple Pay** (see [Setting Up Apple Pay Requirements](https://developer.apple.com/documentation/passkit/apple_pay/setting_up_apple_pay_requirements)). Apple is strict about certificates, so they require you to follow very specific steps:
+   1. Set up Apple Pay integration in your app.
+   2. Register the Merchant ID in your Apple developer account.
+   3. Set up an Apple sandbox tester account (see [Create a sandbox tester account](https://developer.apple.com/help/app-store-connect/test-in-app-purchases/create-a-sandbox-apple-account) for more information).
+2. **Add your private device to your developer certificate**. Add the device and its UDID to the device list of your [Apple developer account](https://developer.apple.com/account/resources/). You can get the UDID of your private device by contacting your Sauce Labs CSM.
 
-One of the Apple Pay requirements is having a set passcode on your phone. Without it, you won't be able to add cards to your wallet. You need to use our Device Passcode capability.
-To initiate a session with automatic Passcode enabling, [explore our passcode capability](/mobile-apps/live-testing/live-mobile-app-testing/#real-device-settings), where you have the option to utilize either a sample app or our [Sauce Demo application](https://github.com/saucelabs/my-demo-app-ios/releases/tag/2.0.2).
+   <img src={useBaseUrl('img/live-testing/apple-pay-2.png')} alt="Apple Pay setup - Xcode shows the device is not registered" width="550"/>
 
-## Add Apple Sandbox Test Cards
+   <img src={useBaseUrl('img/live-testing/apple-pay-3.png')} alt="Apple Pay setup - Xcode signing with the registered device" width="450"/>
 
-Apple test cards can be found on Apple’s [Sandbox Testing](https://developer.apple.com/apple-pay/sandbox-testing/) page.
+3. **Build your app** with the updated provisioning profile.
 
-1. On your device, go to **Wallet**. If you didn’t set the passcode capability, Apple will show a notification.
+### Step 3: Upload Your App and Disable Instrumentation
 
-<img src={useBaseUrl('img/live-testing/apple-pay-6.png')} alt="Apple Pay setup - passcode notification" width="250"/>
+Sauce Labs re-signs apps with an enterprise certificate by default. Apple Pay does not work with the enterprise certificate, so you need to instruct Sauce Labs to not re-sign the app when it is installed.
 
-2. In **Wallet**, tap the plus sign to add a new card. Use the card information on Apple’s [Sandbox Testing](https://developer.apple.com/apple-pay/sandbox-testing/) page.
+1. On Sauce Labs, click **LIVE** and then click **Mobile App**. Upload your app if you have not done so yet.
+2. Hover over the app row and then click **Settings**.
 
-<img src={useBaseUrl('img/live-testing/apple-pay-7.png')} alt="Apple Pay setup - Add new card" width="250"/>
+   <img src={useBaseUrl('img/live-testing/apple-pay-9.png')} alt="Apple Pay setup - Settings" width="650"/>
 
-3. **Prepare Sauce Labs**. As mentioned before, Sauce Labs uses an enterprise certificate to install an app on public and private devices. But Apple Pay can’t work with the enterprise certificate, so the app needs to be signed with the developer certificate. You need to instruct Sauce Labs to not re-sign the app when it is installed.
+   <img src={useBaseUrl('img/live-testing/apple-pay-10.png')} alt="Apple Pay setup - Settings" width="650"/>
 
-## Disable Instrumentation
+3. Under **Default settings**, toggle **Instrumentation** to **Disabled** and enable **Device Passcode**.
 
-1. On Sauce Labs, in the left navigation, click **Live** and then click **Mobile-App**.  
+   <img src={useBaseUrl('img/live-testing/apple-pay-11.png')} alt="Apple Pay setup - Disable instrumentation" width="350"/>
 
-You will see an overview of the already uploaded apps. If no app has been uploaded, then upload the app. Once uploaded, open the app settings by hovering over the row until you see this:
-
-<img src={useBaseUrl('img/live-testing/apple-pay-9.png')} alt="Apple Pay setup - Settings" width="650"/>
-
-2. Click **Settings**.
-
-<img src={useBaseUrl('img/live-testing/apple-pay-10.png')} alt="Apple Pay setup - Settings" width="650"/>
-
-3. Under **Default settings**, toggle **Instrumentation** to **Disabled**, and Enable Passcode. 
-
-<img src={useBaseUrl('img/live-testing/apple-pay-11.png')} alt="Apple Pay setup - Disable instrumentation" width="350"/>
-
-Disabling this allows the app to use Apple Pay and the developer certificate and provisioning profile that you used when you built the app.
+   Disabling instrumentation allows the app to use the developer certificate and provisioning profile that you used when you built the app. Enabling **Device Passcode** sets the passcode `089675` on the device at the start of every session with this app. Apple requires a passcode before a card can be added to the Wallet app.
 
 :::note
 Disabling re-signing will break the installation of the app on public devices. The app will only be allowed to be installed on private devices that have been added to the developer certificate and provisioning profile.
 :::
 
-4. Once the app has been uploaded and re-signing has been disabled with Passcode capability, you can start the device and let Sauce Labs install the app on the device.
+### Step 4: Sign In and Add a Sandbox Card
 
-## Automation
+1. Start a live test with your app on the private device (see [Live Testing](#live-testing)).
+2. On the device, go to **Settings** > **Apple Account**, tap **Sign in Manually**, and sign in with your Apple sandbox tester account. If Apple asks for two-factor authentication, choose your preferred method. When prompted for the device passcode, enter `089675`.
 
-Outside of manual testing, ApplePay can also be used with Appium automation, in both browser and mobile app testing. Call the following Sauce-specific Appium command whenever an ApplePay pop-up is visible on-screen, replacing `{passcode}` with the previously configured passcode for the device:
+   <img src={useBaseUrl('img/live-testing/apple-pay-sign-in.png')} alt="Apple Pay setup - Sign in manually with the sandbox account" width="250"/>
+
+3. On your device, go to **Wallet** and tap the plus sign.
+
+   <img src={useBaseUrl('img/live-testing/apple-pay-wallet-add.png')} alt="Apple Pay setup - Wallet app with the add button" width="250"/>
+
+4. Choose **Debit or Credit Card**, tap **Continue**, and then tap **Enter Card Details Manually**. Use the card information on Apple's [Sandbox Testing](https://developer.apple.com/apple-pay/sandbox-testing/) page.
+
+   <img src={useBaseUrl('img/live-testing/apple-pay-wallet-card-type.png')} alt="Apple Pay setup - Debit or Credit Card" width="250"/>
+
+   <img src={useBaseUrl('img/live-testing/apple-pay-wallet-manual.png')} alt="Apple Pay setup - Enter Card Details Manually" width="250"/>
+
+   :::note
+   Apple prevents the screen recording of the card number, expiration date, and security code fields, so the device keyboard and the text you type are hidden in the live test. Type the values on your physical keyboard.
+   :::
+
+5. Accept the terms and conditions and wait for the card to be activated.
+
+   <img src={useBaseUrl('img/live-testing/apple-pay-wallet-card-added.png')} alt="Apple Pay setup - Card Added" width="250"/>
+
+6. On the device, go to **Settings** > **Accessibility** > **Touch** > **AssistiveTouch**, tap **Customize Top Level Menu**, tap the plus icon, scroll down to **System**, and then tap **Pay**.
+
+   <img src={useBaseUrl('img/live-testing/apple-pay-assistivetouch-menu.png')} alt="Apple Pay setup - AssistiveTouch Customize Top Level Menu" width="250"/>
+
+   <img src={useBaseUrl('img/live-testing/apple-pay-assistivetouch-pay.png')} alt="Apple Pay setup - Pay in the System list" width="250"/>
+
+:::note
+The **Pay** icon is only available when a card is in the Wallet app and **Confirm with AssistiveTouch** is enabled on the device.
+:::
+
+## What Happens After Each Session
+
+Sauce Labs cleans the device after every session. For Apple Pay this means:
+
+- The device passcode is removed. Because Apple ties the cards in the Wallet app to the passcode, the cards are removed as well.
+- The sandbox Apple account stays signed in (Account Allowlist), the Wallet app stays installed (System App Allowlist), and AssistiveTouch with the **Pay** icon stays enabled (Apple Pay Support).
+
+At the start of the next session, the passcode is set again by the **Device Passcode** app setting, and you re-add the card from **Previous Cards**:
+
+1. In **Wallet**, tap the plus sign, tap **Previous Cards**, select the card you added before, and then tap **Continue**.
+
+   <img src={useBaseUrl('img/live-testing/apple-pay-previous-cards.png')} alt="Apple Pay - Previous Cards" width="250"/>
+
+2. On the **Add Card** screen, tap **Next**, and then enter the passcode `089675` when prompted. The card is active again after a few seconds.
+
+   <img src={useBaseUrl('img/live-testing/apple-pay-previous-cards-next.png')} alt="Apple Pay - Add Card, Next" width="250"/>
+
+Alternatively, trigger the payment in your app and select **Add a Payment Card** on the Apple Pay sheet, which opens the same **Previous Cards** list.
+
+<img src={useBaseUrl('img/live-testing/apple-pay-sheet-add-card.png')} alt="Apple Pay sheet - Add a Payment Card" width="350"/>
+
+:::note
+Leave the **Clear Wallet** step of your [cleaning policy](/basics/acct-team-mgmt/private-device-mgmt/#cleaning-policies) off, which is the default. It is not needed, the passcode removal already clears the cards.
+:::
+
+## Live Testing
+
+1. On Sauce Labs, click **LIVE** and then click **Mobile App**, hover over your app, and then click **Choose Device**.
+2. Select your private device and click **Launch**. The passcode is set during the session start. You can check it in the left toolbar under **Device Settings** > **Passcode**.
+
+   <img src={useBaseUrl('img/live-testing/apple-pay-live-passcode.png')} alt="Live test - Device Settings with Passcode on" width="450"/>
+
+3. Re-add the card from **Previous Cards** (see [What Happens After Each Session](#what-happens-after-each-session)).
+4. In your app, trigger the payment. The Apple Pay sheet with your card appears.
+
+   <img src={useBaseUrl('img/live-testing/apple-pay-sheet.png')} alt="Apple Pay sheet with Confirm with AssistiveTouch" width="250"/>
+
+5. Tap the AssistiveTouch button, tap **Pay**, and then tap **Confirm Pay**.
+
+   <img src={useBaseUrl('img/live-testing/apple-pay-assistivetouch-pay-button.png')} alt="AssistiveTouch menu - Pay" width="250"/>
+
+   <img src={useBaseUrl('img/live-testing/apple-pay-confirm.png')} alt="AssistiveTouch menu - Confirm Pay" width="250"/>
+
+6. When prompted for the passcode, enter `089675`.
+
+   <img src={useBaseUrl('img/live-testing/apple-pay-pay-with-passcode.png')} alt="Pay with Passcode" width="250"/>
+
+   <img src={useBaseUrl('img/live-testing/apple-pay-done.png')} alt="Apple Pay - Done" width="250"/>
+
+## Appium
+
+Apple Pay can be used with Appium automation, in both browser and mobile app testing. Enable **Device Passcode** in the app settings as described in [Step 3](#step-3-upload-your-app-and-disable-instrumentation), re-add the card in your test setup, and then call the following Sauce-specific Appium command whenever an Apple Pay sheet is visible on screen:
 
 ```python
-driver.execute_script(f"sauce:applepay={passcode}")
+driver.execute_script("sauce:applepay=089675")
 ```
-This will automatically confirm the ApplePay transaction using AssistiveTouch, entering the designated passcode when required. Using this method should be more reliable than automation via the Appium script itself, as it does not require context switching. 
+
+This will automatically confirm the Apple Pay transaction using AssistiveTouch, entering the passcode when required. Using this method is more reliable than automating AssistiveTouch from the Appium script itself, as it does not require context switching.
 
 :::note
-ApplePay automation is supported on devices running iOS 15 to 26. 
+Apple Pay automation is supported on devices running iOS 15 to 26.
 :::
+
+## XCUITest and XCTest
+
+:::caution
+The **Device Passcode** app setting is applied to live and Appium sessions only. Until it is applied to XCUITest and XCTest runs as well, the card cannot be re-added from the test, so Apple Pay in native runs is not available yet. Contact your Sauce Labs CSM for the current status.
+:::
+
+With `saucectl`, run your XCUITest or XCTest suite on the private device with resigning disabled, and confirm the payment from your test code through AssistiveTouch.
+
+1. Enable **Device Passcode** and disable **Instrumentation** in the app settings as described in [Step 3](#step-3-upload-your-app-and-disable-instrumentation).
+2. In your `saucectl` configuration, select the private device by its ID and disable resigning:
+
+   ```yaml
+   xcuitest:
+     app: ./apps/MyApp.ipa
+     testApp: ./apps/MyAppUITests-Runner.ipa
+   suites:
+     - name: "Apple Pay"
+       appSettings:
+         resigningEnabled: false
+       devices:
+         - id: iPhone_15_private_us
+   ```
+
+   For an XCTest plan, use `kind: xctest` with the same `appSettings` (see [XCTest Configuration](/mobile-apps/automated-testing/espresso-xcuitest/xctest-config/#appsettings)).
+
+3. In your test, re-add the card from **Previous Cards** before the payment flow, trigger the payment in your app, and then confirm the Apple Pay sheet with AssistiveTouch. The AssistiveTouch menu and the passcode screen belong to system processes, so your test interacts with them through their bundle identifiers:
+
+   ```swift
+   func confirmApplePay(passcode: String = "089675") {
+       let assistiveTouch = XCUIApplication(bundleIdentifier: "com.apple.assistivetouchd")
+       let menuButton = assistiveTouch.otherElements["AssistiveTouchNubbit"]
+       XCTAssertTrue(menuButton.waitForExistence(timeout: 5), "AssistiveTouch is not enabled on the device")
+       menuButton.tap()
+       assistiveTouch.otherElements["Pay"].tap()
+       assistiveTouch.otherElements["Confirm Pay"].tap()
+
+       let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+       let passcodeField = springboard.secureTextFields.firstMatch
+       XCTAssertTrue(passcodeField.waitForExistence(timeout: 5), "Passcode screen did not appear")
+       passcodeField.tap()
+       passcodeField.typeText(passcode)
+   }
+   ```
+
+   Call `confirmApplePay()` as soon as the Apple Pay sheet is visible. The sheet closes after Apple processes the payment.
+
 :::note
-Because passcodes need to be cleared from devices during post-session cleaning, any test cards saved to the device will also be cleared. The set-up for any ApplePay test suite will need to include adding cards to the wallet. However, this is made easier by having them saved to the list of "previous cards" synced with the AppleId. 
+The `sauce:applepay` command is only available in Appium sessions. In XCUITest and XCTest runs your test code performs the confirmation.
 :::
+
+## Troubleshooting
+
+| Symptom                                                | Cause                                                                        | Fix                                                                                                |
+| :----------------------------------------------------- | :--------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------- |
+| The **Pay** icon is missing in the AssistiveTouch menu | No card in the Wallet app, or **Confirm with AssistiveTouch** is not enabled | Re-add the card from **Previous Cards**; open a support ticket for **Confirm with AssistiveTouch** |
+| The app fails to install                               | The device UDID is not in the provisioning profile                           | Rebuild the app with the device in the provisioning profile                                        |
+| The Apple Pay sheet does not open                      | The app was re-signed with the Sauce Labs enterprise certificate             | Disable **Instrumentation** in the app settings                                                    |
+| The Wallet app refuses to add a card                   | No device passcode                                                           | Enable **Device Passcode** in the app settings                                                     |
+| The Apple Pay sheet shows no card                      | The device was cleaned after the previous session                            | Re-add the card from **Previous Cards**                                                            |
+| The sandbox account is signed out                      | The account is not in the **Account Allowlist**                              | Add the account to the allowlist in the device settings                                            |
