@@ -42,38 +42,37 @@ The iOS SDK contains a privacy manifest to declare the types of data accessed on
 
 ## Install the SDK
 
-You can install the SDK with Swift Package Manager (SPM) or CocoaPods. The SPM package can be integrated directly in Xcode or by editing your package's `Package.swift` file.
+Install Backtrace with Swift Package Manager in Xcode or in your package's `Package.swift` file.
+
+:::note
+**The `Backtrace` pod is deprecated.** [CocoaPods trunk is read-only](https://blog.cocoapods.org/Future-of-Xcodeproj/). Existing releases stay available on trunk. New releases omit the podspec, so projects that load it from Git or a local path must migrate before upgrading.
+
+Remove `Backtrace` from your `Podfile` and run `pod install` in that directory. Then add Backtrace to each affected target using one of the methods below.
+:::
 
 <Tabs>
-  <TabItem value="xcode" label="Xcode" default>
-   <ol>
-   <li>In <b>Xcode</b> select <b>File > Add Packages</b>, then search for and add <code>https://github.com/backtrace-labs/backtrace-cocoa.git</code>.</li>
-   <li>Verify your project <b>Package Dependencies</b> list for backtrace-cocoa.</li>
-   <li>Add Backtrace to your target’s <b>Frameworks, Libraries, and Embedded Content</b>.</li>
-   </ol>
-  </TabItem>
-  <TabItem value="SPM" label="Swift Package Manager">
-   Add the following dependency to your <code>Package.swift</code> file:
+<TabItem value="xcode" label="Xcode" default>
+
+1. In Xcode, choose **File > Add Package Dependency**.
+2. Enter `https://github.com/backtrace-labs/backtrace-cocoa.git` and select a version.
+3. Add the `Backtrace` library product to your app target.
+
+</TabItem>
+<TabItem value="SPM" label="Package.swift">
+
+Add the package to the top-level `dependencies` array in `Package.swift`.
 
 ```swift
-.package(url: "https://github.com/backtrace-labs/backtrace-cocoa.git", from: "2.1.0")
+.package(url: "https://github.com/backtrace-labs/backtrace-cocoa.git", from: "2.2.1")
 ```
 
-  </TabItem>
-  <TabItem value="cocoapods" label="CocoaPods">
-   Add the following to your <code>Podfile</code>:
-   <ol>
-   <li>Specify <code>use_frameworks!</code>.</li>
-   <li>
-       Add the <code>Backtrace</code> pod:
+Add the `Backtrace` product to your target's `dependencies` array.
 
-```
-pod 'Backtrace'
+```swift
+.product(name: "Backtrace", package: "backtrace-cocoa")
 ```
 
-   </li>
-   </ol>
-  </TabItem>
+</TabItem>
 </Tabs>
 
 ## Initialize the Backtrace Client
