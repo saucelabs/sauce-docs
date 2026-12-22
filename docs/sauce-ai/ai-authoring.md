@@ -10,13 +10,21 @@ import TabItem from '@theme/TabItem';
 
 Sauce Labs has introduced AI-powered capabilities for Test Authoring, allowing you to create automated test cases using natural-language prompts. Sauce AI for Test Authoring understands your instructions, interacts with your web or mobile application in real-time, and generates structured, editable test cases that can be reviewed, refined, saved, and run across supported browsers, virtual devices, and real devices.
 
-:::info
-This feature is available as a paid add on for Enterprise users. **[Contact us](https://saucelabs.com/contact-us)** to learn more.
-:::
+## Availability
+
+Sauce AI for Test Authoring is available on free, self-service, and Enterprise plans.
+
+| Plan | Access | Test case generations |
+| :---- | :---- | :---- |
+| Free | Included | Up to 25 generations |
+| Self-service | Included | Up to 25 generations |
+| Enterprise | Included | Contact your account team |
+
+A *generation* is one run of the AI agent that produces or regenerates a test case. Editing, saving, running, and scheduling a test case you have already generated does not consume a generation.
+
+Need more than the included allowance? **[Contact us](https://saucelabs.com/contact-us)**.
 
 ## Prerequisites
-
-* You must have a **[Sauce Labs Enterprise](https://saucelabs.com/enterprise)** account to access the tool. 
 
 * You must have available **[Real Device Concurrency](/docs/basics/acct-team-mgmt/concurrency/managing-concurrency.md#concurrency-types) or [Virtual Device Concurrency](/docs/basics/acct-team-mgmt/concurrency/managing-concurrency.md#concurrency-types)** to generate and run test cases.
 
@@ -31,6 +39,22 @@ You can use Sauce AI for Test Authoring through either the Sauce Labs user inter
 | Low-Code Workflow | Use the Test Authoring UI in the Sauce Labs platform to generate, review, edit, save, organize, schedule, and run test cases without writing any code. |
 | Programmatic Workflow | Use the **[AI Test Authoring API](https://docs.saucelabs.com/dev/api/test-authoring/#description/what-youll-need)**, **MCP**, or **IDE plugins** to generate, manage, and execute AI-authored tests from your development tools, editor, or CI/CD pipeline. Generate test code for supported automation frameworks so it integrates seamlessly with your existing repository and development workflow. The same capabilities available in the UI, including test generation, management, and execution, are also available through these programmatic interfaces. |
 
+## Supported Languages and Frameworks
+
+Any test case you author can be exported as source code in the language and framework your team already uses, for web, iOS, and Android:
+
+| Language | Web | Mobile iOS | Mobile Android |
+|---|---|---|---|
+| **JavaScript** | WebdriverIO, WDI5, Playwright | Appium | Appium |
+| **TypeScript** | WebdriverIO, WDI5, Playwright | Appium | Appium |
+| **Python** | Selenium | Appium | Appium |
+| **Java** | Selenium | Appium | Appium, Espresso |
+| **C#** | Selenium | Appium | Appium |
+| **Swift** | — | XCUITest | — |
+| **Kotlin** | — | — | Espresso |
+
+Exported code runs anywhere you already run tests, including outside Sauce Labs. See **[Generate the Script Code](/docs/sauce-ai/test-authoring/generate-the-script-code.md)**.
+
 ## Test Authoring Workflow
 
 | Workflow | Description | Reference |
@@ -42,5 +66,6 @@ You can use Sauce AI for Test Authoring through either the Sauce Labs user inter
 | **Run Your Test Cases** | Run individual test cases across supported browsers, operating systems, virtual devices, and real devices. Monitor test execution progress and review results.  | **[See more](/docs/sauce-ai/test-authoring/run-your-test-cases.md)** |
 | **Create and Manage Test Suites** | Add and organize related test cases into reusable test suites based on features, workflows, or testing objectives. You can create, update, rename, and maintain test suites from a single location. | **[See more](/docs/sauce-ai/test-authoring/create-and-manage-test-suites.md)** |
 | **Run Your Test Suite** | Run all test cases contained within a test suite as a single automated test run. Each test case runs using its configured browser, platform, and device settings, making it easy to validate complete application workflows. | **[See more](/docs/sauce-ai/test-authoring/run-your-test-suite.md)** |
+| **Self-Healing** (Beta) | Let Sauce AI recover a run when an element's selector has changed, and review every healed command, with its previous and new selector and a confidence level, in the test results. | **[See more](/docs/sauce-ai/self-healing.md)** |
 | **Schedule Your Test Runs** | Schedule test cases or test suites to run automatically at a specified date and time or on a recurring schedule, helping you automate regression, smoke, and continuous testing workflows. | **[See more](/docs/sauce-ai/test-authoring/schedule-your-test-runs.md)** |
 | **View Your Test Results** | Review detailed test execution results, including test status, videos, screenshots, logs, network data, metadata, and other debugging artifacts to analyze test behavior and troubleshoot failures. | **[See more](/docs/sauce-ai/test-authoring/view-your-test-results.md)** |
