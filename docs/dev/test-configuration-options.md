@@ -924,9 +924,9 @@ These timeouts can be controlled by the driver during the test session. There ar
 
 ### `appium:newCommandTimeout`
 
-<p><small>| OPTIONAL | DURATION | INTEGER | <span className="sauceGreen">Virtual and Real Devices</span> | <span className="sauceGreen">Android and iOS</span> |</small></p>
+<p><small>| OPTIONAL | DURATION | INTEGER | <span className="sauceGreen">Real Devices Only</span> | <span className="sauceGreen">Android and iOS</span> |</small></p>
 
-Specifies the amount of time in seconds, in which the driver waits for a new command from the client before assuming the client has stopped sending requests. If there is no response during this time, the next executed command on the Virtual/Real Device will time out. The default value is 60 seconds while the maximum allowed value is not limited for Virtual Devices and is limited to 90 seconds for Real Devices.
+Specifies the amount of time in seconds, in which the driver waits for a new command from the client before assuming the client has stopped sending requests. If there is no response during this time, the next executed command on the Real Device will time out. The default value is 60 seconds, and the maximum value is 90 seconds.
 
 ```java
 MutableCapabilities capabilities = new MutableCapabilities();
