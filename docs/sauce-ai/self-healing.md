@@ -137,13 +137,13 @@ After a run with self-healing turned on, review what self-healing changed in **T
 
 **Step 3:** Under the test name, click **Jump to first heal** to go to the first command that self-healing tried to fix. You can also find these commands by their self-healing badge in the **Commands** list.
 
-**Step 4:** Expand a command with the **Healed** badge. A line shows which selector stopped matching and how confident Sauce AI was in the new match, for example **#transferScreen .btns was gone · Very strong match · 99% confidence**. Below it, the original selector is shown in red and the new one in green. To copy the new selector, click **Copy**.
+**Step 4:** Expand a command with the **Healed** badge. A line shows which selector stopped matching and how confident Sauce AI was in the new match, for example **[data-test="add-to-bag-sauce-labs-backpack"] was gone · Strong match · 89% confidence**. Below it, the original selector is shown in red and the new one in green. To copy the new selector, click **Copy**.
 
-<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-commands.png')} alt="Expanded Click on Transfer Now command with the Healed badge, the confidence line, and the original and new selectors in Test Details" width="100%"/>
+<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-commands.png')} alt="Expanded Click on Add to cart command with the Healed badge, the confidence line, and the original and new selectors in Test Details" width="100%"/>
 
 A command that self-healing couldn't fix shows **Couldn't heal** and **No match found**, and the test stops at that command. To see what self-healing tried, expand **Commands run while self-healing**.
 
-<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-couldnt-heal.png')} alt="Expanded command with the Couldn't heal badge, the No match found line, and the commands run while self-healing in Test Details" width="100%"/>
+<img src={useBaseUrl('/img/ai-authoring/self-healing/self-healing-couldnt-heal.png')} alt="Expanded Click on Add to cart command with the Couldn't heal badge, the No match found line, and Commands run while self-healing in Test Details" width="100%"/>
 
 **Step 5:** To see a heal in the test video, click the timestamp next to one of the commands that were part of the healing attempt. The video jumps to that moment.
 
