@@ -32,6 +32,13 @@ To use the Crash/Error Reporting feature, you must ensure that the functionality
 4. Under **Real Device Settings** first enable **Instrumentation** and then toggle **Crash/Error Reporting** on.
    <img src={useBaseUrl('img/mobile-apps/crash-error-reporting-app-setting.png')} alt="Crash/Error Reporting App Setting" width="auto"/>
 
+For automated tests you can also enable it per run, which overrides the app setting:
+
+- Appium: set the [`crashReporting`](/dev/test-configuration-options/#crashreporting) capability.
+- Espresso and XCUITest with saucectl: set [`appSettings.instrumentation.crashReporting`](/mobile-apps/automated-testing/espresso-xcuitest/xcuitest/#crashreporting) in your saucectl configuration ([Espresso](/mobile-apps/automated-testing/espresso-xcuitest/espresso/#crashreporting)).
+
+In both cases instrumentation (`resigningEnabled`) must stay enabled.
+
 ## Viewing the App Crash Logs for Real Devices
 
 Upon detecting a crash, our system will exhibit an `App Crashed` label for the corresponding test result, regardless of the test's status.
