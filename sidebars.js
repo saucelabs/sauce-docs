@@ -359,6 +359,9 @@ module.exports = {
                     label: 'Project Settings',
                     collapsed: true,
                     items: [
+                        'error-reporting/project-setup/submission-url',
+                        'error-reporting/project-setup/source-code',
+                        'error-reporting/project-setup/access-control',
                         {
                             type: 'category',
                             label: 'Workflow',
@@ -368,7 +371,6 @@ module.exports = {
                                 'error-reporting/project-setup/metrics-stability-scores',
                                 'error-reporting/project-setup/stability-metrics',
                                 'error-reporting/project-setup/metric-export',
-                                'error-reporting/project-setup/source-code',
                             ],
                         },
                         {
@@ -376,11 +378,9 @@ module.exports = {
                             label: 'Project',
                             collapsed: true,
                             items: [
-                                'error-reporting/project-setup/submission-url',
                                 'error-reporting/project-setup/storage-management',
                                 'error-reporting/project-setup/data-retention',
                                 'error-reporting/project-setup/storage-sampling',
-                                'error-reporting/project-setup/access-control',
                             ],
                         },
                     ],
