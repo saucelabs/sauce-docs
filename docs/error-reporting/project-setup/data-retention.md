@@ -27,5 +27,13 @@ When a retention policy removes the dumps but leaves the metadata (also known as
 
 Enterprise customers have flexible retention policies. Administrators can also configure dump and metadata retention policies that will allow data to be removed after a defined period of time.
 
-<img src={useBaseUrl('img/error-reporting/project-settings/retention-policies.png')} alt="" />
+The **Retention policies** page in Project settings shows the policies that apply to your project:
+
+| # | Item | Description |
+| --- | --- | --- |
+| 1 | **Universe policy** | The retention rules set for your whole instance, such as deleting all objects after 365 days. These apply to every project and you can't change them here. Contact support to change them. |
+| 2 | **Project policy** | The retention settings for this project: when to compress physical objects (removes reprocessing), when to delete physical objects (removes the Debugger view), and when to delete physical objects and metadata (removes all records of the error). |
+| 3 | **Edit** | Changes the project policy. |
+
+<img src={useBaseUrl('img/error-reporting/project-settings/retention-policies-overview.png')} alt="Retention policies page with the Universe policy, the Project policy, and the Edit button numbered 1 to 3" />
 <img src={useBaseUrl('img/error-reporting/project-settings/add-new-retention-rule.png')} alt="" />

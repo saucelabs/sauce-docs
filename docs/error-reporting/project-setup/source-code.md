@@ -1,87 +1,171 @@
 ---
 id: source-code
-title: Source Code
-sidebar_label: Source Code
-description: Administrators can configure Source Code display in their Debugger views using the "Project Settings/ Source Code" tab.
+title: Manage Source Code Repositories
+sidebar_label: Manage Source Code Repositories
+description: Connect your Git repositories and Perforce servers to an Error Reporting project so the Debugger shows the source code for each frame of a stack trace.
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-An engineer who is using the Backtrace Debugger to root cause an issue will find it useful to see source code that is associated with frames in the stack trace. Backtrace has provided a Source Code Integration Service to support this.
-
-Administrators can configure Source Code display in their Debugger views using the Project Settings > Source Code tab. If you have Backtrace or your source code deployed on premises, you may need to deploy a backtrace-source-control service. Talk to our support team to learn more.
+When you connect your source code to a project, the Debugger shows the code for each frame of a stack trace, next to the error. You can see the exact line that failed without leaving Error Reporting.
 
 ## Supported Source Control Systems
 
-The Source Code integration service will integrate with your cloud based or on-premises GIT and Perforce Helix based systems. Reach out to our support team to learn more about on-premises deployments.
+- **Git:** Cloud or on-premises Git servers that you can reach over HTTP or HTTPS, such as GitHub.
+- **Perforce Helix:** Perforce servers that you can reach with the `p4` command-line utility.
 
-## Manage Source Control
+:::note
+If your Error Reporting instance or your source code runs on premises, you might need to deploy the `backtrace-source-control` service. Contact [Sauce Labs Support](https://support.saucelabs.com/) for help.
+:::
 
-In the Project Settings section, go to the **Source Code** tab.
+## Prerequisites
 
-You can manage Repositories and Rules. Repositories are the source code repositories that the Source Code Integration Service will connect to search for source code to display to the end user alongside the selected frames in the Debugger view. Rules are used when you want to nudge the source code integration service to choose one repository over another as it searches for the proper source code. Rules are not required, but useful if you see source code being displayed from the wrong repository.
+- The Admin role on the project. Without it, you can't use **Add a repository** or **Add a rule**. For more information, see [Manage Project Access Control](/error-reporting/project-setup/access-control/).
+- The URL and credentials for each repository. You might need to get these from the admin of your source control system.
 
-### Add and Manage Repositories
+## Open the Source Code Settings
 
-Add as many repositories as you want to check for source code. Typically, teams will add their private repositories that may be protected behind authentication, and any 3rd party public or private repositories for other components they use (i.e. through github.com).
+**Step 1:** Open your project. In the upper-right corner, click your profile icon, and then select **Project Settings & Docs**.
 
-Once created, you'll see a small status icon to indicate the status of the Repository and what actions are being performed. Backtrace will attempt to connect and fetch to test URL and authentication information, and then begin to clone the repo (Error messages are provided when appropriate. Note it may take a few minutes to clone large repositories)
+**Step 2:** In the left menu, under **Workflow**, click **Source code**.
 
-#### GIT Based Systems
+<img src={useBaseUrl('img/error-reporting/project-settings/source-code/source-code-menu.png')} alt="Source code option under Workflow in the left menu of Project settings" />
 
-Use the "Add a Github repository" button to begin configuring a repository.
+The **Source code** page has two sections, **Repositories** and **Git rules**:
 
-- Connection Information: Backtrace Source Control can integrate with GIT based systems. You must provide a Name, URL (HTTP/S-based), and Authentication method (None, User Name / Password, Token).
-  - NOTE - You may need to work with your source control system to get the proper URL and credentials to provide access to your SCM.
-- Revisions: GIT systems take snapshots of the source code at different times and manage those as Revisions. You can specify the ordered list of Revisions to try when searching for matching source code. Acceptable revision types include branch names, tags, as well as short and long SHA-1 hashes. You can specify an attribute to be dynamically included in the revision string by using \{attribute} template syntax.
+| # | Item | Description |
+| --- | --- | --- |
+| 1 | **Add a repository** | Adds a Git repository or a Perforce server to the project. If you don't have the Admin role, this option is unavailable and a message says that Admin privileges are required. |
+| 2 | Repository card | One card for each repository, with its name, status, URL, and revisions. A green check mark means that Error Reporting connected to the repository. Click the **&#8942;** (More options) menu on the card to change the repository. |
+| 3 | **Add a rule** | Adds a rule that tells Error Reporting which repository to use for certain frames. Also requires the Admin role. |
+| 4 | Rules list | Your Git rules. If you have no rules, Error Reporting checks all repositories for matching source code. |
 
-By default, we'll check the main branch, but we expect you will want to specify more granular branches to be checked first. For example, a common pattern is to have 'release/\{application}/\{version}' as a standard way to tag releases. Other examples:
+<img src={useBaseUrl('img/error-reporting/project-settings/source-code/source-code-page.png')} alt="Source code page with the Add a repository button, a repository card, the Add a rule button, and the rules list numbered 1 to 4" />
 
-- release/\{version}
-- \{commit}
-- 729e0d9a
-- master
-- main
+## Add a Git Repository
 
-Backtrace will try to search these revisions within the repository in order to fetch the appropriate source code.
+**Step 1:** On the **Source code** page, click **Add a repository**, and then choose a Git repository.
 
-#### Perforce Systems
+<img src={useBaseUrl('img/error-reporting/project-settings/source-code/source-code-add-repository.png')} alt="Add a repository button on the Source code page" />
 
-Use the "Add a Perforce Depot" button to begin configuring a repository.
+**Step 2:** Enter the details of the repository, and then save it.
 
-<img src={useBaseUrl('img/error-reporting/project-settings/perforce-server.png')} alt="" />
+| Field | Description |
+| --- | --- |
+| **Name** | A name for the repository in Error Reporting. |
+| **URL** | The HTTP or HTTPS URL of the repository, such as `https://github.com/<org>/<repo>`. |
+| **Credentials** | How Error Reporting signs in to the repository: none for a public repository, a username and password, or a token. |
+| **Revisions** | The revisions to search, in order. See [Choose Revisions](#choose-revisions). |
+| **Submodules** | Select **Automatically clone submodules** if the repository uses Git submodules. |
 
-- Connection Information: Backtrace Source Control can integrate with Perforce systems using the p4 command line utility. You must provide a Name, Host and Port, User Name and Password.
-- Source Code Depot Paths: You will need to specify a list of depot paths to try, in order, when searching for matching source code.
+Error Reporting tests the URL and credentials, and then clones the repository. Cloning a large repository can take a few minutes. When it's done, the repository card shows a green check mark.
 
-You can specify an attribute to be dynamically included in the path by using \{attribute} template syntax.
-For example, you might choose to first search "//depot/releases/\{version}/" followed by "//depot/develop/". If the version attribute is set to '1.15' on the error that you are inspecting, then it will be used to create a search path of "//depot/releases/1.15/".
-Some examples:
+### Choose Revisions
 
-- //depot/project/release/\{version}
-- //depot/project/main/
-- //depot/project/develop/
+Error Reporting checks each revision in turn until it finds the source code. A revision can be a branch name, a tag, or a short or long SHA-1 hash. If you don't add any revisions, Error Reporting checks the `main` branch only.
 
-Backtrace will try to search these depot paths in order to fetch the appropriate source code.
+To use a value from the error in a revision, put the attribute name in braces, such as `{version}`. For example, if an error has `version` set to `1.15`, then `release/{version}` becomes `release/1.15`.
 
-### Configuration and Clone Successful
+Examples:
 
-Once configured, a Source tab becomes available in the Debugger for all errors in a project. You can navigate through frames to see source code if it can be found.
+```text
+release/{application}/{version}
+release/{version}
+{commit}
+729e0d9a
+main
+```
 
-Notice we'll identify the file name and path, which Repository and revision it came from, and the date that revision was published.
+## Edit a Git Repository
 
-<img src={useBaseUrl('img/error-reporting/project-settings/debug-source.webp')} alt="" />
+**Step 1:** On the repository card, click the **&#8942;** (More options) menu, and then select **Edit**.
 
-You can navigate up and down, Jump back to the highlighted line, and optionally show time that each line was committed, who did that commit, and the commit hash.
+<img src={useBaseUrl('img/error-reporting/project-settings/source-code/source-code-more-options.png')} alt="More options menu on the repository card" />
 
-Some frame will get a 'Not enough information to locate source code'. That means that there is not enough information in the frame to find the source code in the defined repositories. You may not have this source code available in the defined repositories.
+**Step 2:** In the **Edit repository** dialog, change the settings you need, and then click **Update**.
 
-### Multiple Repositories and Rules
+| # | Field | Description |
+| --- | --- | --- |
+| 1 | **Name** | The name of the repository in Error Reporting. |
+| 2 | **URL** | The HTTP or HTTPS URL of the repository. |
+| 3 | **Edit credentials** | Change the username and password or the token that Error Reporting uses to sign in to the repository. |
+| 4 | **Revisions** | The revisions to search, in order. Click **Add** to add another revision. |
+| 5 | **Submodules** | Select **Automatically clone submodules** to clone the repository's Git submodules too. |
+| 6 | **Update** | Saves your changes. |
 
-By default, we search each repository in sequential order to try to find relevant source code. If you see incorrect information being displayed, you can "Add a rule" to nudge the system to one repository over another. Rules take the form "if a \<attribute / file name / function name / object name> has a certain value, use or skip a specific repository.
+<img src={useBaseUrl('img/error-reporting/project-settings/source-code/source-code-edit-repository.png')} alt="Edit repository dialog with the Name, URL, Edit credentials, Revisions, Submodules, and Update options numbered 1 to 6" />
 
-<img src={useBaseUrl('img/error-reporting/project-settings/source-code-rules.webp')} alt="" />
+## Import Git Submodules
 
-For example, "If the module name is regular expression libc.\*so, then use repository glibc".
+If your repository uses Git submodules, you can choose which ones to import. The **Select submodules to import** dialog lists the submodules that Error Reporting found in the repository.
+
+| # | Option | Description |
+| --- | --- | --- |
+| 1 | **Change revision** | Look for submodules in a different revision. Use this if the list shows **No submodules found**, or doesn't show the submodules you expected. |
+| 2 | **Add submodules** | Imports the submodules you selected. |
+
+<img src={useBaseUrl('img/error-reporting/project-settings/source-code/source-code-submodules.png')} alt="Select submodules to import dialog with the Change revision and Add submodules buttons numbered 1 and 2" />
+
+## Add a Perforce Server
+
+**Step 1:** On the **Source code** page, click **Add a repository**, and then choose a Perforce server.
+
+<img src={useBaseUrl('img/error-reporting/project-settings/source-code/source-code-add-repository.png')} alt="Add a repository button on the Source code page" />
+
+**Step 2:** In the **Add Perforce server** dialog, enter the details of the server, and then click **Create**.
+
+| # | Field | Description |
+| --- | --- | --- |
+| 1 | **Name** | A name for the server in Error Reporting. |
+| 2 | **Host** | The host name of your Perforce server. |
+| 3 | **Port** | The port of your Perforce server. The default is `1666`. |
+| 4 | **Username** | The Perforce user that Error Reporting signs in as. |
+| 5 | **Password (optional)** | The password for that user. |
+| 6 | **Source code paths** | The depot paths to search, in order. Use the up and down arrows to change the order. |
+| 7 | **Add path** | Adds another depot path. |
+| 8 | **Create** | Adds the server. Available after you fill in the required fields. |
+
+<img src={useBaseUrl('img/error-reporting/project-settings/source-code/source-code-perforce.png')} alt="Add Perforce server dialog with the Name, Host, Port, Username, Password, Source code paths, Add path, and Create options numbered 1 to 8" />
+
+As with Git revisions, you can use an attribute in braces in a depot path. For example, if an error has `version` set to `1.15`, then `//depot/releases/{version}/` becomes `//depot/releases/1.15/`.
+
+Examples:
+
+```text
+//depot/project/release/{version}
+//depot/project/main/
+//depot/project/develop/
+```
+
+## Add Git Rules
+
+By default, Error Reporting checks every repository for matching source code. If the Debugger shows code from the wrong repository, add a rule. Rules run first, before Error Reporting checks the other repositories. If no rule matches, Error Reporting checks every repository.
+
+A rule says: if an attribute, filename, function name, or object name matches a value, then use or skip a specific repository. For example: if the module name matches the regular expression `libc.*so`, then use the `glibc` repository.
+
+**Step 1:** On the **Source code** page, under **Git rules**, click **Add a rule**.
+
+<img src={useBaseUrl('img/error-reporting/project-settings/source-code/source-code-add-rule.png')} alt="Add a rule button under Git rules on the Source code page" />
+
+**Step 2:** Choose what to match, enter the value, and choose the repository to use or skip.
+
+<img src={useBaseUrl('img/error-reporting/project-settings/source-code-rules.webp')} alt="Source code rule that uses the glibc repository for modules that match libc.*so" />
+
+## View Source Code in the Debugger
+
+After a repository is connected, the Debugger shows a **Source** tab for every error in the project. Select a frame to see its code. The tab shows the filename and path, the repository and revision the code came from, and the date of that revision.
+
+<img src={useBaseUrl('img/error-reporting/project-settings/debug-source.webp')} alt="Source tab in the Debugger with the code for the selected frame" />
+
+From the **Source** tab, you can:
+
+- Move up and down through the file.
+- Jump back to the highlighted line.
+- Show when each line was committed, who committed it, and the commit hash.
+
+If a frame shows **Not enough information to locate source code**, the frame doesn't have enough information to find its file, or the file isn't in any of your repositories.
+
+## Related Topics
+
+- [Debug](/error-reporting/web-console/debug/)
+- [Upload Symbols to Your Project](/error-reporting/symbols/upload-symbols-to-project/)
